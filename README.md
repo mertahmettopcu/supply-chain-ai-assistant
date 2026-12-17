@@ -1,5 +1,7 @@
 # Supply Chain AI Analytics Assistant
 
+**[Live demo](https://supply-chain-ai-assistant.streamlit.app/)** · Demand Desk, a weekly demand planning assistant built on Walmart M5 data
+
 ![Demand Desk overview](docs/overview.png)
 
 ## The problem I wanted to solve
