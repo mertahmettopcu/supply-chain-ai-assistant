@@ -23,8 +23,14 @@ demo = components.declare_component("supply_demo", path=str(ROOT / "ui"))
 
 
 @st.cache_data
-def cached_payload():
+def cached_payload(version):
+    """version changes whenever the saved reports change, so the cache never serves old data."""
     return payload()
+
+
+def report_version():
+    files = sorted((ROOT / "reports").glob("*")) + sorted((ROOT / "data/llm_cache").glob("*"))
+    return tuple((f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in files)
 
 
 state = st.session_state
@@ -33,7 +39,7 @@ state.setdefault("seen", None)
 state.setdefault("asked", 0)
 
 live = live_enabled()
-event = demo(data=cached_payload(), repo=REPO_URL, answer=state.answer,
+event = demo(data=cached_payload(report_version()), repo=REPO_URL, answer=state.answer,
              live=dict(enabled=live, left=MAX_LIVE_PER_SESSION - state.asked),
              key="demo", default=None)
 

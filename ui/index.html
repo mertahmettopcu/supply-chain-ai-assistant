@@ -628,7 +628,8 @@ function render(args){
     const mo = s => MON[+s.slice(5,7)-1] + " " + s.slice(0,4);
     $("#sideFoot").innerHTML = `<div class="row"><span>Data</span><b>Walmart M5</b></div><div class="row"><span>Period</span><b>${mo(D.scope.start)} to ${mo(D.scope.end)}</b></div><div class="row"><span>Forecast</span><b>XGBoost</b></div>
       <div class="badge"><i></i>${D.meta?"Evaluated live with "+modelName():"Offline replay"}</div>${args.repo?`<a class="gh" href="${esc(args.repo)}" target="_blank" rel="noopener">View code on GitHub ↗</a>`:""}`;
-    planPage(); qsPage(); accPage(); aboutPage(); ovPage(); context("ov");
+    [planPage, qsPage, accPage, aboutPage, ovPage].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
+    context("ov");
     thread = [{kind:"intro"}]; renderChat(); }
   live = args.live || {enabled:false, left:0};
   const a = args.answer;
