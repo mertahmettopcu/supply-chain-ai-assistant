@@ -97,5 +97,5 @@ def publish(out, df, audit, future, stats, records, agent):
     return template.format(**stats, failed=len(misses), status=status, size=len(df),
                            days=df.day.nunique(), stores=df.store.nunique(),
                            cats=df.category.nunique(), start=df.day.min().date(),
-                           cf=stats["check_first"], iv=stats["interval"], ww=stats["weekly_wins"],
+                           cf=stats["check_first"], cfa=stats["check_first_by"]["WeekdayAvg"], iv=stats["interval"], ww=stats["weekly_wins"],
                            daily_cut=1 - stats["holdout"]["XGBoost"]["WAPE"] / stats["holdout"]["Seasonal"]["WAPE"])

@@ -94,9 +94,14 @@ def run(df):
     metrics = score(holdout)
 
     # An 80% range for daily forecasts, from selection errors only.
-    ratio = selection.units / selection[chosen].clip(lower=1)
-    low, high = (float(q) for q in np.quantile(ratio, [.1, .9]))
-    inside = holdout.units.between(holdout[chosen] * low, holdout[chosen] * high)
+    def interval(name):
+        ratio = selection.units / selection[name].clip(lower=1)
+        low, high = (float(q) for q in np.quantile(ratio, [.1, .9]))
+        inside = holdout.assign(inside=holdout.units.between(holdout[name] * low, holdout[name] * high))
+        by_category = inside.groupby("category").inside.mean()
+        return dict(low=low, high=high, coverage=float(inside.inside.mean()),
+                    by_category={k: float(v) for k, v in by_category.items()})
+    planners = [chosen] + [m for m in ("XGBoost", "WeekdayAvg") if m != chosen]
 
     week = weekly(holdout)
     wins = {name: int(((week[chosen] - week.units).abs() < (week[name] - week.units).abs()).sum())
@@ -115,6 +120,7 @@ def run(df):
         origins=ORIGINS, selection_weeks=SELECTION, holdout_weeks=ORIGINS - SELECTION,
         selection_first=str(selection.day.min().date()), selection_last=str(selection.day.max().date()),
         first=str(holdout.day.min().date()), last=str(holdout.day.max().date()),
-        interval=dict(low=low, high=high, coverage=float(inside.mean())),
-        weekly_wins=wins, series_weeks=len(week), series=series,
-        check_first=check_first(holdout, df, chosen))
+        planners=planners, intervals={m: interval(m) for m in planners},
+        interval=interval(chosen), weekly_wins=wins, series_weeks=len(week), series=series,
+        check_first=check_first(holdout, df, chosen),
+        check_first_by={m: check_first(holdout, df, m) for m in planners})

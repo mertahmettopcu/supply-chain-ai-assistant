@@ -88,7 +88,7 @@ def payload():
                       for d, u, s, a in zip(fut.day, fut.units, fut.Seasonal, fut.WeekdayAvg)],
             last=int(recent[(recent.store == store) & (recent.category == cat)].units.sum()),
             prior=int(prior[(prior.store == store) & (prior.category == cat)].units.sum()),
-            next=int(fut.units.sum())))
+            next=int(fut.units.sum()), next_avg=int(round(fut.WeekdayAvg.sum()))))
 
     weekly_err = []
     for origin, group in audit.groupby("origin"):
@@ -109,7 +109,7 @@ def payload():
                    next_start=future.day.min().date().isoformat(),
                    next_end=future.day.max().date().isoformat()),
         totals=dict(last=int(recent.units.sum()), prior=int(prior.units.sum()),
-                    next=int(future.units.sum())))
+                    next=int(future.units.sum()), next_avg=int(round(future.WeekdayAvg.sum()))))
 
 
 def answer_live(question, planner_factory=None):

@@ -36,7 +36,7 @@ flowchart TD
 
 ### Forecast accuracy
 
-I ran a rolling backtest over 20 weeks. Every Sunday the model was retrained on all data up to that day and forecast the next seven days. The first 8 weeks (2016-01-04 to 2016-02-28) were used only to choose a method, by weekly error, because orders are placed weekly. That choice was locked before I scored the last 12 weeks (2016-02-29 to 2016-05-22).
+I ran a rolling backtest over 20 weeks. Every Sunday the model was retrained on all data up to that day and forecast the next seven days. Within the backtest, the first 8 weeks (2016-01-04 to 2016-02-28) were used only to choose a method, by weekly error, because orders are placed weekly, and the following 12 weeks (2016-02-29 to 2016-05-22) were used to score it. To be transparent about the history: an earlier version scored only four weeks at the daily level. After a review I extended the backtest, added the weekly view and the four-week average, so the last eight holdout weeks had already been looked at during that earlier analysis. The holdout is separate from model selection, but it is not a test set that was never seen during development.
 
 | Method | Daily WAPE | Weekly WAPE | Bias |
 |---|---:|---:|---:|
@@ -48,11 +48,11 @@ WAPE is total absolute error divided by total units sold, so lower is better. We
 
 ![Weekly forecast error by week](reports/error.png)
 
-**What I take from this.** XGBoost has the lowest daily error, 25% below repeating last week, and it was the clear winner in the selection weeks. At the weekly level, where orders are actually decided, the simple four-week average did just as well and slightly better on the holdout. XGBoost beat it in only 49 of 108 store, category and week combinations. Much of the daily advantage disappears once the days of a week are added up. I kept XGBoost because that was the locked choice, but for a real team I would start with the simpler, easier to explain method for weekly orders and use XGBoost where daily accuracy matters, such as staffing or daily deliveries. This is the kind of result you only see if you score a model at the level of the decision it supports.
+**What I take from this.** XGBoost has the lowest daily error, 25% below repeating last week, and it was the clear winner in the selection weeks. At the weekly level, where orders are actually decided, the simple four-week average did just as well and slightly better on the holdout. XGBoost beat it in only 49 of 108 store, category and week combinations. Much of the daily advantage disappears once the days of a week are added up. I kept XGBoost because that was the choice from the selection weeks, but for a real team I would start with the simpler, easier to explain method for weekly orders and use XGBoost where daily accuracy matters, such as staffing or daily deliveries. This is the kind of result you only see if you score a model at the level of the decision it supports.
 
-**The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the 12-week holdout it picked the actual largest rise 3 times, one of the top three 8 times, and the pair it picked did rise in 9 of 12 weeks. It is a useful place to start a review, not a reliable ranking.
+**The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the 12-week holdout XGBoost picked the actual largest rise 3 times and one of the top three 8 times. The four-week average did 4 and 9. Both are a useful place to start a review, not a reliable ranking. The two methods can point to different pairs, so the demo lets a planner switch between them and flags when they disagree.
 
-**Forecast range.** The shaded range in the demo comes from forecast errors in the selection weeks only (the 10th and 90th percentile of actual divided by forecast, 0.82 to 1.18). On the holdout it contained 86% of daily sales, close to the intended 80%.
+**Forecast range.** The shaded range in the demo comes from forecast errors in the selection weeks only (the 10th and 90th percentile of actual divided by forecast, 0.82 to 1.18). On the holdout it contained 86% of daily sales, close to the intended 80%. Coverage is lower for Hobbies (75%) than for Foods (91%) and Household (91%), because one range is shared by all categories.
 
 ### Question answering
 

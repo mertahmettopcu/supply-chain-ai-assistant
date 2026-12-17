@@ -58,10 +58,41 @@
   "selection_last": "2016-02-28",
   "first": "2016-02-29",
   "last": "2016-05-22",
+  "planners": [
+    "XGBoost",
+    "WeekdayAvg"
+  ],
+  "intervals": {
+    "XGBoost": {
+      "low": 0.8183915235001488,
+      "high": 1.1791174157151207,
+      "coverage": 0.8558201058201058,
+      "by_category": {
+        "FOODS": 0.9126984126984127,
+        "HOBBIES": 0.746031746031746,
+        "HOUSEHOLD": 0.9087301587301587
+      }
+    },
+    "WeekdayAvg": {
+      "low": 0.842968833136154,
+      "high": 1.2456637730217988,
+      "coverage": 0.8703703703703703,
+      "by_category": {
+        "FOODS": 0.9365079365079365,
+        "HOBBIES": 0.753968253968254,
+        "HOUSEHOLD": 0.9206349206349206
+      }
+    }
+  },
   "interval": {
     "low": 0.8183915235001488,
     "high": 1.1791174157151207,
-    "coverage": 0.8558201058201058
+    "coverage": 0.8558201058201058,
+    "by_category": {
+      "FOODS": 0.9126984126984127,
+      "HOBBIES": 0.746031746031746,
+      "HOUSEHOLD": 0.9087301587301587
+    }
   },
   "weekly_wins": {
     "Seasonal": 68,
@@ -305,6 +336,192 @@
         "rose": true
       }
     ]
+  },
+  "check_first_by": {
+    "XGBoost": {
+      "weeks": 12,
+      "hits": 3,
+      "top3": 8,
+      "rose": 9,
+      "rows": [
+        {
+          "start": "2016-02-29",
+          "pick": "TX_1|FOODS",
+          "best": "WI_1|FOODS",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-03-07",
+          "pick": "TX_1|FOODS",
+          "best": "TX_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-03-14",
+          "pick": "WI_1|HOUSEHOLD",
+          "best": "TX_1|FOODS",
+          "rank": 7,
+          "rose": false
+        },
+        {
+          "start": "2016-03-21",
+          "pick": "CA_1|HOBBIES",
+          "best": "CA_1|FOODS",
+          "rank": 4,
+          "rose": false
+        },
+        {
+          "start": "2016-03-28",
+          "pick": "CA_1|HOUSEHOLD",
+          "best": "WI_1|HOUSEHOLD",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-04-04",
+          "pick": "TX_1|FOODS",
+          "best": "WI_1|FOODS",
+          "rank": 2,
+          "rose": true
+        },
+        {
+          "start": "2016-04-11",
+          "pick": "TX_1|HOUSEHOLD",
+          "best": "CA_1|HOBBIES",
+          "rank": 6,
+          "rose": false
+        },
+        {
+          "start": "2016-04-18",
+          "pick": "TX_1|HOUSEHOLD",
+          "best": "CA_1|FOODS",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-04-25",
+          "pick": "WI_1|HOUSEHOLD",
+          "best": "WI_1|FOODS",
+          "rank": 8,
+          "rose": true
+        },
+        {
+          "start": "2016-05-02",
+          "pick": "CA_1|FOODS",
+          "best": "CA_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-05-09",
+          "pick": "TX_1|FOODS",
+          "best": "TX_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-05-16",
+          "pick": "TX_1|HOBBIES",
+          "best": "TX_1|HOUSEHOLD",
+          "rank": 2,
+          "rose": true
+        }
+      ]
+    },
+    "WeekdayAvg": {
+      "weeks": 12,
+      "hits": 4,
+      "top3": 9,
+      "rose": 9,
+      "rows": [
+        {
+          "start": "2016-02-29",
+          "pick": "TX_1|FOODS",
+          "best": "WI_1|FOODS",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-03-07",
+          "pick": "TX_1|FOODS",
+          "best": "TX_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-03-14",
+          "pick": "CA_1|HOUSEHOLD",
+          "best": "TX_1|FOODS",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-03-21",
+          "pick": "CA_1|HOBBIES",
+          "best": "CA_1|FOODS",
+          "rank": 4,
+          "rose": false
+        },
+        {
+          "start": "2016-03-28",
+          "pick": "CA_1|HOUSEHOLD",
+          "best": "WI_1|HOUSEHOLD",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-04-04",
+          "pick": "WI_1|FOODS",
+          "best": "WI_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-04-11",
+          "pick": "TX_1|HOUSEHOLD",
+          "best": "CA_1|HOBBIES",
+          "rank": 6,
+          "rose": false
+        },
+        {
+          "start": "2016-04-18",
+          "pick": "CA_1|FOODS",
+          "best": "CA_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-04-25",
+          "pick": "TX_1|HOUSEHOLD",
+          "best": "WI_1|FOODS",
+          "rank": 3,
+          "rose": true
+        },
+        {
+          "start": "2016-05-02",
+          "pick": "TX_1|FOODS",
+          "best": "CA_1|FOODS",
+          "rank": 6,
+          "rose": false
+        },
+        {
+          "start": "2016-05-09",
+          "pick": "TX_1|FOODS",
+          "best": "TX_1|FOODS",
+          "rank": 1,
+          "rose": true
+        },
+        {
+          "start": "2016-05-16",
+          "pick": "WI_1|HOBBIES",
+          "best": "TX_1|HOUSEHOLD",
+          "rank": 3,
+          "rose": true
+        }
+      ]
+    }
   },
   "correct": 27,
   "total": 30,

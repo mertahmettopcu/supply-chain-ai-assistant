@@ -36,7 +36,7 @@ flowchart TD
 
 ### Forecast accuracy
 
-I ran a rolling backtest over {origins} weeks. Every Sunday the model was retrained on all data up to that day and forecast the next seven days. The first {selection_weeks} weeks ({selection_first} to {selection_last}) were used only to choose a method, by weekly error, because orders are placed weekly. That choice was locked before I scored the last {holdout_weeks} weeks ({first} to {last}).
+I ran a rolling backtest over {origins} weeks. Every Sunday the model was retrained on all data up to that day and forecast the next seven days. Within the backtest, the first {selection_weeks} weeks ({selection_first} to {selection_last}) were used only to choose a method, by weekly error, because orders are placed weekly, and the following {holdout_weeks} weeks ({first} to {last}) were used to score it. To be transparent about the history: an earlier version scored only four weeks at the daily level. After a review I extended the backtest, added the weekly view and the four-week average, so the last eight holdout weeks had already been looked at during that earlier analysis. The holdout is separate from model selection, but it is not a test set that was never seen during development.
 
 | Method | Daily WAPE | Weekly WAPE | Bias |
 |---|---:|---:|---:|
@@ -48,11 +48,11 @@ WAPE is total absolute error divided by total units sold, so lower is better. We
 
 ![Weekly forecast error by week](reports/error.png)
 
-**What I take from this.** XGBoost has the lowest daily error, {daily_cut:.0%} below repeating last week, and it was the clear winner in the selection weeks. At the weekly level, where orders are actually decided, the simple four-week average did just as well and slightly better on the holdout. XGBoost beat it in only {ww[WeekdayAvg]} of {series_weeks} store, category and week combinations. Much of the daily advantage disappears once the days of a week are added up. I kept XGBoost because that was the locked choice, but for a real team I would start with the simpler, easier to explain method for weekly orders and use XGBoost where daily accuracy matters, such as staffing or daily deliveries. This is the kind of result you only see if you score a model at the level of the decision it supports.
+**What I take from this.** XGBoost has the lowest daily error, {daily_cut:.0%} below repeating last week, and it was the clear winner in the selection weeks. At the weekly level, where orders are actually decided, the simple four-week average did just as well and slightly better on the holdout. XGBoost beat it in only {ww[WeekdayAvg]} of {series_weeks} store, category and week combinations. Much of the daily advantage disappears once the days of a week are added up. I kept XGBoost because that was the choice from the selection weeks, but for a real team I would start with the simpler, easier to explain method for weekly orders and use XGBoost where daily accuracy matters, such as staffing or daily deliveries. This is the kind of result you only see if you score a model at the level of the decision it supports.
 
-**The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the {cf[weeks]}-week holdout it picked the actual largest rise {cf[hits]} times, one of the top three {cf[top3]} times, and the pair it picked did rise in {cf[rose]} of {cf[weeks]} weeks. It is a useful place to start a review, not a reliable ranking.
+**The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the {cf[weeks]}-week holdout XGBoost picked the actual largest rise {cf[hits]} times and one of the top three {cf[top3]} times. The four-week average did {cfa[hits]} and {cfa[top3]}. Both are a useful place to start a review, not a reliable ranking. The two methods can point to different pairs, so the demo lets a planner switch between them and flags when they disagree.
 
-**Forecast range.** The shaded range in the demo comes from forecast errors in the selection weeks only (the 10th and 90th percentile of actual divided by forecast, {iv[low]:.2f} to {iv[high]:.2f}). On the holdout it contained {iv[coverage]:.0%} of daily sales, close to the intended 80%.
+**Forecast range.** The shaded range in the demo comes from forecast errors in the selection weeks only (the 10th and 90th percentile of actual divided by forecast, {iv[low]:.2f} to {iv[high]:.2f}). On the holdout it contained {iv[coverage]:.0%} of daily sales, close to the intended 80%. Coverage is lower for Hobbies ({iv[by_category][HOBBIES]:.0%}) than for Foods ({iv[by_category][FOODS]:.0%}) and Household ({iv[by_category][HOUSEHOLD]:.0%}), because one range is shared by all categories.
 
 ### Question answering
 

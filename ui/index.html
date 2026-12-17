@@ -19,7 +19,19 @@ html,body{height:100%}
 body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:13.5px;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .shell{display:grid;grid-template-columns:216px 1fr 372px;height:100vh}
-.shell.solo{grid-template-columns:216px 1fr 0}
+.shell.solo,.shell.closed{grid-template-columns:216px 1fr 0}
+.shell.closed .asst{display:none}
+.opener{margin-left:auto;display:none;align-items:center;gap:7px;padding:7px 12px;border-radius:8px;background:var(--brand);color:#fff;font-weight:600;font-size:12.5px}
+.shell.closed:not(.solo) .opener{display:flex}
+.narrow .g2{grid-template-columns:1fr !important}
+.methodbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.mseg{display:flex;gap:6px}
+.mseg button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;line-height:1.25}
+.mseg button b{display:block;font-size:13px;font-weight:600}
+.mseg button small{font-size:11px;color:var(--ink3)}
+.mseg button.on{border-color:var(--brand);background:var(--brand2)}
+.mseg button.on b{color:var(--brand-d)}
+.disagree{margin-top:8px;padding-top:8px;border-top:1px dashed #efd9bf;font-size:12.5px;color:#7a4b06}
 .shell.solo .asst{display:none}
 
 /* sidebar */
@@ -244,7 +256,7 @@ pre.sql em{color:#f2c287;font-style:normal}
   </aside>
 
   <main class="main">
-    <div class="bar"><h1 id="pageTitle">Overview</h1><span class="sub" id="ctx"></span></div>
+    <div class="bar"><h1 id="pageTitle">Overview</h1><span class="sub" id="ctx"></span><button class="opener" id="opener">✦ Ask the data</button></div>
     <section class="page on" id="p-ov"></section>
     <section class="page" id="p-plan"></section>
     <section class="page" id="p-qs"></section>
@@ -253,7 +265,7 @@ pre.sql em{color:#f2c287;font-style:normal}
   </main>
 
   <aside class="asst">
-    <div class="asst-h"><div class="sp">✦</div><div><b>Ask the data</b><small>Plain English in, checked numbers out</small></div><button class="clr" id="clr">Clear</button></div>
+    <div class="asst-h"><div class="sp">✦</div><div><b>Ask the data</b><small>Plain English in, checked numbers out</small></div><button class="clr" id="clr">Clear</button><button class="clr" id="hideA" title="Hide the assistant" style="margin-left:10px;font-size:15px">✕</button></div>
     <div class="chat" id="chat"></div>
     <div class="asst-f" id="asstFoot"></div>
   </aside>
@@ -309,7 +321,7 @@ function go(p){
   document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on", n.dataset.p===p));
   document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on", s.id==="p-"+p));
   $("#pageTitle").textContent = TITLES[p]; hideTip(); context(p);
-  $("#shell").classList.toggle("solo", p==="ov");
+  $("#shell").classList.toggle("solo", p==="ov"); layout();
   if (p==="plan") drawDaily(); if (p==="acc") drawErr();
 }
 document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.p));
@@ -365,58 +377,67 @@ function drawPeek(x){
 }
 
 /* ---------- weekly plan ---------- */
-let pick = null, buffer = null;
+let pick = null, buffer = null, method = null;
+const nextOf = (x, m) => ((m || method || D.metrics.chosen) === "WeekdayAvg" ? x.next_avg : x.next);
+const topOf = m => [...D.series].sort((a,b)=>(nextOf(b,m)-b.last)-(nextOf(a,m)-a.last))[0];
 function cellColor(r){ const a = Math.min(Math.abs(r)/0.10, 1);
   return r>=0 ? `rgba(11,110,120,${0.07+0.30*a})` : `rgba(180,83,47,${0.07+0.30*a})`; }
 function planPage(){
-  const S = D.series, top = [...S].sort((a,b)=>(b.next-b.last)-(a.next-a.last))[0];
-  if (!pick) pick = top.store + "|" + top.category;
-  const M = D.metrics, wk = M.holdout[M.chosen].weekly_WAPE, cf = M.check_first; if (buffer===null) buffer = Math.max(1, Math.round(wk*100));
-  const T = D.totals, stores = D.scope.stores, cats = D.scope.categories;
+  const S = D.series;
+  const M = D.metrics; if (!method) method = M.chosen;
+  const wk = M.holdout[method].weekly_WAPE, cf = M.check_first_by[method];
+  if (buffer===null) buffer = Math.max(1, Math.round(M.holdout[M.chosen].weekly_WAPE*100));
+  const tops = Object.fromEntries(M.planners.map(m=>[m, topOf(m)])), others = M.planners.filter(m=>m!==method);
+  const differ = others.filter(m=>tops[m].store+tops[m].category !== tops[method].store+tops[method].category);
+  const top = topOf(method || D.metrics.chosen); if (!pick) pick = top.store + "|" + top.category;
+  const T = D.totals, stores = D.scope.stores, cats = D.scope.categories, tn = method==="WeekdayAvg" ? T.next_avg : T.next;
   $("#p-plan").innerHTML = `
+  <div class="methodbar"><span class="hint">Planning method</span><div class="mseg">${M.planners.map(m=>`<button data-m="${m}" class="${m===method?"on":""}"><b>${LBL[m]}</b><small>${m===M.chosen?"Chosen in the backtest":"Simple alternative, as good weekly"}</small></button>`).join("")}</div></div>
   <div class="strip">
     <div><div class="k">Sold last week</div><div class="v">${fmt(T.last)}</div><div class="d">${spct(T.last/T.prior-1)} vs prior week</div></div>
-    <div><div class="k">Forecast next week</div><div class="v">${fmt(T.next)}</div><div class="d">${spct(T.next/T.last-1)} vs last week</div></div>
+    <div><div class="k">Forecast next week</div><div class="v">${fmt(tn)}</div><div class="d">${spct(tn/T.last-1)} vs last week</div></div>
     <div><div class="k">Typical weekly error</div><div class="v">${pct(wk)}</div><div class="d">${M.holdout_weeks}-week holdout</div></div>
   </div>
-  <div class="alert"><div class="ic">!</div><div><b>Largest projected rise: ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]} (${top.store}), ${sgn(top.next-top.last)} units.</b>
-    <p>Review stock on hand and inbound shipments before adjusting replenishment. In the backtest this signal pointed to one of the three largest actual rises in ${cf.top3} of ${cf.weeks} weeks.</p></div>
+  <div class="alert"><div class="ic">!</div><div><b>Largest projected rise: ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]} (${top.store}), ${sgn(nextOf(top)-top.last)} units.</b>
+    <p>Review stock on hand and inbound shipments before adjusting replenishment. In the backtest this signal pointed to one of the three largest actual rises in ${cf.top3} of ${cf.weeks} weeks.</p>
+    ${differ.map(m=>`<div class="disagree"><b>Methods disagree.</b> ${LBL[m]} points to ${CAT[tops[m].category][0].toLowerCase()} at ${STORE[tops[m].store]} (${sgn(nextOf(tops[m],m)-tops[m].last)} units). Review both before finalizing the plan.</div>`).join("")}</div>
     <button class="go" id="whyBtn">Ask the assistant →</button></div>
   <div class="g2 mt" style="grid-template-columns:minmax(360px,1fr) 1.25fr">
     <div class="box"><div class="box-h"><h3>Where demand is moving</h3><span class="tag tag-fc">vs last week</span></div>
       <div class="box-b"><div class="matrix"><div></div>${cats.map(c=>`<div class="h">${catTag(c)}</div>`).join("")}
-        ${stores.map(s=>`<div class="h">${STORE[s]}<br>${s}</div>` + cats.map(c=>{ const x = S.find(z=>z.store===s&&z.category===c), r = x.next/x.last-1;
-          return `<button class="cell ${pick===s+"|"+c?"on":""}" data-k="${s}|${c}" style="background:${cellColor(r)}"><div class="u">${fmt(x.next)}</div><div class="c">${sgn(x.next-x.last)}</div><div class="c" style="opacity:.75">${spct(r)}</div></button>`; }).join("")).join("")}</div>
+        ${stores.map(s=>`<div class="h">${STORE[s]}<br>${s}</div>` + cats.map(c=>{ const x = S.find(z=>z.store===s&&z.category===c), r = nextOf(x)/x.last-1;
+          return `<button class="cell ${pick===s+"|"+c?"on":""}" data-k="${s}|${c}" style="background:${cellColor(r)}"><div class="u">${fmt(nextOf(x))}</div><div class="c">${sgn(nextOf(x)-x.last)}</div><div class="c" style="opacity:.75">${spct(r)}</div></button>`; }).join("")).join("")}</div>
         <div class="scale"><span>Falling</span><span class="sb"></span><span>Rising</span><span style="margin-left:auto">Click a cell</span></div></div></div>
-    <div class="box"><div class="box-h"><h3 id="dTitle"></h3><div class="r legend"><span><i class="ln" id="lgA"></i>Actual</span><span><i class="ln" style="border-top-style:dashed;border-color:var(--brand)"></i>Forecast</span><span><i class="sw" style="background:rgba(11,110,120,.15)"></i>80% range</span></div></div>
+    <div class="box"><div class="box-h"><h3 id="dTitle"></h3><div class="r legend"><span><i class="ln" id="lgA"></i>Actual</span><span><i class="ln" style="border-top-style:dashed;border-color:var(--brand)"></i>${LBL[method]}</span><span><i class="sw" style="background:rgba(11,110,120,.15)"></i>80% range</span></div></div>
       <div class="box-b" style="padding:10px 12px 8px"><div id="daily"></div><div class="hint" id="pairErr" style="margin-top:6px"></div></div></div>
   </div>
-  <details class="box mt fold"><summary class="box-h"><span class="chev">▸</span><h3>Order planning</h3><span class="tag tag-scen">Scenario</span><span class="hint">Turn the forecast into units to plan for, with a safety buffer</span></summary>
-    <div class="box-b" style="border-bottom:1px solid var(--line2)"><div class="slider-row"><span class="hint">Buffer on forecast</span><input type="range" id="buf" min="0" max="20" step="1" value="${buffer}"><b id="bV"></b></div></div>
+  <details class="box mt fold"><summary class="box-h"><span class="chev">▸</span><h3>Order planning</h3><span class="tag tag-scen">Scenario</span><span class="hint">Turn the forecast into units to plan for, with an illustrative buffer</span></summary>
+    <div class="box-b" style="border-bottom:1px solid var(--line2)"><div class="slider-row"><span class="hint">Illustrative buffer</span><input type="range" id="buf" min="0" max="20" step="1" value="${buffer}"><b id="bV"></b></div></div>
     <div id="bTable"></div>
-    <div class="box-b" style="padding-top:0"><p class="note">The default buffer equals the typical weekly forecast error. It is a rule of thumb, not a service level calculation. A real plan would add stock on hand, lead times and the cost of running out.</p></div></details>`;
+    <div class="box-b" style="padding-top:0"><p class="note">The buffer is an illustrative assumption. Move it to see how extra cover changes the plan. It is not a safety stock calculation. A real plan would add stock on hand, lead times and the cost of running out.</p></div></details>`;
   document.querySelectorAll(".cell").forEach(c=>c.onclick=()=>select(c.dataset.k));
   $("#buf").oninput = e => { buffer = +e.target.value; bufCalc(); };
   $("#whyBtn").onclick = () => askTested(22);
+  document.querySelectorAll(".mseg button").forEach(b=>b.onclick=()=>{ method = b.dataset.m; const t = topOf(method); pick = t.store+"|"+t.category; planPage(); drawDaily(); });
   bufCalc();
 }
 function select(k){ pick = k; document.querySelectorAll(".cell").forEach(x=>x.classList.toggle("on", x.dataset.k===k)); drawDaily(); bufCalc(); }
 function bufCalc(){
   const b = buffer/100, S = D.series; $("#bV").textContent = buffer + "%";
   const rows = [...S].sort((a,c)=>a.store.localeCompare(c.store)||a.category.localeCompare(c.category));
-  const tot = k => rows.reduce((a,x)=>a+k(x),0), bu = x => Math.round(x.next*b);
+  const tot = k => rows.reduce((a,x)=>a+k(x),0), bu = x => Math.round(nextOf(x)*b);
   $("#bTable").innerHTML = `<table class="t"><tr><th>Store</th><th>Category</th><th class="r">Last week</th><th class="r">Forecast</th><th class="r">Change</th><th class="r">Buffer</th><th class="r">Plan for</th></tr>` +
-    rows.map(x=>`<tr class="click ${pick===x.store+"|"+x.category?"sel":""}" data-k="${x.store}|${x.category}"><td>${STORE[x.store]} <span class="hint">${x.store}</span></td><td>${catTag(x.category)}</td><td class="r">${fmt(x.last)}</td><td class="r">${fmt(x.next)}</td><td class="r mono" style="color:${x.next>=x.last?"var(--brand)":"var(--bad)"}">${sgn(x.next-x.last)}</td><td class="r hint">+${fmt(bu(x))}</td><td class="r"><b>${fmt(x.next+bu(x))}</b></td></tr>`).join("") +
-    `<tr><td colspan="2"><b>All stores</b></td><td class="r"><b>${fmt(tot(x=>x.last))}</b></td><td class="r"><b>${fmt(tot(x=>x.next))}</b></td><td class="r mono"><b>${sgn(tot(x=>x.next-x.last))}</b></td><td class="r"><b>+${fmt(tot(bu))}</b></td><td class="r"><b>${fmt(tot(x=>x.next+bu(x)))}</b></td></tr></table>`;
+    rows.map(x=>`<tr class="click ${pick===x.store+"|"+x.category?"sel":""}" data-k="${x.store}|${x.category}"><td>${STORE[x.store]} <span class="hint">${x.store}</span></td><td>${catTag(x.category)}</td><td class="r">${fmt(x.last)}</td><td class="r">${fmt(nextOf(x))}</td><td class="r mono" style="color:${nextOf(x)>=x.last?"var(--brand)":"var(--bad)"}">${sgn(nextOf(x)-x.last)}</td><td class="r hint">+${fmt(bu(x))}</td><td class="r"><b>${fmt(nextOf(x)+bu(x))}</b></td></tr>`).join("") +
+    `<tr><td colspan="2"><b>All stores</b></td><td class="r"><b>${fmt(tot(x=>x.last))}</b></td><td class="r"><b>${fmt(tot(x=>nextOf(x)))}</b></td><td class="r mono"><b>${sgn(tot(x=>nextOf(x)-x.last))}</b></td><td class="r"><b>+${fmt(tot(bu))}</b></td><td class="r"><b>${fmt(tot(x=>nextOf(x)+bu(x)))}</b></td></tr></table>`;
   document.querySelectorAll("#bTable tr.click").forEach(r=>r.onclick=()=>select(r.dataset.k));
 }
 function drawDaily(){
   const el = $("#daily"); if (!el || !el.offsetWidth) return;
-  const [s,c] = pick.split("|"), x = D.series.find(z=>z.store===s&&z.category===c), iv = D.metrics.interval;
+  const [s,c] = pick.split("|"), x = D.series.find(z=>z.store===s&&z.category===c), mm = method || D.metrics.chosen, iv = D.metrics.intervals[mm], fi = mm==="WeekdayAvg" ? 3 : 1;
   const ser = D.metrics.series.find(z=>z.store===s&&z.category===c);
-  $("#pairErr").innerHTML = `Past weekly error for this pair: ` + ["XGBoost","WeekdayAvg","Seasonal"].map(m=>`${LBL[m]} <b>${pct(ser[m].weekly)}</b>`).join(" · ");
+  $("#pairErr").innerHTML = `Past weekly error for this pair: ` + ["XGBoost","WeekdayAvg","Seasonal"].map(m=>m===mm?`<span style="color:var(--ink)">${LBL[m]} <b>${pct(ser[m].weekly)}</b></span>`:`${LBL[m]} ${pct(ser[m].weekly)}`).join(" · ");
   $("#dTitle").innerHTML = `${STORE[s]} · ${CAT[c][0]} <span class="hint" style="font-weight:400">daily units</span>`; $("#lgA").style.borderColor = CAT[c][2];
-  const pts = x.daily.map(d=>({d:d[0], v:d[1], a:true})).concat(x.forecast.map(f=>({d:f[0], v:f[1], a:false})));
+  const pts = x.daily.map(d=>({d:d[0], v:d[1], a:true})).concat(x.forecast.map(f=>({d:f[0], v:f[fi], a:false})));
   const W = el.offsetWidth, H = 236, L = 42, R = 8, T = 10, B = 24;
   const max = Math.max(...pts.map(p=>p.v*(p.a?1:iv.high))) * 1.08;
   const X = i => L + i*(W-L-R)/(pts.length-1), Y = v => T + (H-T-B)*(1-v/max);
@@ -439,7 +460,7 @@ function drawDaily(){
   hit.onmousemove = e => { const bx = hit.getBoundingClientRect(); const i = Math.max(0, Math.min(pts.length-1, Math.round((e.clientX-bx.left)/bx.width*(pts.length-1))));
     const p = pts[i]; xh.setAttribute("x1",X(i)); xh.setAttribute("x2",X(i)); xh.style.display=""; xd.setAttribute("cx",X(i)); xd.setAttribute("cy",Y(p.v)); xd.setAttribute("stroke", p.a?CAT[c][2]:"#0b6e78"); xd.style.display="";
     const d = new Date(p.d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short", day:"numeric", month:"short"});
-    showTip(e, p.a ? `<b>${d}</b><br>Actual: ${fmt(p.v)} units` : `<b>${d}</b> · forecast<br>XGBoost: ${fmt(p.v)} units<br>80% range: ${fmt(p.v*iv.low)} to ${fmt(p.v*iv.high)}<br>Four-week average: ${fmt(x.forecast[i-na][3])}<br>Repeat last week: ${fmt(x.forecast[i-na][2])}`); };
+    showTip(e, p.a ? `<b>${d}</b><br>Actual: ${fmt(p.v)} units` : `<b>${d}</b> · forecast<br>${LBL[mm]}: ${fmt(p.v)} units<br>80% range: ${fmt(p.v*iv.low)} to ${fmt(p.v*iv.high)}<br>${mm==="XGBoost"?"Four-week average: "+fmt(x.forecast[i-na][3]):"XGBoost: "+fmt(x.forecast[i-na][1])}<br>Repeat last week: ${fmt(x.forecast[i-na][2])}`); };
   hit.onmouseleave = () => { xh.style.display="none"; xd.style.display="none"; hideTip(); };
 }
 
@@ -478,9 +499,9 @@ function accPage(){
     <div class="box"><div class="box-b"><div class="hint">Questions answered exactly</div><div class="v">${m.correct} / ${n}</div><div class="k">${modelName()}, one live run. Two misses were correct refusals.</div></div></div>
   </div>
   <div class="alert" style="border-left-color:var(--brand);border-color:#bfe0e1"><div class="ic" style="background:var(--brand2);color:var(--brand)">i</div><div><b>What I would tell a planning team</b>
-    <p>XGBoost is the most accurate day by day and it won the selection weeks, so it stays the chosen model. For weekly orders, a simple four-week average does as well and is easier to explain. I would start with the simple method for ordering and use XGBoost where daily accuracy matters, such as staffing or daily deliveries.</p></div></div>
+    <p>XGBoost is the most accurate day by day and it won the selection weeks, so it stays the default. For weekly orders, a simple four-week average does as well and is easier to explain. I would start with the simple method for ordering and use XGBoost where daily accuracy matters, such as staffing or daily deliveries.</p></div></div>
   <div class="box mt"><div class="box-h"><h3>Weekly forecast error by week</h3><div class="r legend">${MS.map(mm=>`<span><i class="ln" style="border-color:${MCOL[mm]}"></i>${LBL[mm]}</span>`).join("")}</div></div>
-    <div class="box-b"><div id="errChart"></div><p class="note">Every Sunday each method forecast the next seven days, with the model retrained on all data up to that day. The first ${m.selection_weeks} weeks chose the model by weekly error. That choice was locked before the last ${m.holdout_weeks} weeks were scored.</p></div></div>
+    <div class="box-b"><div id="errChart"></div><p class="note">Every Sunday each method forecast the next seven days, with the model retrained on all data up to that day. The first ${m.selection_weeks} weeks chose the model by weekly error and the following ${m.holdout_weeks} weeks scored it. The backtest was extended after an earlier, shorter analysis, so part of the holdout had been seen during development.</p></div></div>
   <div class="box mt"><div class="box-h"><h3>Holdout scores, ${dshort(m.first)} to ${dlong(m.last)}</h3></div>
     <table class="t"><tr><th>Method</th><th class="r">Selection weekly WAPE</th><th class="r">Holdout daily WAPE</th><th class="r">Holdout weekly WAPE</th><th class="r">Bias</th><th class="r">XGBoost better</th></tr>
     ${MS.map(mm=>`<tr><td>${mm===C?"<b>"+LBL[mm]+"</b> <span class='ty Forecast'>chosen</span>":LBL[mm]}</td><td class="r">${pct(v[mm].weekly_WAPE,2)}</td><td class="r">${pct(h[mm].WAPE,2)}</td><td class="r">${pct(h[mm].weekly_WAPE,2)}</td><td class="r mono">${spct(h[mm].bias)}</td><td class="r">${mm===C?"–":`${m.weekly_wins[mm]} of ${m.series_weeks}`}</td></tr>`).join("")}</table>
@@ -492,12 +513,11 @@ function accPage(){
       <div class="box-b" style="padding-top:4px"><p class="note">Lowest error in bold. ${MS.map(mm=>[mm, m.series.filter(r=>r[mm].weekly===best(r,"weekly")).length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).map(x=>`${LBL[x[0]]} is lowest for ${x[1]} pair${x[1]>1?"s":""}`).join(", ")}. No method wins everywhere.</p></div></div>
     <div>
       <div class="box"><div class="box-h"><h3>Is the largest-rise signal useful?</h3></div><div class="box-b">
-        <div class="typebar"><span>Largest rise</span><div class="track">${blocks(cf.hits, cf.weeks)}</div><span class="val">${cf.hits}/${cf.weeks}</span></div>
-        <div class="typebar"><span>In top three</span><div class="track">${blocks(cf.top3, cf.weeks)}</div><span class="val">${cf.top3}/${cf.weeks}</span></div>
-        <div class="typebar"><span>Pick rose</span><div class="track">${blocks(cf.rose, cf.weeks)}</div><span class="val">${cf.rose}/${cf.weeks}</span></div>
+        <table class="t"><tr><th></th>${m.planners.map(p=>`<th class="r">${LBL[p]}</th>`).join("")}</tr>
+        ${[["hits","Picked the largest rise"],["top3","Pick in the actual top three"],["rose","Pick actually rose"]].map(([k,l])=>`<tr><td>${l}</td>${m.planners.map(p=>`<td class="r">${m.check_first_by[p][k]} of ${m.check_first_by[p].weeks}</td>`).join("")}</tr>`).join("")}</table>
         <p class="note">Each holdout week, the pair with the largest projected rise compared with what actually rose most. A good place to start a review, not a reliable ranking.</p></div></div>
       <div class="box mt"><div class="box-h"><h3>Is the 80% range honest?</h3></div><div class="box-b">
-        <p style="color:var(--ink2);line-height:1.55">The shaded range on the weekly plan comes from selection week errors only, ${Math.round((iv.low-1)*100)}% to +${Math.round((iv.high-1)*100)}% around each daily forecast. On the holdout it contained <b>${Math.round(iv.coverage*100)}%</b> of daily sales.</p></div></div>
+        <p style="color:var(--ink2);line-height:1.55">The shaded range on the weekly plan comes from selection week errors only, ${Math.round((iv.low-1)*100)}% to +${Math.round((iv.high-1)*100)}% around each daily forecast. On the holdout it contained <b>${Math.round(iv.coverage*100)}%</b> of daily sales. Coverage is lower for Hobbies (${Math.round(iv.by_category.HOBBIES*100)}%) than for Foods (${Math.round(iv.by_category.FOODS*100)}%) and Household (${Math.round(iv.by_category.HOUSEHOLD*100)}%), because one range is shared by all categories.</p></div></div>
     </div>
   </div>
   <div class="g2 mt">
@@ -606,7 +626,7 @@ function renderChat(){
   el.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>askTested(+b.dataset.ask));
   el.scrollTop = el.scrollHeight;
 }
-function askTested(i){ if ($("#shell").classList.contains("solo")) go("qs"); thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false);
+function askTested(i){ if ($("#shell").classList.contains("solo")) go("qs"); if (!asstOpen) setAsst(true); thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false);
   thread.push({kind:"tested", i, q:D.questions[i], open:true}); renderChat(); }
 function footer(){
   const on = live.enabled, busy = !!pending;
@@ -619,6 +639,11 @@ function footer(){
     $("#liveGo").onclick = send; $("#liveQ").onkeydown = e => { if (e.key==="Enter") send(); }; }
 }
 $("#clr").onclick = () => { thread = [{kind:"intro"}]; renderChat(); };
+let asstOpen = innerWidth >= 1480;
+function setAsst(open){ asstOpen = open; $("#shell").classList.toggle("closed", !open); layout(); }
+function layout(){ const w = document.querySelector(".main").offsetWidth; document.body.classList.toggle("narrow", w < 980);
+  requestAnimationFrame(() => { drawDaily(); drawErr(); }); }
+$("#hideA").onclick = () => setAsst(false); $("#opener").onclick = () => setAsst(true);
 
 /* ---------- boot ---------- */
 let booted = false;
@@ -629,7 +654,7 @@ function render(args){
     $("#sideFoot").innerHTML = `<div class="row"><span>Data</span><b>Walmart M5</b></div><div class="row"><span>Period</span><b>${mo(D.scope.start)} to ${mo(D.scope.end)}</b></div><div class="row"><span>Forecast</span><b>XGBoost</b></div>
       <div class="badge"><i></i>${D.meta?"Evaluated live with "+modelName():"Offline replay"}</div>${args.repo?`<a class="gh" href="${esc(args.repo)}" target="_blank" rel="noopener">View code on GitHub ↗</a>`:""}`;
     [planPage, qsPage, accPage, aboutPage, ovPage].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
-    context("ov");
+    context("ov"); setAsst(asstOpen);
     thread = [{kind:"intro"}]; renderChat(); }
   live = args.live || {enabled:false, left:0};
   const a = args.answer;
@@ -638,7 +663,7 @@ function render(args){
   footer();
 }
 window.addEventListener("message", e => { if (e.data && e.data.type === "streamlit:render") render(e.data.args); });
-window.addEventListener("resize", () => { drawDaily(); drawErr(); });
+window.addEventListener("resize", layout);
 if (window.PREVIEW) render(window.PREVIEW); else Bridge.ready();
 </script>
 </body>
