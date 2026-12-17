@@ -1,0 +1,104 @@
+import io
+import json
+import os
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+from streamlit.testing.v1 import AppTest
+
+from run import evaluate
+from src.agent import Planner
+from src.demo import answer_live, payload
+from src.forecast import predict, KEYS, MODELS
+from src.query import compile_sql, connect
+from src.reference import answers
+from src.sample import ROOT, load
+
+
+class Checks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.df = load()
+        cls.out = ROOT / "reports"
+        cls.audit = pd.read_csv(cls.out/"backtest.csv", parse_dates=["origin", "day"])
+        cls.future = pd.read_csv(cls.out/"forecast.csv", parse_dates=["day"])
+        cls.stats = json.loads((cls.out/"metrics.json").read_text())
+
+    def test_backtest(self):
+        a = self.audit
+        self.assertTrue((a.day-a.origin).dt.days.between(1, 7).all())
+        self.assertFalse(a.duplicated(["day", *KEYS]).any())
+        known = self.df.set_index(["day", *KEYS]).units
+        prev = a.assign(day=a.day-pd.Timedelta(days=7)).set_index(["day", *KEYS]).index
+        np.testing.assert_array_equal(a.Seasonal, known.loc[prev])
+        cut = a.origin.min()
+        replay = predict(self.df[self.df.day <= cut])
+        np.testing.assert_allclose(replay.XGBoost, a[a.origin == cut].XGBoost)
+
+    def test_metrics(self):
+        test = self.audit.tail(252)
+        readme = (ROOT/"README.md").read_text(encoding="utf8")
+        for name in MODELS:
+            err = np.abs(test.units.to_numpy()-test[name].to_numpy())
+            ratio = err.sum()/test.units.sum()
+            self.assertAlmostEqual(ratio, self.stats["holdout"][name]["WAPE"])
+            self.assertIn(f"{ratio:.2%}", readme)
+            self.assertIn(f"{err.mean():.2f}", readme)
+        self.assertIn(f"{self.future.units.sum():,}", readme)
+        self.assertEqual(self.future.day.min(), self.df.day.max()+pd.Timedelta(days=1))
+        changes = self.future.groupby(KEYS).units.sum()-self.df.tail(63).groupby(KEYS).units.sum()
+        self.assertIn(f"{changes.max():+,}", readme)
+
+    def test_queries(self):
+        agent = Planner()
+        qs = (ROOT/"data/questions.txt").read_text().splitlines()
+        with connect(self.df, self.future) as db:
+            rows = evaluate(db, agent, qs, answers(self.df, self.future))
+        self.assertEqual([i+1 for i,r in enumerate(rows) if not r["correct"]], [9,29,30])
+        with self.assertRaises(ValueError):
+            compile_sql(dict(agent.plan(qs[0]), store="arbitrary text"))
+
+    def test_providers(self):
+        q, plan = next(iter(Planner().cache.items()))
+        for provider in ("openai", "anthropic"):
+            text = json.dumps(plan)
+            if provider == "openai":
+                response = dict(choices=[dict(message=dict(content=text))],
+                                usage=dict(prompt_tokens=100, completion_tokens=20))
+            else:
+                response = dict(content=[dict(type="text", text=text)],
+                                usage=dict(input_tokens=100, output_tokens=20))
+            env = {"LLM_PROVIDER": provider, provider.upper()+"_API_KEY":"mock"}
+            with patch.dict(os.environ, env), patch("src.agent.urlopen",
+                    return_value=io.BytesIO(json.dumps(response).encode())):
+                agent = Planner(True)
+                self.assertEqual(agent.plan(q), plan)
+                self.assertAlmostEqual(agent.usd, .000165 if provider=="openai" else .0002)
+
+    def test_demo(self):
+        app = AppTest.from_file(str(ROOT/"app.py"), default_timeout=30).run()
+        self.assertFalse(app.exception)
+        data = payload()
+        self.assertEqual(len(data["questions"]), 30)
+        self.assertEqual(sum(q["correct"] for q in data["questions"]), self.stats["correct"])
+        self.assertEqual(data["totals"]["next"], int(self.future.units.sum()))
+        self.assertEqual(len(data["series"]), 9)
+
+    def test_live_hook(self):
+        plan = dict(period="week", measure="sum", store="TX_1", category="HOBBIES",
+                    group="none", rank="none")
+
+        class Fake:
+            usd, model = 0.0, "fake"
+            def plan(self, question):
+                return plan
+        with patch.dict(os.environ, {"LIVE_DEMO": ""}):
+            self.assertIn("error", answer_live("anything"))
+        out = answer_live("Texas hobby units last week?", planner_factory=Fake)
+        week = self.df[self.df.day > self.df.day.max()-pd.Timedelta(days=7)]
+        expected = week[(week.store == "TX_1") & (week.category == "HOBBIES")].units.sum()
+        self.assertEqual(out["rows"], [[float(expected)]])
+        bad = answer_live("x", planner_factory=lambda: type("B", (), {"usd": 0, "plan": lambda s, q: dict(plan, measure="unsupported")})())
+        self.assertIn("error", bad)

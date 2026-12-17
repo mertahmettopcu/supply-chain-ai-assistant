@@ -1,0 +1,30 @@
+How many units did we sell last week?
+Break down last week's units by store.
+What were last week's totals by category?
+Which store sold the most food last week?
+Which store sold the fewest hobby units over the last four weeks?
+How many household units did Texas sell in the latest week?
+What did California sell by category in the prior week?
+How many units did Wisconsin sell over the latest four weeks?
+What were total food sales in units on the latest Sunday?
+Show daily household volume for the latest week.
+Which day sold the most units last week?
+What was California's weakest day for food over four weeks?
+Show my three biggest days for hobby sales in the last four weeks.
+How many units were sold across all dates?
+Break down the entire sample by store and category.
+What was the daily average across the chain last week?
+What was average daily food volume per store over four weeks?
+What were total unit sales for the week before last?
+How many more units did we sell last week versus the previous week?
+Show the week over week unit change by store.
+Which category gained the most units week over week?
+How did Texas food volume change compared with the previous week in units?
+Which store is forecast to lead next week in units?
+How many units are projected next week by category?
+How many household units are forecast for Wisconsin next week?
+What is the forecast for the whole sample next week?
+What did we sell on the first day of the sample?
+Which store had the highest average daily volume over the full period?
+Which store had the largest percentage growth last week versus the prior week?
+How many days in the past four weeks did Texas outsell Wisconsin?

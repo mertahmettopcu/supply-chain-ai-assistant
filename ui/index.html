@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f1; --panel:#ffffff; --side:#fbfbf9; --line:#e2e5e0; --line2:#eef0ec;
+  --ink:#131b1a; --ink2:#46524f; --ink3:#7b8783;
+  --brand:#0b6e78; --brand-d:#085a62; --brand2:#e4f2f2; --base:#a9b4b1;
+  --foods:#2a9d6f; --household:#8457b0; --hobbies:#c2711a;
+  --ok:#1f8a5b; --bad:#b4532f; --warm:#c2711a; --code:#0f2326;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:13.5px;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.shell{display:grid;grid-template-columns:216px 1fr 372px;height:100vh}
+.shell.solo{grid-template-columns:216px 1fr 0}
+.shell.solo .asst{display:none}
+
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 18px}
+.brand .m{width:30px;height:30px;border-radius:7px;background:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.brand b{font-size:13.5px;line-height:1.2;display:block}
+.brand small{font-size:11px;color:var(--ink3)}
+.nav-h{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:10px 8px 6px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:7px;color:var(--ink2);font-weight:500;text-align:left}
+.nav svg{flex-shrink:0;opacity:.7}
+.nav:hover{background:#eff1ee}
+.nav.on{background:var(--brand2);color:var(--brand-d);font-weight:600}
+.nav.on svg{opacity:1}
+.nav .c{margin-left:auto;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;font-size:11.5px;color:var(--ink3);line-height:1.55}
+.side-foot .row{display:flex;justify-content:space-between;margin-top:3px}
+.side-foot .row b{color:var(--ink2);font-weight:500}
+.badge{display:flex;align-items:center;gap:7px;margin-top:12px;padding:7px 9px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:500}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0}
+.gh{display:block;margin-top:8px;color:var(--brand);font-weight:600;text-decoration:none}
+
+/* main */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0}
+.bar h1{font-size:16px;font-weight:600;margin-right:6px}
+.sub{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{flex:1;overflow:auto;padding:20px 24px 32px;display:none}
+.page.on{display:block}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.box-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.box-h h3{font-size:13.5px;font-weight:600;white-space:nowrap}
+.box-h .r{margin-left:auto;display:flex;gap:12px;align-items:center}
+.box-b{padding:14px 16px}
+.hint{font-size:11.5px;color:var(--ink3)}
+.note{font-size:12px;color:var(--ink3);line-height:1.55;margin-top:10px}
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.tag-fc{background:var(--brand2);color:var(--brand-d)}.tag-scen{background:#fbeedd;color:#8a4e0d}
+.cat{display:inline-flex;align-items:center;gap:6px}
+.cat i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mt{margin-top:14px}
+
+/* KPI strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.strip>div{padding:13px 16px}
+.strip>div+div{border-left:1px solid var(--line2)}
+.strip .k{font-size:11.5px;color:var(--ink3)}
+.strip .v{font-size:22px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.strip .d{font-size:11.5px;margin-top:1px;color:var(--ink2);font-family:var(--mono)}
+.alert{display:flex;gap:14px;align-items:center;margin-top:14px;background:#fff;border:1px solid #efd9bf;border-left:4px solid var(--warm);border-radius:9px;padding:12px 16px}
+.alert .ic{width:30px;height:30px;border-radius:50%;background:#fbeedd;color:#8a4e0d;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.alert b{font-weight:600}
+.alert p{color:var(--ink2);font-size:12.5px;margin-top:1px}
+.alert .go{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--brand);white-space:nowrap}
+
+/* heatmap */
+.matrix{display:grid;grid-template-columns:70px repeat(3,1fr);gap:5px}
+.matrix .h{font-size:11.5px;color:var(--ink3);font-weight:500;padding:2px 4px;display:flex;align-items:center;line-height:1.3}
+.cell{border-radius:7px;padding:9px 10px;cursor:pointer;border:2px solid transparent;text-align:left}
+.cell:hover{border-color:rgba(19,27,26,.25)}
+.cell.on{border-color:var(--ink)}
+.cell .u{font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cell .c{font-family:var(--mono);font-size:11.5px;margin-top:1px}
+.scale{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink3);margin-top:10px}
+.scale .sb{height:7px;width:110px;border-radius:4px;background:linear-gradient(90deg,#e6b9a4,#f1f2ef 50%,#a6d1d4)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .ln{width:16px;height:0;border-top:2px solid}
+.legend .sw{width:11px;height:9px;border-radius:2px}
+svg text{font-family:"IBM Plex Sans",sans-serif}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;background:var(--side)}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums;vertical-align:top}
+table.t .r{text-align:right}
+table.t tr.click{cursor:pointer}
+table.t tr.click:hover td{background:#f6f8f6}
+table.t tr.sel td{background:var(--brand2)}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-row input{width:140px;accent-color:var(--brand)}
+.slider-row b{font-family:var(--mono);font-size:12.5px;width:34px}
+.mono{font-family:var(--mono);font-size:12px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.ty{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#eceeeb;color:var(--ink2);white-space:nowrap}
+.ty.Forecast{background:var(--brand2);color:var(--brand-d)}.ty.Change{background:#f0e9f6;color:#6b4192}.ty.Scope{background:#fbeedd;color:#8a4e0d}
+.seg{display:flex;gap:2px;background:#eceeeb;border-radius:7px;padding:2px}
+.seg button{padding:4px 10px;border-radius:5px;font-size:12px;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* accuracy */
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat3 .v{font-size:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat3 .k{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.45}
+.miss{border-left:3px solid var(--bad);padding:8px 12px;margin-top:10px;background:var(--side);border-radius:0 7px 7px 0}
+.miss.scope{border-left-color:var(--warm)}
+.miss .id{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.miss .mq{font-weight:500;margin-top:2px}
+.miss .w{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.typebar{display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:10px;margin:8px 0;font-size:12.5px}
+.typebar .track{height:9px;display:flex;gap:2px}
+.typebar .track i{flex:1;border-radius:2px}
+.typebar .val{text-align:right;font-family:var(--mono);font-size:12px}
+
+/* overview */
+.ov{max-width:1040px;margin:0 auto;padding:30px 8px 10px}
+.hero2{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--brand-d);background:var(--brand2);padding:5px 10px;border-radius:20px}
+.hero2 h2{font-size:36px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:16px 0 14px}
+.hero2 h2 span{color:var(--brand)}
+.hero2 p{font-size:15.5px;line-height:1.6;color:var(--ink2)}
+.acts{display:flex;gap:10px;margin-top:22px}
+.b1{padding:11px 18px;border-radius:8px;background:var(--brand);color:#fff;font-weight:600}
+.b1:hover{background:var(--brand-d)}
+.b2{padding:11px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600}
+.peek{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px -20px rgba(15,35,38,.25);overflow:hidden;transform:rotate(.6deg)}
+.peek-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--ink3)}
+.peek-h i{width:8px;height:8px;border-radius:50%;background:#e2e5e0}
+.peek-b{padding:14px}
+.peek .al{border-left:3px solid var(--warm);background:#fdf6ee;border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px}
+.peek .al b{display:block;font-size:14px;margin-bottom:2px}
+.peek .q{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.peek .q .u{align-self:flex-end;background:var(--code);color:#fff;padding:7px 11px;border-radius:10px 10px 3px 10px;font-size:12.5px}
+.peek .q .a{align-self:flex-start;border:1px solid var(--line);padding:7px 11px;border-radius:3px 10px 10px 10px;font-size:12.5px}
+.peek .q .a em{font-style:normal;color:var(--ok);font-weight:600;margin-left:6px}
+.dos{margin-top:46px}
+.dos h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:12px}
+.do{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid var(--line);cursor:pointer}
+.do:last-child{border-bottom:1px solid var(--line)}
+.do:hover .go2{color:var(--brand)}
+.do .ic{width:40px;height:40px;border-radius:10px;background:var(--brand2);color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.do b{font-size:15px;font-weight:600}
+.do p{font-size:13px;color:var(--ink2);margin-top:2px}
+.do .go2{margin-left:auto;font-weight:600;color:var(--ink3);white-space:nowrap}
+.proof{display:flex;gap:36px;margin-top:34px;padding:18px 4px 0;flex-wrap:wrap}
+.proof div{font-size:12.5px;color:var(--ink2);max-width:220px;line-height:1.45}
+.proof b{display:block;font-size:22px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.fine{font-size:11.5px;color:var(--ink3);margin-top:28px;line-height:1.5}
+details.fold>summary{list-style:none;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold .chev{transition:transform .15s;color:var(--ink3)}
+details.fold[open] .chev{transform:rotate(90deg)}
+
+/* about */
+.lead{font-size:15px;line-height:1.6;color:var(--ink2);max-width:760px}
+.pipe{display:flex;align-items:stretch}
+.pipe .st{flex:1;padding:12px 14px;border:1px solid var(--line);background:var(--side);border-radius:8px}
+.pipe .ar{display:grid;place-items:center;width:26px;color:var(--ink3)}
+.pipe .st .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.pipe .st b{display:block;margin:4px 0 3px;font-size:13px}
+.pipe .st p{font-size:12px;color:var(--ink2);line-height:1.5}
+.pipe .st.ai{border-color:#bfe0e1;background:var(--brand2)}
+.box-b ul{padding-left:18px}
+.box-b li{color:var(--ink2);line-height:1.6;margin:2px 0}
+
+/* assistant */
+.asst{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.asst-h{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);flex-shrink:0}
+.asst-h .sp{width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px}
+.asst-h b{font-size:14px}
+.asst-h small{display:block;font-size:11px;color:var(--ink3);font-weight:400}
+.asst-h .clr{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.asst-h .clr:hover{color:var(--ink)}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fcfcfb}
+.msg-u{align-self:flex-end;max-width:88%;background:var(--code);color:#fff;padding:9px 12px;border-radius:12px 12px 3px 12px;line-height:1.45}
+.msg-u small{display:block;font-size:10.5px;color:#7fc9c0;margin-bottom:2px;font-family:var(--mono)}
+.msg-a{align-self:flex-start;width:100%;background:#fff;border:1px solid var(--line);border-radius:3px 12px 12px 12px;padding:12px 13px}
+.msg-a .ans{font-size:13.5px;line-height:1.5}
+.msg-a .ans b{font-weight:600}
+.mini{margin-top:8px;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
+.mini table.t th{padding:5px 8px;font-size:10px}
+.mini table.t td{padding:5px 8px;font-size:12px}
+details.how{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
+details.how summary{cursor:pointer;font-size:12px;color:var(--brand);font-weight:600;list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary:before{content:"▸ "}
+details.how[open] summary:before{content:"▾ "}
+.planrow{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.pk{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:4px;background:var(--side);border:1px solid var(--line);color:var(--ink2)}
+.pk.dim{color:var(--ink3);border-style:dashed}
+.pk.hot{background:#fbeedd;border-color:#efd3b0;color:#8a4e0d}
+.pk em{font-style:normal;color:var(--ink3)}
+pre.sql{font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);color:#d7e4e2;border-radius:7px;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
+pre.sql b{color:#5fd0c4;font-weight:500}
+pre.sql em{color:#f2c287;font-style:normal}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:7px}
+.chk.c-ok{background:#e8f5ee;color:#1d5e3f}.chk.c-bad{background:#fbefe8;color:#7a3216}.chk.live{background:var(--brand2);color:var(--brand-d)}
+.sugg{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.sugg button{text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.sugg button:hover{border-color:#9ccbcf;color:var(--ink)}
+.asst-f{border-top:1px solid var(--line);padding:12px 14px;flex-shrink:0}
+.inrow{display:flex;gap:6px}
+.inrow input{flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);outline:none;min-width:0}
+.inrow input:focus{border-color:#8cc5c9;box-shadow:0 0 0 3px rgba(11,110,120,.1)}
+.inrow input:disabled{background:#f2f4f1;color:var(--ink3)}
+.inrow button{padding:0 14px;border-radius:8px;background:var(--brand);color:#fff;font-weight:600}
+.inrow button[disabled]{opacity:.4;cursor:not-allowed}
+.foot-note{font-size:11.5px;color:var(--ink3);margin-top:7px;line-height:1.45}
+.foot-note a{color:var(--brand);cursor:pointer;font-weight:600}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.typing{display:flex;gap:4px;padding:4px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+#tip{position:fixed;pointer-events:none;background:var(--code);color:#fff;font-size:12px;padding:8px 10px;border-radius:6px;line-height:1.5;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+@media (max-width:1250px){.shell{grid-template-columns:64px 1fr 340px}.side .lbl,.brand div,.nav-h,.side-foot,.nav .c{display:none}.nav{justify-content:center}.g2{grid-template-columns:1fr !important}}
+</style>
+</head>
+<body>
+<div class="shell solo" id="shell">
+  <aside class="side">
+    <div class="brand"><div class="m"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+      <div><b>Demand Desk</b><small>Supply chain AI assistant</small></div></div>
+    <button class="nav on" data-p="ov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Overview</span></button>
+    <div class="nav-h">Workspace</div>
+    <button class="nav" data-p="plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span class="lbl">Weekly plan</span></button>
+    <button class="nav" data-p="qs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="lbl">Tested questions</span><span class="c" id="navQ"></span></button>
+    <button class="nav" data-p="acc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="lbl">Accuracy</span></button>
+    <div class="nav-h">Project</div>
+    <button class="nav" data-p="about"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="lbl">How it works</span></button>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+
+  <main class="main">
+    <div class="bar"><h1 id="pageTitle">Overview</h1><span class="sub" id="ctx"></span></div>
+    <section class="page on" id="p-ov"></section>
+    <section class="page" id="p-plan"></section>
+    <section class="page" id="p-qs"></section>
+    <section class="page" id="p-acc"></section>
+    <section class="page" id="p-about"></section>
+  </main>
+
+  <aside class="asst">
+    <div class="asst-h"><div class="sp">✦</div><div><b>Ask the data</b><small>Plain English in, checked numbers out</small></div><button class="clr" id="clr">Clear</button></div>
+    <div class="chat" id="chat"></div>
+    <div class="asst-f" id="asstFoot"></div>
+  </aside>
+</div>
+<div id="tip"></div>
+
+<script>
+/* ---------- Streamlit component bridge (two-way) ---------- */
+const Bridge = {
+  send(type, data){ window.parent.postMessage(Object.assign({isStreamlitMessage:true, type}, data||{}), "*"); },
+  ready(){ this.send("streamlit:componentReady", {apiVersion:1}); this.send("streamlit:setFrameHeight", {height:900}); },
+  value(v){ this.send("streamlit:setComponentValue", {value:v, dataType:"json"}); }
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const sgn = n => (n>0?"+":n<0?"−":"") + fmt(Math.abs(n));
+const pct = (x,d=1) => (x*100).toFixed(d) + "%";
+const spct = x => (x>0?"+":x<0?"−":"") + (Math.abs(x)*100).toFixed(1) + "%";
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dshort = s => { const d = new Date(s+"T00:00:00"); return d.getDate() + " " + MON[d.getMonth()]; };
+const dlong = s => dshort(s) + " " + s.slice(0,4);
+const CAT = {FOODS:["Foods","var(--foods)","#2a9d6f"], HOUSEHOLD:["Household","var(--household)","#8457b0"], HOBBIES:["Hobbies","var(--hobbies)","#c2711a"]};
+const STORE = {CA_1:"California", TX_1:"Texas", WI_1:"Wisconsin"};
+const catTag = c => `<span class="cat"><i style="background:${CAT[c][1]}"></i>${CAT[c][0]}</span>`;
+const NOTES = {
+  "What were total food sales in units on the latest Sunday?": ["Format miss", "Right number, extra column. The model grouped the result by day, so it returned the date next to 10,683 units. The check expects the exact shape, so I counted it as a miss instead of loosening the check after seeing it."],
+  "Which store had the largest percentage growth last week versus the prior week?": ["Declined, out of scope", "Percentage growth is not one of the planner's options, because it needs a denominator and a rule for zero. The model declined instead of approximating, which is the behaviour I wanted."],
+  "How many days in the past four weeks did Texas outsell Wisconsin?": ["Declined, out of scope", "Counting days when one store beat another needs a day by day comparison before aggregating. The planner does not support it, and the model declined instead of inventing an answer."]
+};
+const SUGGEST = [22, 3, 20, 28];
+let D;
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY - r.height - 10;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y < 8) y = e.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+const hideTip = () => tip.style.opacity = 0;
+const modelName = () => { const m = D.meta && D.meta.model || "";
+  return m.includes("haiku-4-5") ? "Claude Haiku 4.5" : (m || "the model"); };
+function qType(q){ const p = q.plan || {};
+  if (p.measure==="unsupported") return "Scope"; if (p.period==="next") return "Forecast";
+  if (p.measure==="change") return "Change"; return "Sales"; }
+const TYPE_NAME = {Sales:"Sales", Change:"Change", Forecast:"Forecast", Scope:"Out of scope"};
+const numCell = x => typeof x === "number" ? (Number.isInteger(x) ? fmt(x) : x.toLocaleString("en-US",{maximumFractionDigits:1})) : esc(x);
+
+/* ---------- navigation ---------- */
+const TITLES = {ov:"Overview", plan:"Weekly plan", qs:"Tested questions", acc:"Accuracy", about:"How it works"};
+function go(p){
+  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on", n.dataset.p===p));
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on", s.id==="p-"+p));
+  $("#pageTitle").textContent = TITLES[p]; hideTip(); context(p);
+  $("#shell").classList.toggle("solo", p==="ov");
+  if (p==="plan") drawDaily(); if (p==="acc") drawErr();
+}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.p));
+function context(p){
+  const s = D.scope;
+  $("#ctx").textContent = {
+    ov: "What this assistant does, in one minute",
+    plan: `What to check for the week of ${dshort(s.next_start)} to ${dlong(s.next_end)}`,
+    qs: `The ${D.questions.length} questions used to test the assistant, and how each was answered`,
+    acc: "How accurate the forecast and the answers are",
+    about: "How a question becomes a checked answer"}[p];
+}
+
+/* ---------- overview ---------- */
+function ovPage(){
+  const h = D.metrics.holdout, S = D.series, top = [...S].sort((a,b)=>(b.next-b.last)-(a.next-a.last))[0];
+  const cut = Math.round((1-h.XGBoost.WAPE/h.Seasonal.WAPE)*100), cost = D.meta ? D.meta.usd : D.metrics.usd;
+  const q = D.questions[3];
+  const ic = d => `<div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${d}</svg></div>`;
+  $("#p-ov").innerHTML = `<div class="ov">
+  <div class="hero2"><div>
+    <span class="kicker">✦ Portfolio project · AI for supply chain</span>
+    <h2>Know which store to check <span>before Monday's order.</span></h2>
+    <p>Demand Desk forecasts next week's sales for three Walmart stores, points to where demand is moving, and answers questions about the numbers in plain English. Every answer shows how it was calculated.</p>
+    <div class="acts"><button class="b1" data-go="plan">Open the weekly plan →</button><button class="b2" data-go="qs">Try the assistant</button></div></div>
+    <div class="peek"><div class="peek-h"><i></i><i></i><i></i><span style="margin-left:6px">Demand Desk · week of ${dshort(D.scope.next_start)}</span></div>
+      <div class="peek-b"><div class="al"><b>Check ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]} first</b>Forecast ${sgn(top.next-top.last)} units on last week</div>
+        <div id="peekChart" style="margin-top:10px"></div>
+        <div class="q"><div class="u">${esc(q.question)}</div><div class="a">${q.rows[0][0]}, ${fmt(q.rows[0][1])} units<em>✓ checked</em></div></div></div></div>
+  </div>
+  <div class="dos"><h4>What you can do here</h4>
+    <div class="do" data-go="plan">${ic('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>')}<div><b>See where demand is moving next week</b><p>A forecast for every store and category, with the one to check first.</p></div><span class="go2">Weekly plan →</span></div>
+    <div class="do" data-go="qs">${ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}<div><b>Ask the data a question</b><p>Pick one of ${D.questions.length} tested questions and see the plan, the SQL and the check.</p></div><span class="go2">Questions →</span></div>
+    <div class="do" data-go="acc">${ic('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>')}<div><b>Judge how reliable it is</b><p>Forecast error on unseen weeks, and every answer the model got wrong.</p></div><span class="go2">Accuracy →</span></div>
+  </div>
+  <div class="proof">
+    <div><b>${cut}% less error</b>than repeating last week's sales</div>
+    <div><b>${D.metrics.correct} of ${D.questions.length}</b>questions answered exactly by ${modelName()}</div>
+    <div><b>$${cost!=null?cost.toFixed(3):"–"}</b>model cost for the full test</div>
+  </div>
+  <p class="fine">Built on real Walmart data from the M5 competition, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}. This is a historical simulation. The demo replays one saved live run and makes no API calls. <a style="color:var(--brand);cursor:pointer;font-weight:600" data-go="about">How it works →</a></p>
+  </div>`;
+  document.querySelectorAll("#p-ov [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  drawPeek(top);
+}
+function drawPeek(x){
+  const el = $("#peekChart"); if (!el || !el.offsetWidth) return;
+  const pts = x.daily.slice(-21).map(d=>d[1]).concat(x.forecast.map(f=>f[1])), na = 21;
+  const W = el.offsetWidth, H = 90, max = Math.max(...pts)*1.1, min = Math.min(...pts)*0.85;
+  const X = i => 4 + i*(W-8)/(pts.length-1), Y = v => 4 + (H-8)*(1-(v-min)/(max-min));
+  const a = pts.slice(0,na).map((v,i)=>`${i?"L":"M"}${X(i)},${Y(v)}`).join(""), f = pts.slice(na-1).map((v,i)=>`${i?"L":"M"}${X(na-1+i)},${Y(v)}`).join("");
+  el.innerHTML = `<svg width="${W}" height="${H}" style="display:block"><rect x="${X(na-0.5)}" y="0" width="${W-X(na-0.5)}" height="${H}" fill="#f2f7f7" rx="4"/><path d="${a}" fill="none" stroke="${CAT[x.category][2]}" stroke-width="2"/><path d="${f}" fill="none" stroke="#0b6e78" stroke-width="2" stroke-dasharray="4 3"/><text x="${W-6}" y="14" text-anchor="end" font-size="10.5" fill="#0b6e78" font-weight="600">Next week</text></svg>`;
+}
+
+/* ---------- weekly plan ---------- */
+let pick = null, buffer = null;
+function cellColor(r){ const a = Math.min(Math.abs(r)/0.10, 1);
+  return r>=0 ? `rgba(11,110,120,${0.07+0.30*a})` : `rgba(180,83,47,${0.07+0.30*a})`; }
+function planPage(){
+  const S = D.series, top = [...S].sort((a,b)=>(b.next-b.last)-(a.next-a.last))[0];
+  if (!pick) pick = top.store + "|" + top.category;
+  const wape = D.metrics.holdout.XGBoost.WAPE; if (buffer===null) buffer = Math.round(wape*100);
+  const T = D.totals, stores = D.scope.stores, cats = D.scope.categories;
+  $("#p-plan").innerHTML = `
+  <div class="strip">
+    <div><div class="k">Sold last week</div><div class="v">${fmt(T.last)}</div><div class="d">${spct(T.last/T.prior-1)} vs prior week</div></div>
+    <div><div class="k">Forecast next week</div><div class="v">${fmt(T.next)}</div><div class="d">${spct(T.next/T.last-1)} vs last week</div></div>
+    <div><div class="k">Typical forecast error</div><div class="v">±${pct(wape)}</div><div class="d">holdout WAPE</div></div>
+  </div>
+  <div class="alert"><div class="ic">!</div><div><b>Check ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]} (${top.store}) first.</b>
+    <p>Forecast ${sgn(top.next-top.last)} units on last week, the largest rise of the nine pairs. Compare stock on hand and inbound shipments before changing orders.</p></div>
+    <button class="go" id="whyBtn">Ask the assistant →</button></div>
+  <div class="g2 mt" style="grid-template-columns:minmax(360px,1fr) 1.25fr">
+    <div class="box"><div class="box-h"><h3>Where demand is moving</h3><span class="tag tag-fc">vs last week</span></div>
+      <div class="box-b"><div class="matrix"><div></div>${cats.map(c=>`<div class="h">${catTag(c)}</div>`).join("")}
+        ${stores.map(s=>`<div class="h">${STORE[s]}<br>${s}</div>` + cats.map(c=>{ const x = S.find(z=>z.store===s&&z.category===c), r = x.next/x.last-1;
+          return `<button class="cell ${pick===s+"|"+c?"on":""}" data-k="${s}|${c}" style="background:${cellColor(r)}"><div class="u">${fmt(x.next)}</div><div class="c">${sgn(x.next-x.last)}</div><div class="c" style="opacity:.75">${spct(r)}</div></button>`; }).join("")).join("")}</div>
+        <div class="scale"><span>Falling</span><span class="sb"></span><span>Rising</span><span style="margin-left:auto">Click a cell</span></div></div></div>
+    <div class="box"><div class="box-h"><h3 id="dTitle"></h3><div class="r legend"><span><i class="ln" id="lgA"></i>Actual</span><span><i class="ln" style="border-top-style:dashed;border-color:var(--brand)"></i>Forecast</span><span><i class="sw" style="background:rgba(11,110,120,.15)"></i>±error</span></div></div>
+      <div class="box-b" style="padding:10px 12px 8px"><div id="daily"></div></div></div>
+  </div>
+  <details class="box mt fold"><summary class="box-h"><span class="chev">▸</span><h3>Order planning</h3><span class="tag tag-scen">Scenario</span><span class="hint">Turn the forecast into units to plan for, with a safety buffer</span></summary>
+    <div class="box-b" style="border-bottom:1px solid var(--line2)"><div class="slider-row"><span class="hint">Buffer on forecast</span><input type="range" id="buf" min="0" max="20" step="1" value="${buffer}"><b id="bV"></b></div></div>
+    <div id="bTable"></div>
+    <div class="box-b" style="padding-top:0"><p class="note">The default buffer equals the typical forecast error. It is a rule of thumb, not a service level calculation. A real plan would add stock on hand, lead times and the cost of running out.</p></div></details>`;
+  document.querySelectorAll(".cell").forEach(c=>c.onclick=()=>select(c.dataset.k));
+  $("#buf").oninput = e => { buffer = +e.target.value; bufCalc(); };
+  $("#whyBtn").onclick = () => askTested(22);
+  bufCalc();
+}
+function select(k){ pick = k; document.querySelectorAll(".cell").forEach(x=>x.classList.toggle("on", x.dataset.k===k)); drawDaily(); bufCalc(); }
+function bufCalc(){
+  const b = buffer/100, S = D.series; $("#bV").textContent = buffer + "%";
+  const rows = [...S].sort((a,c)=>a.store.localeCompare(c.store)||a.category.localeCompare(c.category));
+  const tot = k => rows.reduce((a,x)=>a+k(x),0), bu = x => Math.round(x.next*b);
+  $("#bTable").innerHTML = `<table class="t"><tr><th>Store</th><th>Category</th><th class="r">Last week</th><th class="r">Forecast</th><th class="r">Change</th><th class="r">Buffer</th><th class="r">Plan for</th></tr>` +
+    rows.map(x=>`<tr class="click ${pick===x.store+"|"+x.category?"sel":""}" data-k="${x.store}|${x.category}"><td>${STORE[x.store]} <span class="hint">${x.store}</span></td><td>${catTag(x.category)}</td><td class="r">${fmt(x.last)}</td><td class="r">${fmt(x.next)}</td><td class="r mono" style="color:${x.next>=x.last?"var(--brand)":"var(--bad)"}">${sgn(x.next-x.last)}</td><td class="r hint">+${fmt(bu(x))}</td><td class="r"><b>${fmt(x.next+bu(x))}</b></td></tr>`).join("") +
+    `<tr><td colspan="2"><b>All stores</b></td><td class="r"><b>${fmt(tot(x=>x.last))}</b></td><td class="r"><b>${fmt(tot(x=>x.next))}</b></td><td class="r mono"><b>${sgn(tot(x=>x.next-x.last))}</b></td><td class="r"><b>+${fmt(tot(bu))}</b></td><td class="r"><b>${fmt(tot(x=>x.next+bu(x)))}</b></td></tr></table>`;
+  document.querySelectorAll("#bTable tr.click").forEach(r=>r.onclick=()=>select(r.dataset.k));
+}
+function drawDaily(){
+  const el = $("#daily"); if (!el || !el.offsetWidth) return;
+  const [s,c] = pick.split("|"), x = D.series.find(z=>z.store===s&&z.category===c), wape = D.metrics.holdout.XGBoost.WAPE;
+  $("#dTitle").innerHTML = `${STORE[s]} · ${CAT[c][0]} <span class="hint" style="font-weight:400">daily units</span>`; $("#lgA").style.borderColor = CAT[c][2];
+  const pts = x.daily.map(d=>({d:d[0], v:d[1], a:true})).concat(x.forecast.map(f=>({d:f[0], v:f[1], a:false})));
+  const W = el.offsetWidth, H = 236, L = 42, R = 8, T = 10, B = 24;
+  const max = Math.max(...pts.map(p=>p.v*(p.a?1:1+wape))) * 1.08;
+  const X = i => L + i*(W-L-R)/(pts.length-1), Y = v => T + (H-T-B)*(1-v/max);
+  const step = Math.pow(10, Math.floor(Math.log10(max/4))); const nice = [1,2,2.5,5,10].map(k=>k*step).find(k=>max/k<=5);
+  let g = ""; for (let v=0; v<=max; v+=nice) g += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceeeb"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#7b8783">${fmt(v)}</text>`;
+  const na = x.daily.length, cut = X(na-0.5);
+  const act = pts.slice(0,na).map((p,i)=>`${i?"L":"M"}${X(i)},${Y(p.v)}`).join("");
+  const fc = [pts[na-1]].concat(pts.slice(na)).map((p,i)=>`${i?"L":"M"}${X(na-1+i)},${Y(p.v)}`).join("");
+  const up = pts.slice(na).map((p,i)=>`${X(na+i)},${Y(p.v*(1+wape))}`), lo = pts.slice(na).map((p,i)=>`${X(na+i)},${Y(p.v*(1-wape))}`).reverse();
+  let xl = ""; pts.forEach((p,i)=>{ if (i%14===0 || i===na) xl += `<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#7b8783">${dshort(p.d)}</text>`; });
+  el.innerHTML = `<svg width="${W}" height="${H}" style="display:block">${g}
+    <rect x="${cut}" y="${T}" width="${W-R-cut}" height="${H-T-B}" fill="#f2f7f7"/>
+    <polygon points="${up.concat(lo).join(" ")}" fill="rgba(11,110,120,.15)"/>
+    <path d="${act}" fill="none" stroke="${CAT[c][2]}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="${fc}" fill="none" stroke="#0b6e78" stroke-width="2" stroke-dasharray="5 4"/>
+    ${xl}<line id="xh" y1="${T}" y2="${H-B}" stroke="#131b1a" stroke-opacity=".25" style="display:none"/>
+    <circle id="xd" r="4.5" fill="#fff" stroke-width="2" style="display:none"/>
+    <rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/></svg>`;
+  const hit = el.querySelector("#hit"), xh = el.querySelector("#xh"), xd = el.querySelector("#xd");
+  hit.onmousemove = e => { const bx = hit.getBoundingClientRect(); const i = Math.max(0, Math.min(pts.length-1, Math.round((e.clientX-bx.left)/bx.width*(pts.length-1))));
+    const p = pts[i]; xh.setAttribute("x1",X(i)); xh.setAttribute("x2",X(i)); xh.style.display=""; xd.setAttribute("cx",X(i)); xd.setAttribute("cy",Y(p.v)); xd.setAttribute("stroke", p.a?CAT[c][2]:"#0b6e78"); xd.style.display="";
+    const d = new Date(p.d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short", day:"numeric", month:"short"});
+    showTip(e, p.a ? `<b>${d}</b><br>Actual: ${fmt(p.v)} units` : `<b>${d}</b> · forecast<br>XGBoost: ${fmt(p.v)} units<br>Range: ${fmt(p.v*(1-wape))} to ${fmt(p.v*(1+wape))}<br>Repeat last week: ${fmt(x.forecast[i-na][2])}`); };
+  hit.onmouseleave = () => { xh.style.display="none"; xd.style.display="none"; hideTip(); };
+}
+
+/* ---------- tested questions ---------- */
+let qFilter = "all";
+function shortResult(q){
+  if (!q.columns.length) return `<span class="hint">declined</span>`;
+  if (q.rows.length===1 && q.columns.length===1) return fmt(q.rows[0][0]);
+  return `<span class="hint">${q.rows.length} row${q.rows.length>1?"s":""}</span>`;
+}
+function qsPage(){
+  const qs = D.questions.map((q,i)=>({...q,i})).filter(q => qFilter==="all" || (qFilter==="ok"?q.correct:!q.correct));
+  $("#p-qs").innerHTML = `<div class="box"><div class="box-h"><h3>Questions written before the live run</h3>
+    <div class="r"><span class="hint">Click a row to open it in the assistant</span><div class="seg" id="seg"><button data-f="all">All</button><button data-f="ok">Exact</button><button data-f="bad">Missed</button></div></div></div>
+    <table class="t"><tr><th style="width:36px">#</th><th>Question</th><th>Type</th><th>Plan chosen by the model</th><th class="r">Result</th><th class="r">Check</th></tr>
+    ${qs.map(q=>{ const t = qType(q), p = q.plan||{}; const parts = ["period","measure","store","category","group","rank"].filter(k=>!["all","none"].includes(p[k])).map(k=>p[k]);
+      return `<tr class="click" data-i="${q.i}"><td class="mono hint">${String(q.i+1).padStart(2,"0")}</td><td>${esc(q.question)}</td><td><span class="ty ${t}">${TYPE_NAME[t]}</span></td><td class="mono" style="color:var(--ink2)">${esc(parts.join(" · "))}</td><td class="r">${shortResult(q)}</td><td class="r ${q.correct?"ok":"bad"}">${q.correct?"✓":"✗"}</td></tr>`; }).join("")}</table></div>`;
+  document.querySelectorAll("#seg button").forEach(b=>{ b.classList.toggle("on", b.dataset.f===qFilter); b.onclick=()=>{ qFilter=b.dataset.f; qsPage(); }; });
+  document.querySelectorAll("#p-qs tr.click").forEach(r=>r.onclick=()=>askTested(+r.dataset.i));
+}
+
+/* ---------- accuracy ---------- */
+function accPage(){
+  const m = D.metrics, h = m.holdout, v = m.validation, n = D.questions.length;
+  const types = ["Sales","Change","Forecast","Scope"].map(t=>{ const qs = D.questions.filter(q=>qType(q)===t); return [t, qs.filter(q=>q.correct).length, qs.length]; }).filter(t=>t[2]);
+  const misses = D.questions.map((q,i)=>({...q,i})).filter(q=>!q.correct);
+  $("#p-acc").innerHTML = `
+  <div class="stat3">
+    <div class="box"><div class="box-b"><div class="hint">XGBoost forecast error</div><div class="v" style="color:var(--brand)">${pct(h.XGBoost.WAPE)}</div><div class="k">WAPE on four unseen weeks. Repeating last week gave ${pct(h.Seasonal.WAPE)}.</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">Error reduction</div><div class="v">${Math.round((1-h.XGBoost.WAPE/h.Seasonal.WAPE)*100)}%</div><div class="k">Less absolute error than the baseline, on the same weeks.</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">Questions answered exactly</div><div class="v">${m.correct} / ${n}</div><div class="k">${modelName()}, one live run. Two misses were correct refusals.</div></div></div>
+  </div>
+  <div class="box mt"><div class="box-h"><h3>Weekly forecast error (WAPE)</h3><div class="r legend"><span><i class="sw" style="background:#0b6e78"></i>XGBoost</span><span><i class="sw" style="background:#a9b4b1"></i>Repeat last week</span></div></div>
+    <div class="box-b"><div id="errChart"></div><p class="note">I chose the model on the first four weeks and locked that choice before scoring the last four. Each week the model was retrained on all data up to that Sunday.</p></div></div>
+  <div class="g2 mt">
+    <div class="box"><div class="box-h"><h3>Forecast scores</h3></div>
+      <table class="t"><tr><th>Method</th><th class="r">Selection WAPE</th><th class="r">Holdout WAPE</th><th class="r">Holdout MAE</th></tr>
+      <tr><td><b>XGBoost</b></td><td class="r">${pct(v.XGBoost.WAPE,2)}</td><td class="r"><b>${pct(h.XGBoost.WAPE,2)}</b></td><td class="r">${h.XGBoost.MAE.toFixed(1)}</td></tr>
+      <tr><td>Repeat last week</td><td class="r">${pct(v.Seasonal.WAPE,2)}</td><td class="r">${pct(h.Seasonal.WAPE,2)}</td><td class="r">${h.Seasonal.MAE.toFixed(1)}</td></tr></table>
+      <div class="box-b" style="padding-top:4px"><p class="note">WAPE is total absolute error divided by units sold. MAE is the average daily error in units per store and category. No feature uses sales from inside the forecast week.</p></div></div>
+    <div class="box"><div class="box-h"><h3>Question answering by type</h3></div><div class="box-b">
+      ${types.map(t=>`<div class="typebar"><span>${TYPE_NAME[t[0]]}</span><div class="track">${Array.from({length:t[2]},(_,k)=>`<i style="background:${k<t[1]?"var(--brand)":"#e8c9b8"}"></i>`).join("")}</div><span class="val">${t[1]}/${t[2]}</span></div>`).join("")}
+      <p class="note">One block per question, filled when every row, key and number matched an independent pandas calculation.</p></div></div>
+  </div>
+  <div class="box mt"><div class="box-h"><h3>Every miss, kept in the score</h3></div><div class="box-b" style="padding-top:4px">
+    ${misses.map(q=>{ const nt = NOTES[q.question] || ["Miss", q.error]; return `<div class="miss ${q.plan&&q.plan.measure==="unsupported"?"scope":""}"><div class="id">Question ${q.i+1} · ${nt[0]}</div><div class="mq">${esc(q.question)}</div><div class="w">${esc(nt[1])}</div></div>`; }).join("")}</div></div>`;
+}
+function drawErr(){
+  const el = $("#errChart"); if (!el || !el.offsetWidth) return;
+  const E = D.weekly_error, W = el.offsetWidth, H = 210, L = 36, R = 6, T = 24, B = 26;
+  const max = Math.max(...E.flatMap(e=>[e.XGBoost,e.Seasonal]))*1.18;
+  const gw = (W-L-R)/E.length, bw = Math.min(22, gw*0.28), Y = v => T + (H-T-B)*(1-v/max);
+  let s = "";
+  [0.05,0.10,0.15].filter(v=>v<max).forEach(v=>{ s += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceeeb"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#7b8783">${v*100}%</text>`; });
+  s += `<text x="${L+4}" y="${T-9}" font-size="10.5" font-weight="600" fill="#7b8783" letter-spacing=".06em">MODEL SELECTION</text>`;
+  s += `<rect x="${L+gw*4}" y="${T-22}" width="${gw*4}" height="${H-B-T+22}" fill="#eef6f6"/><text x="${L+gw*4+8}" y="${T-9}" font-size="10.5" font-weight="600" fill="#0b6e78" letter-spacing=".06em">HOLDOUT</text>`;
+  E.forEach((e,i)=>{ const cx = L + gw*i + gw/2;
+    [["XGBoost","#0b6e78",-1],["Seasonal","#a9b4b1",1]].forEach(([k,col,sd])=>{ const x = cx + (sd<0?-bw-1:1), y = Y(e[k]);
+      s += `<path d="M${x},${H-B} V${y+4} Q${x},${y} ${x+4},${y} H${x+bw-4} Q${x+bw},${y} ${x+bw},${y+4} V${H-B} Z" fill="${col}"/>`; });
+    s += `<text x="${cx-bw/2-1}" y="${Y(e.XGBoost)-5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#131b1a">${(e.XGBoost*100).toFixed(1)}</text>`;
+    s += `<text x="${cx}" y="${H-7}" text-anchor="middle" font-size="10.5" fill="#7b8783">${dshort(e.start)}</text>`;
+    s += `<rect class="eh" data-i="${i}" x="${L+gw*i}" y="${T}" width="${gw}" height="${H-B-T}" fill="transparent"/>`; });
+  s += `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#c9cfca"/>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" style="display:block">${s}</svg>`;
+  el.querySelectorAll(".eh").forEach(r=>{ r.onmousemove = ev => { const e = E[+r.dataset.i];
+    showTip(ev, `<b>Week of ${dshort(e.start)}</b> · ${+r.dataset.i<4?"selection":"holdout"}<br>XGBoost: ${pct(e.XGBoost)}<br>Repeat last week: ${pct(e.Seasonal)}<br>${fmt(e.units)} units sold`); };
+    r.onmouseleave = hideTip; });
+}
+
+/* ---------- about ---------- */
+function aboutPage(){
+  const s = D.scope, cost = D.meta ? D.meta.usd : D.metrics.usd;
+  $("#p-about").innerHTML = `
+  <p class="lead">Every Monday a replenishment planner has to decide which store and category needs attention first. Demand Desk forecasts the coming week, shows where demand is moving, and lets the planner check any number by asking in plain English. The language model never touches the data directly. It only fills in a small plan, and Python does the rest.</p>
+  <div class="box mt"><div class="box-h"><h3>From question to checked answer</h3></div><div class="box-b"><div class="pipe">
+    <div class="st"><div class="n">01</div><b>Question</b><p>The planner asks in plain English.</p></div><div class="ar">→</div>
+    <div class="st ai"><div class="n">02 · ${modelName()}</div><b>Plan</b><p>Picks a window, measure and filters from fixed lists, or declines.</p></div><div class="ar">→</div>
+    <div class="st"><div class="n">03 · Python</div><b>SQL</b><p>Validates the plan and builds the query. No model text reaches the database.</p></div><div class="ar">→</div>
+    <div class="st"><div class="n">04 · DuckDB</div><b>Answer</b><p>Runs on the sales data. Every step is shown next to the answer.</p></div>
+  </div></div></div>
+  <div class="g2 mt">
+    <div class="box"><div class="box-h"><h3>Why a planning team would use it</h3></div><div class="box-b"><ul>
+      <li>One screen shows where demand is moving before orders are reviewed.</li>
+      <li>Managers check numbers themselves instead of waiting for an analyst.</li>
+      <li>Each answer shows its plan and SQL, so it can be audited.</li>
+      <li>The pattern fits any sales, stock or operations table a team already has.</li></ul></div></div>
+    <div class="box"><div class="box-h"><h3>Why the results can be trusted</h3></div><div class="box-b"><ul>
+      <li>Real Walmart sales from the M5 competition.</li>
+      <li>The forecast model was chosen on earlier weeks and scored on later ones.</li>
+      <li>Every answer is compared row by row with an independent calculation.</li>
+      <li>The full live test cost $${cost!=null?cost.toFixed(3):"–"}. Misses stay in the score.</li></ul></div></div>
+  </div>
+  <div class="g2 mt">
+    <div class="box"><div class="box-h"><h3>Data</h3></div><table class="t">
+      <tr><td>Source</td><td class="r">Walmart M5 competition</td></tr><tr><td>Stores</td><td class="r">${s.stores.map(x=>STORE[x]+" "+x).join(", ")}</td></tr>
+      <tr><td>Categories</td><td class="r">${s.categories.map(c=>CAT[c][0]).join(", ")}</td></tr><tr><td>Period</td><td class="r">${dlong(s.start)} to ${dlong(s.end)}</td></tr>
+      <tr><td>Rows</td><td class="r">${fmt(s.rows)} daily totals</td></tr></table></div>
+    <div class="box"><div class="box-h"><h3>Limits and next step</h3></div><div class="box-b"><ul>
+      <li>Sales cannot show demand lost to stockouts.</li><li>No prices, promotions or stock levels yet.</li>
+      <li>One live run on 30 questions written before it.</li></ul>
+      <p class="note" style="margin-top:8px">Next: add stock on hand and supplier lead times so the plan can suggest order quantities, then test on questions written by planners.</p></div></div>
+  </div>`;
+}
+
+/* ---------- assistant ---------- */
+let live = {enabled:false, left:0}, pending = null, lastNonce = null, thread = [];
+function sqlHtml(s){ return esc(s).replace(/'([^']*)'/g, "<em>'$1'</em>")
+  .replace(/\b(SELECT|FROM|WHERE|AND|GROUP BY|ORDER BY|LIMIT|AS|SUM|AVG|BETWEEN|DESC|ASC|MAX|MIN)\b/g, "<b>$1</b>"); }
+function planChips(p){ if (!p) return "";
+  const names = {period:"window", measure:"measure", store:"store", category:"category", group:"group", rank:"rank"};
+  return `<div class="planrow">${Object.keys(names).map(k=>`<span class="pk ${["all","none"].includes(p[k])?"dim":""} ${p[k]==="unsupported"?"hot":""}"><em>${names[k]}</em> ${esc(p[k])}</span>`).join("")}</div>`; }
+function answerText(q){
+  if (!q.columns || !q.columns.length) return q.plan && q.plan.measure==="unsupported"
+    ? "I can't answer this one exactly with the measures I have, so I declined instead of guessing." : "No query was run.";
+  const r = q.rows, c = q.columns;
+  if (r.length===1 && c.length===1) return `<b>${numCell(r[0][0])}</b> units.`;
+  if (r.length===1) return c.map((k,j)=>j<c.length-1?esc(r[0][j]):`<b>${numCell(r[0][j])}</b> units`).join(" · ") + ".";
+  return `Here are ${r.length} rows.`;
+}
+function miniTable(q){
+  if (!q.columns || !q.columns.length || q.rows.length===1) return "";
+  const num = x => typeof x === "number";
+  return `<div class="mini"><table class="t"><tr>${q.columns.map((c,j)=>`<th class="${num(q.rows[0][j])?"r":""}">${esc(c)}</th>`).join("")}</tr>` +
+    q.rows.slice(0,8).map(r=>`<tr>${r.map(x=>`<td class="${num(x)?"r":""}">${numCell(x)}</td>`).join("")}</tr>`).join("") +
+    `</table></div>` + (q.rows.length>8?`<div class="hint" style="margin-top:4px">Showing 8 of ${q.rows.length} rows</div>`:"");
+}
+function bubble(m){
+  if (m.kind==="intro") return `<div class="msg-a"><div class="ans">I answer questions about sales and next week's forecast for three Walmart stores. Each answer shows the plan I chose and the SQL that Python ran, so you can check it.</div>
+    <div class="sugg">${SUGGEST.map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}</div></div>`;
+  if (m.kind==="wait") return `<div class="msg-u">${esc(m.q)}</div><div class="msg-a"><div class="typing"><i></i><i></i><i></i></div></div>`;
+  const q = m.q, isLive = m.kind==="live";
+  let check;
+  if (isLive) check = q.error ? `<div class="chk c-bad">! ${esc(q.error)}</div>` : `<div class="chk live">✦ Live answer. Not in the test set, so there is no reference to check it against.${q.usd!=null?` Cost $${q.usd.toFixed(5)}.`:""}</div>`;
+  else if (q.correct) check = `<div class="chk c-ok">✓ Matches the independent pandas calculation.</div>`;
+  else { const n = NOTES[q.question] || ["Miss", q.error]; check = `<div class="chk c-bad">✗ <span><b>${n[0]}.</b> ${esc(n[1])}</span></div>`; }
+  return `<div class="msg-u">${isLive?"<small>live</small>":`<small>test question ${m.i+1}</small>`}${esc(q.question)}</div>
+    <div class="msg-a"><div class="ans">${q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${miniTable(q)}
+      <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}</details>${check}</div>`;
+}
+function renderChat(){
+  const el = $("#chat"); el.innerHTML = thread.map(bubble).join("");
+  el.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>askTested(+b.dataset.ask));
+  el.scrollTop = el.scrollHeight;
+}
+function askTested(i){ if ($("#shell").classList.contains("solo")) go("qs"); thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false);
+  thread.push({kind:"tested", i, q:D.questions[i], open:true}); renderChat(); }
+function footer(){
+  const on = live.enabled, busy = !!pending;
+  $("#asstFoot").innerHTML = `<div class="inrow"><input id="liveQ" maxlength="400" placeholder="${on?"Ask about sales or the forecast":"Live questions are off in this demo"}" ${on&&!busy?"":"disabled"}><button id="liveGo" ${on&&!busy?"":"disabled"}>${busy?'<span class="spin"></span>':"Ask"}</button></div>
+    <div class="foot-note">${on?`✦ Sent to the model live · ${live.left} left this session`:`🔒 This public demo replays one saved live run and makes no API calls. Try a suggestion or <a id="browse">browse all ${D.questions.length} tested questions</a>.`}</div>`;
+  const b = $("#browse"); if (b) b.onclick = () => go("qs");
+  if (on && !busy){ const send = () => { const q = $("#liveQ").value.trim(); if (!q) return;
+      pending = {question:q, nonce: Date.now()+"-"+Math.random().toString(36).slice(2)};
+      thread.push({kind:"wait", q}); renderChat(); Bridge.value(pending); footer(); };
+    $("#liveGo").onclick = send; $("#liveQ").onkeydown = e => { if (e.key==="Enter") send(); }; }
+}
+$("#clr").onclick = () => { thread = [{kind:"intro"}]; renderChat(); };
+
+/* ---------- boot ---------- */
+let booted = false;
+function render(args){
+  if (!booted) { booted = true; D = args.data;
+    $("#navQ").textContent = D.metrics.correct + "/" + D.questions.length;
+    const mo = s => MON[+s.slice(5,7)-1] + " " + s.slice(0,4);
+    $("#sideFoot").innerHTML = `<div class="row"><span>Data</span><b>Walmart M5</b></div><div class="row"><span>Period</span><b>${mo(D.scope.start)} to ${mo(D.scope.end)}</b></div><div class="row"><span>Forecast</span><b>XGBoost</b></div>
+      <div class="badge"><i></i>${D.meta?"Evaluated live with "+modelName():"Offline replay"}</div>${args.repo?`<a class="gh" href="${esc(args.repo)}" target="_blank" rel="noopener">View code on GitHub ↗</a>`:""}`;
+    planPage(); qsPage(); accPage(); aboutPage(); ovPage(); context("ov");
+    thread = [{kind:"intro"}]; renderChat(); }
+  live = args.live || {enabled:false, left:0};
+  const a = args.answer;
+  if (a && a.nonce !== lastNonce) { lastNonce = a.nonce; pending = null;
+    thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false); thread.push({kind:"live", q:a, open:true}); renderChat(); }
+  footer();
+}
+window.addEventListener("message", e => { if (e.data && e.data.type === "streamlit:render") render(e.data.args); });
+window.addEventListener("resize", () => { drawDaily(); drawErr(); });
+if (window.PREVIEW) render(window.PREVIEW); else Bridge.ready();
+</script>
+</body>
+</html>

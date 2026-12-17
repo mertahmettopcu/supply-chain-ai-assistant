@@ -1,0 +1,32 @@
+{
+  "validation": {
+    "Seasonal": {
+      "MAE": 140.13095238095238,
+      "WAPE": 0.10765764667146324
+    },
+    "XGBoost": {
+      "MAE": 97.30290101066468,
+      "WAPE": 0.07475437195800001
+    }
+  },
+  "holdout": {
+    "Seasonal": {
+      "MAE": 142.45238095238096,
+      "WAPE": 0.10435252771019195
+    },
+    "XGBoost": {
+      "MAE": 108.37956903851222,
+      "WAPE": 0.07939271990891196
+    }
+  },
+  "chosen": "XGBoost",
+  "first": "2016-04-25",
+  "last": "2016-05-22",
+  "correct": 27,
+  "total": 30,
+  "accuracy": 0.9,
+  "source": "Live API run with claude-haiku-4-5-20251001 on 2026-12-17, replayed from saved responses",
+  "usd": null,
+  "summary": "XGBoost projects 82,193 units for 2016-05-23 to 2016-05-29. That is 4.3% below the latest week.",
+  "decision": "Check hobbies at CA_1 first. The largest projected increase is +304 units against last week. Compare available stock and inbound shipments before changing orders."
+}

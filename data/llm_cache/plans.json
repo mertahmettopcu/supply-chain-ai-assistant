@@ -1,0 +1,242 @@
+{
+  "How many units did we sell last week?": {
+    "period": "week",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "Break down last week's units by store.": {
+    "period": "week",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "store",
+    "rank": "none"
+  },
+  "What were last week's totals by category?": {
+    "period": "week",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "category",
+    "rank": "none"
+  },
+  "Which store sold the most food last week?": {
+    "period": "week",
+    "measure": "sum",
+    "store": "all",
+    "category": "FOODS",
+    "group": "store",
+    "rank": "highest"
+  },
+  "Which store sold the fewest hobby units over the last four weeks?": {
+    "period": "four",
+    "measure": "sum",
+    "store": "all",
+    "category": "HOBBIES",
+    "group": "store",
+    "rank": "lowest"
+  },
+  "How many household units did Texas sell in the latest week?": {
+    "period": "week",
+    "measure": "sum",
+    "store": "TX_1",
+    "category": "HOUSEHOLD",
+    "group": "none",
+    "rank": "none"
+  },
+  "What did California sell by category in the prior week?": {
+    "period": "prior",
+    "measure": "sum",
+    "store": "CA_1",
+    "category": "all",
+    "group": "category",
+    "rank": "none"
+  },
+  "How many units did Wisconsin sell over the latest four weeks?": {
+    "period": "four",
+    "measure": "sum",
+    "store": "WI_1",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "What were total food sales in units on the latest Sunday?": {
+    "period": "latest",
+    "measure": "sum",
+    "store": "all",
+    "category": "FOODS",
+    "group": "day",
+    "rank": "none"
+  },
+  "Show daily household volume for the latest week.": {
+    "period": "week",
+    "measure": "sum",
+    "store": "all",
+    "category": "HOUSEHOLD",
+    "group": "day",
+    "rank": "none"
+  },
+  "Which day sold the most units last week?": {
+    "period": "week",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "day",
+    "rank": "highest"
+  },
+  "What was California's weakest day for food over four weeks?": {
+    "period": "four",
+    "measure": "sum",
+    "store": "CA_1",
+    "category": "FOODS",
+    "group": "day",
+    "rank": "lowest"
+  },
+  "Show my three biggest days for hobby sales in the last four weeks.": {
+    "period": "four",
+    "measure": "sum",
+    "store": "all",
+    "category": "HOBBIES",
+    "group": "day",
+    "rank": "top3"
+  },
+  "How many units were sold across all dates?": {
+    "period": "all",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "Break down the entire sample by store and category.": {
+    "period": "all",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "store_category",
+    "rank": "none"
+  },
+  "What was the daily average across the chain last week?": {
+    "period": "week",
+    "measure": "daily_mean",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "What was average daily food volume per store over four weeks?": {
+    "period": "four",
+    "measure": "daily_mean",
+    "store": "all",
+    "category": "FOODS",
+    "group": "store",
+    "rank": "none"
+  },
+  "What were total unit sales for the week before last?": {
+    "period": "prior",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "How many more units did we sell last week versus the previous week?": {
+    "period": "week",
+    "measure": "change",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "Show the week over week unit change by store.": {
+    "period": "week",
+    "measure": "change",
+    "store": "all",
+    "category": "all",
+    "group": "store",
+    "rank": "none"
+  },
+  "Which category gained the most units week over week?": {
+    "period": "week",
+    "measure": "change",
+    "store": "all",
+    "category": "all",
+    "group": "category",
+    "rank": "highest"
+  },
+  "How did Texas food volume change compared with the previous week in units?": {
+    "period": "week",
+    "measure": "change",
+    "store": "TX_1",
+    "category": "FOODS",
+    "group": "none",
+    "rank": "none"
+  },
+  "Which store is forecast to lead next week in units?": {
+    "period": "next",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "store",
+    "rank": "highest"
+  },
+  "How many units are projected next week by category?": {
+    "period": "next",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "category",
+    "rank": "none"
+  },
+  "How many household units are forecast for Wisconsin next week?": {
+    "period": "next",
+    "measure": "sum",
+    "store": "WI_1",
+    "category": "HOUSEHOLD",
+    "group": "none",
+    "rank": "none"
+  },
+  "What is the forecast for the whole sample next week?": {
+    "period": "next",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "What did we sell on the first day of the sample?": {
+    "period": "first",
+    "measure": "sum",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "Which store had the highest average daily volume over the full period?": {
+    "period": "all",
+    "measure": "daily_mean",
+    "store": "all",
+    "category": "all",
+    "group": "store",
+    "rank": "highest"
+  },
+  "Which store had the largest percentage growth last week versus the prior week?": {
+    "period": "week",
+    "measure": "unsupported",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  },
+  "How many days in the past four weeks did Texas outsell Wisconsin?": {
+    "period": "four",
+    "measure": "unsupported",
+    "store": "all",
+    "category": "all",
+    "group": "none",
+    "rank": "none"
+  }
+}

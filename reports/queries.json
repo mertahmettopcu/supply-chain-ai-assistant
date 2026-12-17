@@ -1,0 +1,990 @@
+[
+  {
+    "question": "How many units did we sell last week?",
+    "expected": [
+      [
+        85919.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6",
+    "actual": [
+      [
+        85919.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Break down last week's units by store.",
+    "expected": [
+      [
+        "CA_1",
+        33134.0
+      ],
+      [
+        "TX_1",
+        25368.0
+      ],
+      [
+        "WI_1",
+        27417.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "store",
+      "rank": "none"
+    },
+    "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 GROUP BY store ORDER BY store",
+    "actual": [
+      [
+        "CA_1",
+        33134.0
+      ],
+      [
+        "TX_1",
+        25368.0
+      ],
+      [
+        "WI_1",
+        27417.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What were last week's totals by category?",
+    "expected": [
+      [
+        "FOODS",
+        57730.0
+      ],
+      [
+        "HOBBIES",
+        8735.0
+      ],
+      [
+        "HOUSEHOLD",
+        19454.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "category",
+      "rank": "none"
+    },
+    "sql": "SELECT category, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 GROUP BY category ORDER BY category",
+    "actual": [
+      [
+        "FOODS",
+        57730.0
+      ],
+      [
+        "HOBBIES",
+        8735.0
+      ],
+      [
+        "HOUSEHOLD",
+        19454.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which store sold the most food last week?",
+    "expected": [
+      [
+        "CA_1",
+        22765.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "store",
+      "rank": "highest"
+    },
+    "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND category = 'FOODS' GROUP BY store ORDER BY value DESC, store LIMIT 1",
+    "actual": [
+      [
+        "CA_1",
+        22765.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which store sold the fewest hobby units over the last four weeks?",
+    "expected": [
+      [
+        "TX_1",
+        8349.0
+      ]
+    ],
+    "plan": {
+      "period": "four",
+      "measure": "sum",
+      "store": "all",
+      "category": "HOBBIES",
+      "group": "store",
+      "rank": "lowest"
+    },
+    "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND category = 'HOBBIES' GROUP BY store ORDER BY value ASC, store LIMIT 1",
+    "actual": [
+      [
+        "TX_1",
+        8349.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many household units did Texas sell in the latest week?",
+    "expected": [
+      [
+        7261.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "TX_1",
+      "category": "HOUSEHOLD",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND store = 'TX_1' AND category = 'HOUSEHOLD'",
+    "actual": [
+      [
+        7261.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What did California sell by category in the prior week?",
+    "expected": [
+      [
+        "FOODS",
+        23619.0
+      ],
+      [
+        "HOBBIES",
+        4212.0
+      ],
+      [
+        "HOUSEHOLD",
+        7066.0
+      ]
+    ],
+    "plan": {
+      "period": "prior",
+      "measure": "sum",
+      "store": "CA_1",
+      "category": "all",
+      "group": "category",
+      "rank": "none"
+    },
+    "sql": "SELECT category, SUM(units) AS value FROM sales WHERE age BETWEEN 7 AND 13 AND store = 'CA_1' GROUP BY category ORDER BY category",
+    "actual": [
+      [
+        "FOODS",
+        23619.0
+      ],
+      [
+        "HOBBIES",
+        4212.0
+      ],
+      [
+        "HOUSEHOLD",
+        7066.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many units did Wisconsin sell over the latest four weeks?",
+    "expected": [
+      [
+        112444.0
+      ]
+    ],
+    "plan": {
+      "period": "four",
+      "measure": "sum",
+      "store": "WI_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND store = 'WI_1'",
+    "actual": [
+      [
+        112444.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What were total food sales in units on the latest Sunday?",
+    "expected": [
+      [
+        10683.0
+      ]
+    ],
+    "plan": {
+      "period": "latest",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "day",
+      "rank": "none"
+    },
+    "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age = 0 AND category = 'FOODS' GROUP BY day ORDER BY day",
+    "actual": [
+      [
+        "2016-05-22",
+        10683.0
+      ]
+    ],
+    "correct": false,
+    "error": "Result differs from the pandas reference."
+  },
+  {
+    "question": "Show daily household volume for the latest week.",
+    "expected": [
+      [
+        "2016-05-16",
+        2652.0
+      ],
+      [
+        "2016-05-17",
+        2372.0
+      ],
+      [
+        "2016-05-18",
+        2350.0
+      ],
+      [
+        "2016-05-19",
+        2339.0
+      ],
+      [
+        "2016-05-20",
+        2659.0
+      ],
+      [
+        "2016-05-21",
+        3482.0
+      ],
+      [
+        "2016-05-22",
+        3600.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "HOUSEHOLD",
+      "group": "day",
+      "rank": "none"
+    },
+    "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND category = 'HOUSEHOLD' GROUP BY day ORDER BY day",
+    "actual": [
+      [
+        "2016-05-16",
+        2652.0
+      ],
+      [
+        "2016-05-17",
+        2372.0
+      ],
+      [
+        "2016-05-18",
+        2350.0
+      ],
+      [
+        "2016-05-19",
+        2339.0
+      ],
+      [
+        "2016-05-20",
+        2659.0
+      ],
+      [
+        "2016-05-21",
+        3482.0
+      ],
+      [
+        "2016-05-22",
+        3600.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which day sold the most units last week?",
+    "expected": [
+      [
+        "2016-05-22",
+        15967.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "day",
+      "rank": "highest"
+    },
+    "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 GROUP BY day ORDER BY value DESC, day LIMIT 1",
+    "actual": [
+      [
+        "2016-05-22",
+        15967.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What was California's weakest day for food over four weeks?",
+    "expected": [
+      [
+        "2016-04-28",
+        2446.0
+      ]
+    ],
+    "plan": {
+      "period": "four",
+      "measure": "sum",
+      "store": "CA_1",
+      "category": "FOODS",
+      "group": "day",
+      "rank": "lowest"
+    },
+    "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND store = 'CA_1' AND category = 'FOODS' GROUP BY day ORDER BY value ASC, day LIMIT 1",
+    "actual": [
+      [
+        "2016-04-28",
+        2446.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Show my three biggest days for hobby sales in the last four weeks.",
+    "expected": [
+      [
+        "2016-05-22",
+        1684.0
+      ],
+      [
+        "2016-05-21",
+        1669.0
+      ],
+      [
+        "2016-05-07",
+        1618.0
+      ]
+    ],
+    "plan": {
+      "period": "four",
+      "measure": "sum",
+      "store": "all",
+      "category": "HOBBIES",
+      "group": "day",
+      "rank": "top3"
+    },
+    "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND category = 'HOBBIES' GROUP BY day ORDER BY value DESC, day LIMIT 3",
+    "actual": [
+      [
+        "2016-05-22",
+        1684.0
+      ],
+      [
+        "2016-05-21",
+        1669.0
+      ],
+      [
+        "2016-05-07",
+        1618.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many units were sold across all dates?",
+    "expected": [
+      [
+        8040711.0
+      ]
+    ],
+    "plan": {
+      "period": "all",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE TRUE",
+    "actual": [
+      [
+        8040711.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Break down the entire sample by store and category.",
+    "expected": [
+      [
+        "CA_1",
+        "FOODS",
+        2153992.0
+      ],
+      [
+        "CA_1",
+        "HOBBIES",
+        380050.0
+      ],
+      [
+        "CA_1",
+        "HOUSEHOLD",
+        686180.0
+      ],
+      [
+        "TX_1",
+        "FOODS",
+        1458909.0
+      ],
+      [
+        "TX_1",
+        "HOBBIES",
+        193690.0
+      ],
+      [
+        "TX_1",
+        "HOUSEHOLD",
+        631032.0
+      ],
+      [
+        "WI_1",
+        "FOODS",
+        1746343.0
+      ],
+      [
+        "WI_1",
+        "HOBBIES",
+        286660.0
+      ],
+      [
+        "WI_1",
+        "HOUSEHOLD",
+        503855.0
+      ]
+    ],
+    "plan": {
+      "period": "all",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "store_category",
+      "rank": "none"
+    },
+    "sql": "SELECT store, category, SUM(units) AS value FROM sales WHERE TRUE GROUP BY store, category ORDER BY store, category",
+    "actual": [
+      [
+        "CA_1",
+        "FOODS",
+        2153992.0
+      ],
+      [
+        "CA_1",
+        "HOBBIES",
+        380050.0
+      ],
+      [
+        "CA_1",
+        "HOUSEHOLD",
+        686180.0
+      ],
+      [
+        "TX_1",
+        "FOODS",
+        1458909.0
+      ],
+      [
+        "TX_1",
+        "HOBBIES",
+        193690.0
+      ],
+      [
+        "TX_1",
+        "HOUSEHOLD",
+        631032.0
+      ],
+      [
+        "WI_1",
+        "FOODS",
+        1746343.0
+      ],
+      [
+        "WI_1",
+        "HOBBIES",
+        286660.0
+      ],
+      [
+        "WI_1",
+        "HOUSEHOLD",
+        503855.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What was the daily average across the chain last week?",
+    "expected": [
+      [
+        12274.142857142857
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE age BETWEEN 0 AND 6",
+    "actual": [
+      [
+        12274.142857142857
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What was average daily food volume per store over four weeks?",
+    "expected": [
+      [
+        "CA_1",
+        3244.035714285714
+      ],
+      [
+        "TX_1",
+        2226.6071428571427
+      ],
+      [
+        "WI_1",
+        2819.035714285714
+      ]
+    ],
+    "plan": {
+      "period": "four",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "FOODS",
+      "group": "store",
+      "rank": "none"
+    },
+    "sql": "SELECT store, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND category = 'FOODS' GROUP BY store ORDER BY store",
+    "actual": [
+      [
+        "CA_1",
+        3244.035714285714
+      ],
+      [
+        "TX_1",
+        2226.6071428571427
+      ],
+      [
+        "WI_1",
+        2819.035714285714
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What were total unit sales for the week before last?",
+    "expected": [
+      [
+        90245.0
+      ]
+    ],
+    "plan": {
+      "period": "prior",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 7 AND 13",
+    "actual": [
+      [
+        90245.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many more units did we sell last week versus the previous week?",
+    "expected": [
+      [
+        -4326.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "change",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13",
+    "actual": [
+      [
+        -4326.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Show the week over week unit change by store.",
+    "expected": [
+      [
+        "CA_1",
+        -1763.0
+      ],
+      [
+        "TX_1",
+        -235.0
+      ],
+      [
+        "WI_1",
+        -2328.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "change",
+      "store": "all",
+      "category": "all",
+      "group": "store",
+      "rank": "none"
+    },
+    "sql": "SELECT store, SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY store ORDER BY store",
+    "actual": [
+      [
+        "CA_1",
+        -1763.0
+      ],
+      [
+        "TX_1",
+        -235.0
+      ],
+      [
+        "WI_1",
+        -2328.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which category gained the most units week over week?",
+    "expected": [
+      [
+        "HOUSEHOLD",
+        13.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "change",
+      "store": "all",
+      "category": "all",
+      "group": "category",
+      "rank": "highest"
+    },
+    "sql": "SELECT category, SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY category ORDER BY value DESC, category LIMIT 1",
+    "actual": [
+      [
+        "HOUSEHOLD",
+        13.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How did Texas food volume change compared with the previous week in units?",
+    "expected": [
+      [
+        -1089.0
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "change",
+      "store": "TX_1",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 AND store = 'TX_1' AND category = 'FOODS'",
+    "actual": [
+      [
+        -1089.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which store is forecast to lead next week in units?",
+    "expected": [
+      [
+        "CA_1",
+        31723.0
+      ]
+    ],
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "store",
+      "rank": "highest"
+    },
+    "sql": "SELECT store, SUM(units) AS value FROM projection WHERE TRUE GROUP BY store ORDER BY value DESC, store LIMIT 1",
+    "actual": [
+      [
+        "CA_1",
+        31723.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many units are projected next week by category?",
+    "expected": [
+      [
+        "FOODS",
+        54585.0
+      ],
+      [
+        "HOBBIES",
+        8854.0
+      ],
+      [
+        "HOUSEHOLD",
+        18754.0
+      ]
+    ],
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "category",
+      "rank": "none"
+    },
+    "sql": "SELECT category, SUM(units) AS value FROM projection WHERE TRUE GROUP BY category ORDER BY category",
+    "actual": [
+      [
+        "FOODS",
+        54585.0
+      ],
+      [
+        "HOBBIES",
+        8854.0
+      ],
+      [
+        "HOUSEHOLD",
+        18754.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many household units are forecast for Wisconsin next week?",
+    "expected": [
+      [
+        5327.0
+      ]
+    ],
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "WI_1",
+      "category": "HOUSEHOLD",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM projection WHERE TRUE AND store = 'WI_1' AND category = 'HOUSEHOLD'",
+    "actual": [
+      [
+        5327.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What is the forecast for the whole sample next week?",
+    "expected": [
+      [
+        82193.0
+      ]
+    ],
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM projection WHERE TRUE",
+    "actual": [
+      [
+        82193.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What did we sell on the first day of the sample?",
+    "expected": [
+      [
+        9973.0
+      ]
+    ],
+    "plan": {
+      "period": "first",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age = (SELECT MAX(age) FROM sales)",
+    "actual": [
+      [
+        9973.0
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which store had the highest average daily volume over the full period?",
+    "expected": [
+      [
+        "CA_1",
+        4423.381868131868
+      ]
+    ],
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "all",
+      "group": "store",
+      "rank": "highest"
+    },
+    "sql": "SELECT store, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE GROUP BY store ORDER BY value DESC, store LIMIT 1",
+    "actual": [
+      [
+        "CA_1",
+        4423.381868131868
+      ]
+    ],
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which store had the largest percentage growth last week versus the prior week?",
+    "expected": [
+      [
+        "TX_1",
+        -0.9178611881420147
+      ]
+    ],
+    "plan": {
+      "period": "week",
+      "measure": "unsupported",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": null,
+    "actual": null,
+    "correct": false,
+    "error": "Outside the supported measures"
+  },
+  {
+    "question": "How many days in the past four weeks did Texas outsell Wisconsin?",
+    "expected": [
+      [
+        1.0
+      ]
+    ],
+    "plan": {
+      "period": "four",
+      "measure": "unsupported",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none"
+    },
+    "sql": null,
+    "actual": null,
+    "correct": false,
+    "error": "Outside the supported measures"
+  }
+]
