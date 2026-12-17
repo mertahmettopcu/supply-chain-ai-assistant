@@ -1,32 +1,316 @@
 {
   "validation": {
     "Seasonal": {
-      "MAE": 140.13095238095238,
-      "WAPE": 0.10765764667146324
+      "MAE": 155.00198412698413,
+      "WAPE": 0.12531138968423924,
+      "weekly_MAE": 512.5138888888889,
+      "weekly_WAPE": 0.059191710177008895,
+      "bias": -0.0038545752027140828
+    },
+    "WeekdayAvg": {
+      "MAE": 142.39930555555554,
+      "WAPE": 0.11512275129728992,
+      "weekly_MAE": 479.33680555555554,
+      "weekly_WAPE": 0.05535999294210117,
+      "bias": -0.02994273477539039
     },
     "XGBoost": {
-      "MAE": 97.30290101066468,
-      "WAPE": 0.07475437195800001
+      "MAE": 118.67650050208682,
+      "WAPE": 0.09594404410072224,
+      "weekly_MAE": 368.6945841047499,
+      "weekly_WAPE": 0.04258160303416182,
+      "bias": -0.016683685534523363
     }
   },
   "holdout": {
     "Seasonal": {
-      "MAE": 142.45238095238096,
-      "WAPE": 0.10435252771019195
+      "MAE": 144.94444444444446,
+      "WAPE": 0.10997865223007416,
+      "weekly_MAE": 476.6111111111111,
+      "weekly_WAPE": 0.05166220541432438,
+      "bias": -0.009321959899915392
+    },
+    "WeekdayAvg": {
+      "MAE": 111.03869047619048,
+      "WAPE": 0.08425218069426922,
+      "weekly_MAE": 374.87268518518516,
+      "weekly_WAPE": 0.04063428068453376,
+      "bias": -0.01788339922337074
     },
     "XGBoost": {
-      "MAE": 108.37956903851222,
-      "WAPE": 0.07939271990891196
+      "MAE": 108.65122824371177,
+      "WAPE": 0.082440659876175,
+      "weekly_MAE": 420.6109876279478,
+      "weekly_WAPE": 0.045592078606180676,
+      "bias": -0.015072064911623434
     }
   },
   "chosen": "XGBoost",
-  "first": "2016-04-25",
+  "labels": {
+    "Seasonal": "Repeat last week",
+    "WeekdayAvg": "Four-week weekday average",
+    "XGBoost": "XGBoost"
+  },
+  "origins": 20,
+  "selection_weeks": 8,
+  "holdout_weeks": 12,
+  "selection_first": "2016-01-04",
+  "selection_last": "2016-02-28",
+  "first": "2016-02-29",
   "last": "2016-05-22",
+  "interval": {
+    "low": 0.8183915235001488,
+    "high": 1.1791174157151207,
+    "coverage": 0.8558201058201058
+  },
+  "weekly_wins": {
+    "Seasonal": 68,
+    "WeekdayAvg": 49
+  },
+  "series_weeks": 108,
+  "series": [
+    {
+      "store": "CA_1",
+      "category": "FOODS",
+      "Seasonal": {
+        "daily": 0.08589985172371185,
+        "weekly": 0.0467610898307179
+      },
+      "WeekdayAvg": {
+        "daily": 0.06767712065982948,
+        "weekly": 0.04013981990609168
+      },
+      "XGBoost": {
+        "daily": 0.06690707030556162,
+        "weekly": 0.0432924435369373
+      }
+    },
+    {
+      "store": "CA_1",
+      "category": "HOBBIES",
+      "Seasonal": {
+        "daily": 0.17791479820627804,
+        "weekly": 0.07517937219730941
+      },
+      "WeekdayAvg": {
+        "daily": 0.13881165919282512,
+        "weekly": 0.061210762331838565
+      },
+      "XGBoost": {
+        "daily": 0.13658232205651802,
+        "weekly": 0.059846245462049814
+      }
+    },
+    {
+      "store": "CA_1",
+      "category": "HOUSEHOLD",
+      "Seasonal": {
+        "daily": 0.08589837072809209,
+        "weekly": 0.04963123229377099
+      },
+      "WeekdayAvg": {
+        "daily": 0.06614509246088193,
+        "weekly": 0.034766965107522384
+      },
+      "XGBoost": {
+        "daily": 0.06285338185938938,
+        "weekly": 0.03103349471512022
+      }
+    },
+    {
+      "store": "TX_1",
+      "category": "FOODS",
+      "Seasonal": {
+        "daily": 0.1106566549540073,
+        "weekly": 0.05206351693113404
+      },
+      "WeekdayAvg": {
+        "daily": 0.08004800698283386,
+        "weekly": 0.041508135449072316
+      },
+      "XGBoost": {
+        "daily": 0.08248936952018196,
+        "weekly": 0.05740835986764159
+      }
+    },
+    {
+      "store": "TX_1",
+      "category": "HOBBIES",
+      "Seasonal": {
+        "daily": 0.18362158783079807,
+        "weekly": 0.08985205251093978
+      },
+      "WeekdayAvg": {
+        "daily": 0.13450718899770786,
+        "weekly": 0.05574077932902688
+      },
+      "XGBoost": {
+        "daily": 0.12331876061215553,
+        "weekly": 0.04709663685224135
+      }
+    },
+    {
+      "store": "TX_1",
+      "category": "HOUSEHOLD",
+      "Seasonal": {
+        "daily": 0.10391277258566978,
+        "weekly": 0.05197507788161994
+      },
+      "WeekdayAvg": {
+        "daily": 0.07857009345794393,
+        "weekly": 0.04414018691588785
+      },
+      "XGBoost": {
+        "daily": 0.07841843649605724,
+        "weekly": 0.04598744082822235
+      }
+    },
+    {
+      "store": "WI_1",
+      "category": "FOODS",
+      "Seasonal": {
+        "daily": 0.11257340165827268,
+        "weekly": 0.04990213112230311
+      },
+      "WeekdayAvg": {
+        "daily": 0.08599155468560997,
+        "weekly": 0.03473905298115199
+      },
+      "XGBoost": {
+        "daily": 0.08133275029673376,
+        "weekly": 0.042056183604316955
+      }
+    },
+    {
+      "store": "WI_1",
+      "category": "HOBBIES",
+      "Seasonal": {
+        "daily": 0.1745832381822334,
+        "weekly": 0.04213290705640557
+      },
+      "WeekdayAvg": {
+        "daily": 0.13539050011418133,
+        "weekly": 0.03245604019182462
+      },
+      "XGBoost": {
+        "daily": 0.12768632915363543,
+        "weekly": 0.025334536144520546
+      }
+    },
+    {
+      "store": "WI_1",
+      "category": "HOUSEHOLD",
+      "Seasonal": {
+        "daily": 0.1251215152560444,
+        "weekly": 0.05340399510803098
+      },
+      "WeekdayAvg": {
+        "daily": 0.10288814324688764,
+        "weekly": 0.04891185048135721
+      },
+      "XGBoost": {
+        "daily": 0.10198910777882607,
+        "weekly": 0.05361348776928124
+      }
+    }
+  ],
+  "check_first": {
+    "weeks": 12,
+    "hits": 3,
+    "top3": 8,
+    "rose": 9,
+    "rows": [
+      {
+        "start": "2016-02-29",
+        "pick": "TX_1|FOODS",
+        "best": "WI_1|FOODS",
+        "rank": 3,
+        "rose": true
+      },
+      {
+        "start": "2016-03-07",
+        "pick": "TX_1|FOODS",
+        "best": "TX_1|FOODS",
+        "rank": 1,
+        "rose": true
+      },
+      {
+        "start": "2016-03-14",
+        "pick": "WI_1|HOUSEHOLD",
+        "best": "TX_1|FOODS",
+        "rank": 7,
+        "rose": false
+      },
+      {
+        "start": "2016-03-21",
+        "pick": "CA_1|HOBBIES",
+        "best": "CA_1|FOODS",
+        "rank": 4,
+        "rose": false
+      },
+      {
+        "start": "2016-03-28",
+        "pick": "CA_1|HOUSEHOLD",
+        "best": "WI_1|HOUSEHOLD",
+        "rank": 3,
+        "rose": true
+      },
+      {
+        "start": "2016-04-04",
+        "pick": "TX_1|FOODS",
+        "best": "WI_1|FOODS",
+        "rank": 2,
+        "rose": true
+      },
+      {
+        "start": "2016-04-11",
+        "pick": "TX_1|HOUSEHOLD",
+        "best": "CA_1|HOBBIES",
+        "rank": 6,
+        "rose": false
+      },
+      {
+        "start": "2016-04-18",
+        "pick": "TX_1|HOUSEHOLD",
+        "best": "CA_1|FOODS",
+        "rank": 3,
+        "rose": true
+      },
+      {
+        "start": "2016-04-25",
+        "pick": "WI_1|HOUSEHOLD",
+        "best": "WI_1|FOODS",
+        "rank": 8,
+        "rose": true
+      },
+      {
+        "start": "2016-05-02",
+        "pick": "CA_1|FOODS",
+        "best": "CA_1|FOODS",
+        "rank": 1,
+        "rose": true
+      },
+      {
+        "start": "2016-05-09",
+        "pick": "TX_1|FOODS",
+        "best": "TX_1|FOODS",
+        "rank": 1,
+        "rose": true
+      },
+      {
+        "start": "2016-05-16",
+        "pick": "TX_1|HOBBIES",
+        "best": "TX_1|HOUSEHOLD",
+        "rank": 2,
+        "rose": true
+      }
+    ]
+  },
   "correct": 27,
   "total": 30,
   "accuracy": 0.9,
   "source": "Live API run with claude-haiku-4-5-20251001 on 2026-12-17, replayed from saved responses",
   "usd": null,
   "summary": "XGBoost projects 82,193 units for 2016-05-23 to 2016-05-29. That is 4.3% below the latest week.",
-  "decision": "Check hobbies at CA_1 first. The largest projected increase is +304 units against last week. Compare available stock and inbound shipments before changing orders."
+  "decision": "Largest projected increase: hobbies at CA_1, +304 units against last week. Review stock on hand and inbound shipments before adjusting replenishment."
 }

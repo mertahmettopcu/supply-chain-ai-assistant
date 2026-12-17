@@ -10,11 +10,15 @@ To rebuild, download the linked archive and run `python run.py --rebuild m5.zip`
 
 ## Forecast protocol
 
-At each Sunday cutoff, train a pooled model on all available history and predict the following seven days. Advance by a week and refit. The first four forecast origins select the model with lower pooled WAPE. Lock that choice before comparing both methods on four subsequent weeks. Previous weeks become available only after they finish. Refit through the last observed Sunday for the weekly briefing.
+At each of 20 Sunday cutoffs, train a pooled model on all available history and predict the following seven days. Advance by a week and refit. The first eight origins choose the method with the lowest pooled weekly WAPE, because replenishment decisions are weekly. That choice is locked before the remaining twelve origins are scored. Previous weeks become available only after they finish. Refit through the last observed Sunday for the weekly briefing.
 
-The seasonal forecast repeats each store and category's sales from seven days earlier. XGBoost uses store, category, weekday, month, day of month, lags of 7, 14, 21, 28 and 364 days, the average of four corresponding weekdays and a trailing 28-day mean ending seven days before the target. No feature needs a sale from inside the forecast week. Early annual lags are missing. XGBoost handles them natively.
+Three methods are compared. Repeat last week uses each store and category's sales from seven days earlier. The four-week weekday average takes the mean of the same weekday over the previous four weeks. XGBoost uses store, category, weekday, month, day of month, lags of 7, 14, 21, 28 and 364 days, the four-week weekday average and a trailing 28-day mean ending seven days before the target. No feature needs a sale from inside the forecast week. Early annual lags are missing. XGBoost handles them natively.
 
-Each holdout point is one day, store and category. MAE is the average absolute error. WAPE is the sum of absolute errors divided by total observed units. The chart recomputes that ratio within each week. The metrics use unrounded predictions. Planning totals sum rounded daily projections. The report prioritizes the largest absolute unit increase. This is a review rule, not a stockout prediction.
+Each holdout point is one day, store and category. Daily WAPE is the sum of absolute errors divided by total observed units. Weekly WAPE first sums each forecast and each actual over the seven days of an origin, per store and category. Bias is total forecast minus total actual, divided by total actual. MAE is reported in metrics.json. The metrics use unrounded predictions. Planning totals sum rounded daily projections.
+
+The 80% forecast range uses only the selection origins. It takes the 10th and 90th percentiles of actual divided by forecast for the chosen method and applies them to each daily forecast. Its coverage on the holdout is reported, not tuned.
+
+The check first signal is the store and category with the largest projected rise in units over last week. For each holdout origin the report records the rank of that pick among actual rises and whether its sales rose. This is a review rule, not a stockout prediction.
 
 ## Question benchmark
 

@@ -1,8 +1,13 @@
+import numpy as np
 import pandas as pd
 from xgboost import XGBRegressor
 
 KEYS = ["store", "category"]
-MODELS = ["Seasonal", "XGBoost"]
+MODELS = ["Seasonal", "WeekdayAvg", "XGBoost"]
+LABELS = {"Seasonal": "Repeat last week", "WeekdayAvg": "Four-week weekday average",
+          "XGBoost": "XGBoost"}
+ORIGINS = 20     # weekly forecast origins in the backtest
+SELECTION = 8    # the first origins choose the model, the rest are the holdout
 
 
 def predict(history):
@@ -26,35 +31,90 @@ def predict(history):
     model = XGBRegressor(n_estimators=120, learning_rate=.055, max_depth=4,
                          random_state=42, n_jobs=1, tree_method="hist")
     model.fit(x.loc[train], df.units[train])
-    future["Seasonal"] = x.loc[df.day > end, "lag7"].to_numpy()
-    future["XGBoost"] = model.predict(x.loc[df.day > end]).clip(min=0).astype(float)
+    ahead = df.day > end
+    future["Seasonal"] = x.loc[ahead, "lag7"].to_numpy()
+    future["WeekdayAvg"] = x.loc[ahead, "weekday_mean"].to_numpy()
+    future["XGBoost"] = model.predict(x.loc[ahead]).clip(min=0).astype(float)
     return future
 
 
+def weekly(frame):
+    return frame.groupby(["origin", *KEYS])[["units", *MODELS]].sum()
+
+
 def score(frame):
+    """Daily and weekly error, and bias, for each method."""
+    week = weekly(frame)
     result = {}
     for name in MODELS:
         errors = (frame[name] - frame.units).abs()
-        result[name] = {"MAE": float(errors.mean()), "WAPE": float(errors.sum()/frame.units.sum())}
+        werrors = (week[name] - week.units).abs()
+        result[name] = {"MAE": float(errors.mean()),
+                        "WAPE": float(errors.sum() / frame.units.sum()),
+                        "weekly_MAE": float(werrors.mean()),
+                        "weekly_WAPE": float(werrors.sum() / week.units.sum()),
+                        "bias": float((frame[name] - frame.units).sum() / frame.units.sum())}
     return result
+
+
+def check_first(audit, df, chosen):
+    """How often the largest projected rise matched what actually happened."""
+    rows = []
+    for origin, group in audit.groupby("origin"):
+        last = df[(df.day > origin - pd.Timedelta(days=7)) & (df.day <= origin)]
+        last = last.groupby(KEYS).units.sum()
+        week = group.groupby(KEYS)[[chosen, "units"]].sum()
+        projected, actual = week[chosen] - last, week.units - last
+        pick = projected.idxmax()
+        rows.append(dict(start=str((origin + pd.Timedelta(days=1)).date()),
+                         pick="|".join(pick), best="|".join(actual.idxmax()),
+                         rank=int(actual.rank(ascending=False, method="min")[pick]),
+                         rose=bool(actual[pick] > 0)))
+    return dict(weeks=len(rows), hits=sum(r["rank"] == 1 for r in rows),
+                top3=sum(r["rank"] <= 3 for r in rows), rose=sum(r["rose"] for r in rows),
+                rows=rows)
 
 
 def run(df):
     folds = []
-    for offset in range(8, 0, -1):
+    for offset in range(ORIGINS, 0, -1):
         end = df.day.max() - pd.Timedelta(weeks=offset)
         pred = predict(df[df.day <= end])
         pred["origin"] = end
         folds.append(pred.merge(df, on=["day", *KEYS], validate="one_to_one"))
     audit = pd.concat(folds, ignore_index=True)
-    assert len(audit) == 8 * 7 * 9
-    # Lock the winner on the first four origins. Reserve the last four for reporting.
-    split = audit.origin.unique()[4]
-    validation = score(audit[audit.origin < split])
-    chosen = min(MODELS, key=lambda name: validation[name]["WAPE"])
+    assert len(audit) == ORIGINS * 7 * 9
+    # Choose on weekly error over the first origins, because orders are weekly.
+    # The choice is locked before the remaining origins are scored.
+    split = sorted(audit.origin.unique())[SELECTION]
+    selection = audit[audit.origin < split]
     holdout = audit[audit.origin >= split]
+    validation = score(selection)
+    chosen = min(MODELS, key=lambda name: validation[name]["weekly_WAPE"])
     metrics = score(holdout)
+
+    # An 80% range for daily forecasts, from selection errors only.
+    ratio = selection.units / selection[chosen].clip(lower=1)
+    low, high = (float(q) for q in np.quantile(ratio, [.1, .9]))
+    inside = holdout.units.between(holdout[chosen] * low, holdout[chosen] * high)
+
+    week = weekly(holdout)
+    wins = {name: int(((week[chosen] - week.units).abs() < (week[name] - week.units).abs()).sum())
+            for name in MODELS if name != chosen}
+    series = []
+    for (store, cat), group in holdout.groupby(KEYS):
+        s = score(group)
+        series.append(dict(store=store, category=cat,
+                           **{name: {"daily": s[name]["WAPE"], "weekly": s[name]["weekly_WAPE"]}
+                              for name in MODELS}))
+
     future = predict(df)
     future["units"] = future[chosen].round().astype(int)
-    return audit, future, dict(validation=validation, holdout=metrics, chosen=chosen,
-                               first=str(holdout.day.min().date()), last=str(holdout.day.max().date()))
+    return audit, future, dict(
+        validation=validation, holdout=metrics, chosen=chosen, labels=LABELS,
+        origins=ORIGINS, selection_weeks=SELECTION, holdout_weeks=ORIGINS - SELECTION,
+        selection_first=str(selection.day.min().date()), selection_last=str(selection.day.max().date()),
+        first=str(holdout.day.min().date()), last=str(holdout.day.max().date()),
+        interval=dict(low=low, high=high, coverage=float(inside.mean())),
+        weekly_wins=wins, series_weeks=len(week), series=series,
+        check_first=check_first(holdout, df, chosen))

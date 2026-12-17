@@ -11,7 +11,7 @@ from streamlit.testing.v1 import AppTest
 from run import evaluate
 from src.agent import Planner
 from src.demo import answer_live, payload
-from src.forecast import predict, KEYS, MODELS
+from src.forecast import predict, KEYS, MODELS, ORIGINS, SELECTION
 from src.query import compile_sql, connect
 from src.reference import answers
 from src.sample import ROOT, load
@@ -38,14 +38,26 @@ class Checks(unittest.TestCase):
         np.testing.assert_allclose(replay.XGBoost, a[a.origin == cut].XGBoost)
 
     def test_metrics(self):
-        test = self.audit.tail(252)
+        origins = sorted(self.audit.origin.unique())
+        self.assertEqual(len(origins), ORIGINS)
+        test = self.audit[self.audit.origin >= origins[SELECTION]]
+        week = test.groupby(["origin", *KEYS])[["units", *MODELS]].sum()
         readme = (ROOT/"README.md").read_text(encoding="utf8")
         for name in MODELS:
-            err = np.abs(test.units.to_numpy()-test[name].to_numpy())
-            ratio = err.sum()/test.units.sum()
-            self.assertAlmostEqual(ratio, self.stats["holdout"][name]["WAPE"])
-            self.assertIn(f"{ratio:.2%}", readme)
-            self.assertIn(f"{err.mean():.2f}", readme)
+            daily = np.abs(test.units-test[name]).sum()/test.units.sum()
+            weekly = np.abs(week.units-week[name]).sum()/week.units.sum()
+            self.assertAlmostEqual(daily, self.stats["holdout"][name]["WAPE"])
+            self.assertAlmostEqual(weekly, self.stats["holdout"][name]["weekly_WAPE"])
+            self.assertIn(f"{daily:.2%}", readme)
+            self.assertIn(f"{weekly:.2%}", readme)
+        # the four-week average baseline is the mean of the same weekday over four weeks
+        known = self.df.set_index(["day", *KEYS]).units
+        row = test.iloc[17]
+        manual = np.mean([known[(row.day-pd.Timedelta(days=7*k), row.store, row.category)] for k in (1, 2, 3, 4)])
+        self.assertAlmostEqual(row.WeekdayAvg, manual)
+        # the chosen method was the best on selection weeks by weekly error
+        val = self.stats["validation"]
+        self.assertEqual(self.stats["chosen"], min(MODELS, key=lambda m: val[m]["weekly_WAPE"]))
         self.assertIn(f"{self.future.units.sum():,}", readme)
         self.assertEqual(self.future.day.min(), self.df.day.max()+pd.Timedelta(days=1))
         changes = self.future.groupby(KEYS).units.sum()-self.df.tail(63).groupby(KEYS).units.sum()

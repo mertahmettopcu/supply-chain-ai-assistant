@@ -4,28 +4,31 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from .forecast import MODELS, KEYS
+from .forecast import MODELS, KEYS, LABELS
 from .sample import ROOT
 
 
-def plot(audit, path):
-    cut = audit.origin.unique()[4]
-    test = audit[audit.origin >= cut].copy()
-    fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
-    positions = range(4)
-    for name, offset, color in zip(MODELS, [-.19, .19], ["#8a9eb8", "#087b72"]):
-        test["error"] = (test.units - test[name]).abs()
-        weekly = test.groupby("origin")[["error", "units"]].sum()
-        pct = 100 * weekly.error / weekly.units
-        bars = ax.bar([i + offset for i in positions], pct, .36, color=color, label=name)
-        ax.bar_label(bars, fmt="%.1f%%", padding=3)
-    ax.set_xticks(list(positions), (weekly.index + pd.Timedelta(days=1)).strftime("%d %b"))
-    ax.set_xlabel("Week starting in 2016")
-    ax.set_title("Weekly forecast error  |  WAPE", loc="left", weight="bold")
-    ax.set_ylim(0, ax.get_ylim()[1]*1.28)
-    ax.legend(frameon=False, ncol=2, loc="upper right")
-    ax.spines[:].set_visible(False)
-    ax.set_yticks([])
+def plot(audit, path, stats):
+    """Weekly WAPE of every method at every backtest origin."""
+    week = audit.groupby(["origin", *KEYS])[["units", *MODELS]].sum().groupby(level=0)
+    fig, ax = plt.subplots(figsize=(9, 4.2), layout="constrained")
+    starts = sorted(audit.origin.unique())
+    x = range(len(starts))
+    ax.axvspan(-.5, stats["selection_weeks"] - .5, color="#f2f3f0")
+    ax.text(.1, .97, "Model selection", transform=ax.get_xaxis_transform(), va="top", color="#77847f", fontsize=9)
+    ax.text(stats["selection_weeks"] - .3, .97, "Holdout", transform=ax.get_xaxis_transform(), va="top",
+            color="#0b6e78", fontsize=9, weight="bold")
+    styles = {"Seasonal": ("#a9b4b1", "-"), "WeekdayAvg": ("#c2711a", "-"), "XGBoost": ("#0b6e78", "-")}
+    for name in MODELS:
+        pct = 100 * week.apply(lambda g: (g[name] - g.units).abs().sum() / g.units.sum())
+        color, style = styles[name]
+        ax.plot(list(x), pct.values, style, color=color, lw=2, marker="o", ms=3.5, label=LABELS[name])
+    ax.set_xticks(list(x)[::2], [(pd.Timestamp(s) + pd.Timedelta(days=1)).strftime("%d %b") for s in starts][::2])
+    ax.set_ylabel("Weekly WAPE (%)")
+    ax.set_title("Weekly forecast error by week", loc="left", weight="bold")
+    ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(.5, -.12))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_ylim(0, None)
     fig.savefig(path, dpi=155)
     plt.close(fig)
 
@@ -44,9 +47,9 @@ def weekly(df, future, stats):
     direction = "below" if future.units.sum() < recent.units.sum() else "above"
     summary = (f"{stats['chosen']} projects {future.units.sum():,} units for {start} to {end}. "
                f"That is {abs(future.units.sum()/recent.units.sum()-1):.1%} {direction} the latest week.")
-    decision = (f"Check {cat.lower()} at {store} first. The largest projected {action} "
-                f"is {top.change:+,} units against last week. "
-                "Compare available stock and inbound shipments before changing orders.")
+    decision = (f"Largest projected {action}: {cat.lower()} at {store}, {top.change:+,} units "
+                "against last week. Review stock on hand and inbound shipments before "
+                "adjusting replenishment.")
     lines = [f"# Weekly sales outlook | {df.day.max().date()}", summary, decision,
              f"Observed sales moved from {prior.units.sum():,} to {recent.units.sum():,} units "
              f"({recent.units.sum()/prior.units.sum()-1:+.1%}).",
@@ -55,15 +58,16 @@ def weekly(df, future, stats):
     table = [f"| {s} | {c} | {v.recent:,} | {v.forecast:,} | {v.change:+,} |"
              for (s,c), v in comparison.iterrows()]
     lines[-1] += "\n" + "\n".join(table)
-    lines.extend(["## Reliability", *[f"{name} recorded {v['WAPE']:.2%} WAPE and "
-                  f"{v['MAE']:.2f} units MAE on the holdout." for name,v in stats['holdout'].items()],
+    lines.extend(["## Reliability", *[f"{LABELS[name]}: {v['weekly_WAPE']:.2%} weekly WAPE and "
+                  f"{v['WAPE']:.2%} daily WAPE over the {stats['holdout_weeks']}-week holdout."
+                  for name, v in stats['holdout'].items()],
                   "This historical simulation covers sampled stores only. Lost sales and stock "
                   "levels are unknown. Do not treat the forecast as a purchase order."])
     return "\n\n".join(lines), summary, decision
 
 
 def publish(out, df, audit, future, stats, records, agent):
-    plot(audit, out / "error.png")
+    plot(audit, out / "error.png", stats)
     report, summary, decision = weekly(df, future, stats)
     (out / "weekly.md").write_text(report, encoding="utf8")
     audit.to_csv(out / "backtest.csv", index=False)
@@ -93,5 +97,5 @@ def publish(out, df, audit, future, stats, records, agent):
     return template.format(**stats, failed=len(misses), status=status, size=len(df),
                            days=df.day.nunique(), stores=df.store.nunique(),
                            cats=df.category.nunique(), start=df.day.min().date(),
-                           change=stats["holdout"]["Seasonal"]["WAPE"] -
-                                  stats["holdout"]["XGBoost"]["WAPE"])
+                           cf=stats["check_first"], iv=stats["interval"], ww=stats["weekly_wins"],
+                           daily_cut=1 - stats["holdout"]["XGBoost"]["WAPE"] / stats["holdout"]["Seasonal"]["WAPE"])

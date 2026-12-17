@@ -9,7 +9,7 @@ import math
 
 import pandas as pd
 
-from .forecast import KEYS
+from .forecast import KEYS, MODELS
 from .query import FIELDS, compile_sql, connect
 from .sample import ROOT, load
 
@@ -84,17 +84,18 @@ def payload():
             store=store, category=cat,
             weekly=[int(v) for v in weekly.values],
             daily=[[d.date().isoformat(), int(u)] for d, u in zip(daily.day, daily.units)],
-            forecast=[[d.date().isoformat(), int(u), round(float(s))]
-                      for d, u, s in zip(fut.day, fut.units, fut.Seasonal)],
+            forecast=[[d.date().isoformat(), int(u), round(float(s)), round(float(a))]
+                      for d, u, s, a in zip(fut.day, fut.units, fut.Seasonal, fut.WeekdayAvg)],
             last=int(recent[(recent.store == store) & (recent.category == cat)].units.sum()),
             prior=int(prior[(prior.store == store) & (prior.category == cat)].units.sum()),
             next=int(fut.units.sum())))
 
     weekly_err = []
     for origin, group in audit.groupby("origin"):
+        week = group.groupby(KEYS)[["units", *MODELS]].sum()
         row = dict(start=(origin + pd.Timedelta(days=1)).date().isoformat(), units=int(group.units.sum()))
-        for name in ("Seasonal", "XGBoost"):
-            row[name] = float((group.units - group[name]).abs().sum() / group.units.sum())
+        for name in MODELS:
+            row[name] = float((week.units - week[name]).abs().sum() / week.units.sum())
         weekly_err.append(row)
 
     week_ends = sorted(weeks.week.unique())
