@@ -574,7 +574,7 @@ function aboutPage(){
     <div class="box"><div class="box-h"><h3>Why the results can be trusted</h3></div><div class="box-b"><ul>
       <li>Real Walmart sales from the M5 competition.</li>
       <li>XGBoost is compared with two simple baselines over ${D.metrics.origins} weeks, scored per day and per week.</li>
-      <li>Every tested answer is compared row by row with an independent calculation. Typed answers are not checked.</li>
+      <li>The 30 original answers are compared row by row with an independent calculation, newer ones with a hand-written plan. Typed answers are not checked.</li>
       <li>The full live test cost $${cost!=null?cost.toFixed(4):"–"}. Misses stay in the score.</li></ul></div></div>
   </div>
   <div class="g2 mt">
@@ -636,7 +636,7 @@ function askTested(i){ if ($("#shell").classList.contains("solo")) go("qs"); if 
 function footer(){
   const on = live.enabled, busy = !!pending;
   $("#asstFoot").innerHTML = `<div class="inrow"><input id="liveQ" maxlength="400" placeholder="${on?"Ask about sales or the forecast":"Live questions are off in this demo"}" ${on&&!busy?"":"disabled"}><button id="liveGo" ${on&&!busy?"":"disabled"}>${busy?'<span class="spin"></span>':"Ask"}</button></div>
-    <div class="foot-note">${on?`✦ Sent to the model live · ${live.left} left this session`:`🔒 Typed questions are off here; this page replays one saved live run. Try a suggestion or <a id="browse">browse all ${D.questions.length} tested questions</a>.${liveUrl?` To type your own, open the <a href="${esc(liveUrl)}" target="_blank" rel="noopener">live app</a>.`:""}`}</div>`;
+    <div class="foot-note">${on?`✦ Sent to the model live · ${Number(live.left)||0} left this session`:`🔒 Typed questions are off here; this page replays one saved live run. Try a suggestion or <a id="browse">browse all ${D.questions.length} tested questions</a>.${liveUrl?` To type your own, open the <a href="${esc(liveUrl)}" target="_blank" rel="noopener">live app</a>.`:""}`}</div>`;
   const b = $("#browse"); if (b) b.onclick = () => go("qs");
   if (on && !busy){ const send = () => { const q = $("#liveQ").value.trim(); if (!q) return;
       pending = {question:q, nonce: Date.now()+"-"+Math.random().toString(36).slice(2)};
@@ -667,7 +667,7 @@ function render(args){
     thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false); thread.push({kind:"live", q:a, open:true}); renderChat(); }
   footer();
 }
-window.addEventListener("message", e => { if (e.source === window.parent && e.data && e.data.type === "streamlit:render") render(e.data.args); });
+if (!window.PREVIEW) window.addEventListener("message", e => { if (e.source === window.parent && e.data && e.data.type === "streamlit:render") render(e.data.args); });
 window.addEventListener("resize", layout);
 if (window.PREVIEW) render(window.PREVIEW); else Bridge.ready();
 </script>

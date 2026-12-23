@@ -36,7 +36,7 @@ flowchart TD
 
 ### Forecast accuracy
 
-I ran a rolling backtest over 20 weeks. Every Sunday the model was retrained on all data up to that day and forecast the next seven days. Within the backtest, the first 8 weeks (2016-01-04 to 2016-02-28) were used only to choose a method, by weekly error, because orders are placed weekly, and the following 12 weeks (2016-02-29 to 2016-05-22) were used to score it. To be transparent about the history: an earlier version scored only four weeks at the daily level. After a review I extended the backtest, added the weekly view and the four-week average, so the last eight holdout weeks had already been looked at during that earlier analysis. The holdout is separate from model selection, but it is not a test set that was never seen during development.
+I ran a rolling backtest over 20 weeks. Every Sunday the model was retrained on all data up to that day and forecast the next seven days. Within the backtest, the first 8 weeks (2016-01-04 to 2016-02-28) were used to choose a method, by weekly error because orders are placed weekly, and to set the forecast range, and the following 12 weeks (2016-02-29 to 2016-05-22) were used to score it. To be transparent about the history: an earlier version scored only four weeks at the daily level. After a review I extended the backtest, added the weekly view and the four-week average, so the last eight holdout weeks had already been looked at during that earlier analysis. The holdout is separate from model selection, but it is not a test set that was never seen during development.
 
 | Method | Daily WAPE | Weekly WAPE | Bias |
 |---|---:|---:|---:|

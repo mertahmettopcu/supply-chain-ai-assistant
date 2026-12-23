@@ -24,7 +24,7 @@ The check first signal is the store and category with the largest projected rise
 
 ## Question benchmark
 
-The local demo shows saved plans and re-executes their SQL. Offline mode recognizes only the exact questions in `data/questions.txt`. The plans in `data/llm_cache/` come from a live run with Claude Haiku 5.5 on 2026-12-23, and `meta.json` records the model, date and cost. A new live run replaces them. The 30 questions in `data/questions.txt` were written before the first live run. The 24 in `data/questions_new.json` were added later and fixed, with their expected plans, before Haiku 5.5 saw them. A new question passes if the model's plan returns the same rows as the expected plan, or declines when a decline is expected.
+The local demo shows saved plans and re-executes their SQL. Offline mode recognizes only the exact questions in `data/questions.txt` and `data/questions_new.json`. The plans in `data/llm_cache/` come from a live run with Claude Haiku 5.5 on 2026-12-23, and `meta.json` records the model, date and cost. A new live run replaces them. The 30 questions in `data/questions.txt` were written before the first live run. The 24 in `data/questions_new.json` were added later and fixed, with their expected plans, before Haiku 5.5 saw them. A new question passes if the model's plan returns the same rows as the expected plan, or declines when a decline is expected.
 
 The planner selects fields from fixed lists. Python compiles validated choices into SELECT statements. Neither user text nor raw model SQL is executed. DuckDB external access is disabled. The live model sees the question and the plan schema. It receives no expected answers. The optional free-text demo makes a billable request per question, limited per session and per day.
 

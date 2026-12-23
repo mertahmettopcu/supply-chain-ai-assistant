@@ -49,7 +49,7 @@ def evaluate_new(db, agent, items):
             record["correct"] = (target["measure"] != "unsupported"
                                  and matches(rows, answer(db, target)[1]))
         except ValueError:
-            record["correct"] = target["measure"] == "unsupported"
+            record["correct"] = target["measure"] == plan.get("measure") == "unsupported"
         records.append(record)
     return records
 

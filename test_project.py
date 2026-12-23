@@ -137,3 +137,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(out["rows"], [[float(expected)]])
         bad = answer_live("x", planner_factory=lambda: type("B", (), {"usd": 0, "plan": lambda s, q: dict(plan, measure="unsupported")})())
         self.assertIn("error", bad)
+        def leak(*_):
+            raise ValueError("Invalid header value b'sk-secret'")
+        out = answer_live("x", planner_factory=leak)
+        self.assertNotIn("sk-secret", out["error"])

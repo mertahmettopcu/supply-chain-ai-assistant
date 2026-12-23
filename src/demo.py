@@ -150,10 +150,13 @@ def answer_live(question, planner_factory=None):
             if _secret(name):
                 os.environ.setdefault(name, str(_secret(name)))
         # A visitor is waiting, so give up sooner than the batch evaluation does.
-        return Planner(True, attempts=2, timeout=20)
+        return Planner(True, attempts=1, timeout=20)  # one billed request per reserved slot
     try:
         planner = (planner_factory or visitor_planner)()
         plan = planner.plan(question)
+    except Exception as exc:  # show only the type: provider errors can quote request headers
+        return dict(question=question, error=f"The model could not be reached: {type(exc).__name__}")
+    try:
         sql = compile_sql(plan)
         df = load()
         future = pd.read_csv(REPORTS / "forecast.csv", parse_dates=["day"])
@@ -161,7 +164,7 @@ def answer_live(question, planner_factory=None):
             result = db.execute(sql).df()
         return dict(question=question, plan=plan, sql=sql, columns=list(result.columns),
                     rows=_rows(result), usd=planner.usd, model=getattr(planner, "model", None))
-    except ValueError as exc:
-        return dict(question=question, error=str(exc), plan=locals().get("plan"))
-    except Exception as exc:  # network or provider errors
-        return dict(question=question, error=f"The model could not be reached: {type(exc).__name__}")
+    except ValueError as exc:  # raised by our own plan check
+        return dict(question=question, error=str(exc), plan=plan)
+    except Exception as exc:
+        return dict(question=question, error=f"The query could not run: {type(exc).__name__}")

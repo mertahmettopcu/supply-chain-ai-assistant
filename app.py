@@ -58,8 +58,8 @@ if event and event.get("nonce") != state.seen:
         result = dict(question=event.get("question"),
                       error="The demo has reached today's limit for live questions. Please try the tested ones.")
     else:
-        result = answer_live(event.get("question"))
         if live:
-            state.asked += 1
+            state.asked += 1  # counted before the call, so an interrupted run cannot skip it
+        result = answer_live(event.get("question"))
     state.answer = dict(result, nonce=event["nonce"])
     st.rerun()
