@@ -202,6 +202,7 @@ details.fold[open] .chev{transform:rotate(90deg)}
 .msg-a{align-self:flex-start;width:100%;background:#fff;border:1px solid var(--line);border-radius:3px 12px 12px 12px;padding:12px 13px}
 .msg-a .ans{font-size:13.5px;line-height:1.5}
 .msg-a .ans b{font-weight:600}
+.msg-a .big{font-size:26px;font-weight:600;line-height:1.2}
 .mini{margin-top:8px;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
 .mini table.t th{padding:5px 8px;font-size:10px}
 .mini table.t td{padding:5px 8px;font-size:12px}
@@ -597,13 +598,17 @@ function sqlHtml(s){ return esc(s).replace(/'([^']*)'/g, "<em>'$1'</em>")
 function planChips(p){ if (!p) return "";
   const names = {period:"window", measure:"measure", store:"store", category:"category", group:"group", rank:"rank"};
   return `<div class="planrow">${Object.keys(names).map(k=>`<span class="pk ${["all","none"].includes(p[k])?"dim":""} ${p[k]==="unsupported"?"hot":""}"><em>${names[k]}</em> ${esc(p[k])}</span>`).join("")}</div>`; }
+const nameOf = x => STORE[x] ? `${STORE[x]} (${x})` : CAT[x] ? CAT[x][0] : typeof x === "number" ? numCell(x) : esc(x);
 function answerText(q){
   if (!q.columns || !q.columns.length) return q.plan && q.plan.measure==="unsupported"
     ? "I can't answer this one exactly with the measures I have, so I declined instead of guessing." : "No query was run.";
-  const r = q.rows, c = q.columns;
-  if (r.length===1 && c.length===1) return `<b>${numCell(r[0][0])}</b> units.`;
-  if (r.length===1) return c.map((k,j)=>j<c.length-1?esc(r[0][j]):`<b>${numCell(r[0][j])}</b> units`).join(" · ") + ".";
-  return `Here are ${r.length} rows.`;
+  const r = q.rows, p = q.plan;
+  if (!r.length) return "No rows.";
+  const label = [p.period==="next" ? "Forecast units" : p.measure==="change" ? "Change in units" : p.measure==="daily_mean" ? "Units per day" : "Units sold",
+    p.store!=="all" ? nameOf(p.store) : "", p.category!=="all" ? nameOf(p.category) : ""].filter(Boolean).join(" · ");
+  if (r.length===1) return `<div class="big">${numCell(r[0][r[0].length-1])}</div>` +
+    `<div>${[...r[0].slice(0,-1).map(nameOf), label].join(" · ")}</div>`;
+  return `<div>${label}</div>`;
 }
 function windowText(p){
   return {week:"Last 7 days of data", prior:"The 7 days before that", four:"Last 28 days of data", latest:`Latest day, ${dlong(D.scope.end)}`,
@@ -612,8 +617,8 @@ function windowText(p){
 function miniTable(q){
   if (!q.columns || !q.columns.length || q.rows.length===1) return "";
   const num = x => typeof x === "number";
-  return `<div class="mini"><table class="t"><tr>${q.columns.map((c,j)=>`<th class="${num(q.rows[0][j])?"r":""}">${esc(c)}</th>`).join("")}</tr>` +
-    q.rows.slice(0,8).map(r=>`<tr>${r.map(x=>`<td class="${num(x)?"r":""}">${numCell(x)}</td>`).join("")}</tr>`).join("") +
+  return `<div class="mini"><table class="t"><tr>${q.columns.map((c,j)=>`<th class="${num(q.rows[0][j])?"r":""}">${esc(c==="value"?"units":c)}</th>`).join("")}</tr>` +
+    q.rows.slice(0,8).map(r=>`<tr>${r.map(x=>`<td class="${num(x)?"r":""}">${nameOf(x)}</td>`).join("")}</tr>`).join("") +
     `</table></div>` + (q.rows.length>8?`<div class="hint" style="margin-top:4px">Showing 8 of ${q.rows.length} rows</div>`:"");
 }
 function bubble(m){
@@ -624,12 +629,12 @@ function bubble(m){
   let check;
   const declined = isLive && q.plan && q.plan.measure==="unsupported";
   if (declined) check = `<div class="chk live">Outside what I can answer exactly. I cover units sold and next week's forecast, not prices, stock, dates or reasons. Try one of these:</div><div class="sugg">${SUGGEST.slice(0,3).map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}</div>`;
-  else if (isLive) check = q.error ? `<div class="chk c-bad">! ${esc(q.error)}</div>` : `<div class="chk live">✦ Live answer. Not in the test set, so there is no reference to check it against.${q.usd!=null?` Cost $${q.usd.toFixed(5)}.`:""}</div>`;
+  else if (isLive) check = q.error ? `<div class="chk c-bad">${esc(q.error)}</div>` : `<div class="hint">✦ Live answer, not checked against a reference.</div>`;
   else if (q.correct) check = `<div class="chk c-ok">✓ Matches the independent pandas calculation.</div>`;
   else { const n = note(q); check = `<div class="chk c-bad">✗ <span><b>${n[0]}.</b> ${esc(n[1])}</span></div>`; }
   return `<div class="msg-u">${isLive?"<small>live</small>":`<small>test question ${m.i+1}</small>`}${esc(q.question)}</div>
-    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${isLive && q.sql ? `<div class="hint">${windowText(q.plan.period)}</div>` : ""}${miniTable(q)}
-      <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}</details>${check}</div>`;
+    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${q.sql ? `<div class="hint">${windowText(q.plan.period)}</div>` : ""}${miniTable(q)}
+      <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}${isLive&&q.usd!=null?`<div class="hint">Model cost: $${q.usd.toFixed(5)}</div>`:""}</details>${check}</div>`;
 }
 function renderChat(){
   const el = $("#chat"); el.innerHTML = thread.map(bubble).join("");
@@ -669,7 +674,7 @@ function render(args){
     thread = [{kind:"intro"}]; renderChat(); }
   const a = args.answer;
   if (a && a.nonce !== lastNonce) { lastNonce = a.nonce; pending = null;
-    thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false); thread.push({kind:"live", q:a, open:true}); renderChat(); }
+    thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false); thread.push({kind:"live", q:a, open:false}); renderChat(); }
   footer();
 }
 if (!window.PREVIEW) window.addEventListener("message", e => { if (e.source === window.parent && e.data && e.data.type === "streamlit:render") render(e.data.args); });

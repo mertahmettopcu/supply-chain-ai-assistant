@@ -141,3 +141,5 @@ class Checks(unittest.TestCase):
             raise ValueError("Invalid header value b'sk-secret'")
         out = answer_live("x", planner_factory=leak)
         self.assertNotIn("sk-secret", out["error"])
+        with self.assertRaisesRegex(ValueError, "best or worst product"):
+            compile_sql(dict(period="all", measure="sum", store="TX_1", category="HOBBIES", group="none", rank="highest"))

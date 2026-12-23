@@ -17,6 +17,9 @@ def compile_sql(plan):
     measure, period = plan["measure"], plan["period"]
     if measure == "unsupported":
         raise ValueError("Outside the supported measures")
+    if plan["rank"] != "none" and plan["group"] == "none":
+        raise ValueError("I can't name a best or worst product: the data only has totals for each "
+                         "store and category. I can compare stores, categories or days.")
     table = "projection" if period == "next" else "sales"
     windows = {"week": "age BETWEEN 0 AND 6", "prior": "age BETWEEN 7 AND 13",
                "four": "age BETWEEN 0 AND 27", "latest": "age = 0",
