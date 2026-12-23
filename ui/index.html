@@ -28,10 +28,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .mseg{display:flex;gap:6px}
 .mseg button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;line-height:1.25}
 .mseg button b{display:block;font-size:13px;font-weight:600}
-.mseg button small{font-size:11px;color:var(--ink3)}
+.mseg button small{font-size:12px;color:var(--ink3)}
 .mseg button.on{border-color:var(--brand);background:var(--brand2)}
 .mseg button.on b{color:var(--brand-d)}
-.disagree{margin-top:8px;padding-top:8px;border-top:1px dashed #efd9bf;font-size:12.5px;color:#7a4b06}
 .shell.solo .asst{display:none}
 
 /* sidebar */
@@ -39,15 +38,15 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 6px 18px}
 .brand .m{width:30px;height:30px;border-radius:7px;background:var(--brand);display:grid;place-items:center;flex-shrink:0}
 .brand b{font-size:13.5px;line-height:1.2;display:block}
-.brand small{font-size:11px;color:var(--ink3)}
-.nav-h{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:10px 8px 6px}
+.brand small{font-size:12px;color:var(--ink3)}
+.nav-h{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:10px 8px 6px}
 .nav{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:7px;color:var(--ink2);font-weight:500;text-align:left}
 .nav svg{flex-shrink:0;opacity:.7}
 .nav:hover{background:#eff1ee}
 .nav.on{background:var(--brand2);color:var(--brand-d);font-weight:600}
 .nav.on svg{opacity:1}
-.nav .c{margin-left:auto;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
-.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;font-size:11.5px;color:var(--ink3);line-height:1.55}
+.nav .c{margin-left:auto;font-size:12.5px;color:var(--ink3);font-family:var(--mono)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;font-size:12.5px;color:var(--ink3);line-height:1.55}
 .side-foot .row{display:flex;justify-content:space-between;margin-top:3px}
 .side-foot .row b{color:var(--ink2);font-weight:500}
 .badge{display:flex;align-items:center;gap:7px;margin-top:12px;padding:7px 9px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:500}
@@ -66,39 +65,36 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .box-h h3{font-size:13.5px;font-weight:600;white-space:nowrap}
 .box-h .r{margin-left:auto;display:flex;gap:12px;align-items:center}
 .box-b{padding:14px 16px}
-.hint{font-size:11.5px;color:var(--ink3)}
+.hint{font-size:12.5px;color:var(--ink3)}
 .note{font-size:12px;color:var(--ink3);line-height:1.55;margin-top:10px}
-.tag{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
 .tag-fc{background:var(--brand2);color:var(--brand-d)}.tag-scen{background:#fbeedd;color:#8a4e0d}
 .cat{display:inline-flex;align-items:center;gap:6px}
 .cat i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box-h{flex-wrap:wrap}.narrow .pipe{flex-direction:column}.narrow .pipe .ar{display:none}
+#daily{min-height:236px}.g2>*{min-width:0}   /* a drawn chart must not stop its column from shrinking */
 .mt{margin-top:14px}
 
 /* KPI strip */
 .strip{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:9px}
 .strip>div{padding:13px 16px}
 .strip>div+div{border-left:1px solid var(--line2)}
-.strip .k{font-size:11.5px;color:var(--ink3)}
+.strip .k{font-size:12.5px;color:var(--ink3)}
 .strip .v{font-size:22px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.strip .d{font-size:11.5px;margin-top:1px;color:var(--ink2);font-family:var(--mono)}
-.alert{display:flex;gap:14px;align-items:center;margin-top:14px;background:#fff;border:1px solid #efd9bf;border-left:4px solid var(--warm);border-radius:9px;padding:12px 16px}
-.alert .ic{width:30px;height:30px;border-radius:50%;background:#fbeedd;color:#8a4e0d;display:grid;place-items:center;font-weight:700;flex-shrink:0}
-.alert b{font-weight:600}
-.alert p{color:var(--ink2);font-size:12.5px;margin-top:1px}
-.alert .go{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--brand);white-space:nowrap}
+.strip .d{font-size:12.5px;margin-top:1px;color:var(--ink2);font-family:var(--mono)}
 
 /* heatmap */
 .matrix{display:grid;grid-template-columns:70px repeat(3,1fr);gap:5px}
-.matrix .h{font-size:11.5px;color:var(--ink3);font-weight:500;padding:2px 4px;display:flex;align-items:center;line-height:1.3}
+.matrix .h{font-size:12.5px;color:var(--ink3);font-weight:500;padding:2px 4px;display:flex;align-items:center;line-height:1.3}
 .cell{border-radius:7px;padding:9px 10px;cursor:pointer;border:2px solid transparent;text-align:left}
 .cell:hover{border-color:rgba(19,27,26,.25)}
 .cell.on{border-color:var(--ink)}
 .cell .u{font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
-.cell .c{font-family:var(--mono);font-size:11.5px;margin-top:1px}
-.scale{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink3);margin-top:10px}
+.cell .c{font-family:var(--mono);font-size:12.5px;margin-top:1px}
+.scale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);margin-top:10px}
 .scale .sb{height:7px;width:110px;border-radius:4px;background:linear-gradient(90deg,#e6b9a4,#f1f2ef 50%,#a6d1d4)}
-.legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink2)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2)}
 .legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .legend .ln{width:16px;height:0;border-top:2px solid}
 .legend .sw{width:11px;height:9px;border-radius:2px}
@@ -106,18 +102,15 @@ svg text{font-family:"IBM Plex Sans",sans-serif}
 
 /* tables */
 table.t{width:100%;border-collapse:collapse;font-size:12.5px}
-table.t th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;background:var(--side)}
+table.t th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;background:var(--side)}
 table.t td{padding:8px 10px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums;vertical-align:top}
 table.t .r{text-align:right}
 table.t tr.click{cursor:pointer}
 table.t tr.click:hover td{background:#f6f8f6}
 table.t tr.sel td{background:var(--brand2)}
-.slider-row{display:flex;align-items:center;gap:10px}
-.slider-row input{width:140px;accent-color:var(--brand)}
-.slider-row b{font-family:var(--mono);font-size:12.5px;width:34px}
 .mono{font-family:var(--mono);font-size:12px}
 .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
-.ty{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#eceeeb;color:var(--ink2);white-space:nowrap}
+.ty{font-size:12px;font-weight:600;padding:1px 6px;border-radius:4px;background:#eceeeb;color:var(--ink2);white-space:nowrap}
 .ty.Forecast{background:var(--brand2);color:var(--brand-d)}.ty.Change{background:#f0e9f6;color:#6b4192}.ty.Scope{background:#fbeedd;color:#8a4e0d}
 .seg{display:flex;gap:2px;background:#eceeeb;border-radius:7px;padding:2px}
 .seg button{padding:4px 10px;border-radius:5px;font-size:12px;color:var(--ink2)}
@@ -129,7 +122,7 @@ table.t tr.sel td{background:var(--brand2)}
 .stat3 .k{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.45}
 .miss{border-left:3px solid var(--bad);padding:8px 12px;margin-top:10px;background:var(--side);border-radius:0 7px 7px 0}
 .miss.scope{border-left-color:var(--warm)}
-.miss .id{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.miss .id{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
 .miss .mq{font-weight:500;margin-top:2px}
 .miss .w{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.5}
 .typebar{display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:10px;margin:8px 0;font-size:12.5px}
@@ -140,7 +133,6 @@ table.t tr.sel td{background:var(--brand2)}
 /* overview */
 .ov{max-width:1040px;margin:0 auto;padding:30px 8px 10px}
 .hero2{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--brand-d);background:var(--brand2);padding:5px 10px;border-radius:20px}
 .hero2 h2{font-size:36px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:16px 0 14px}
 .hero2 h2 span{color:var(--brand)}
 .hero2 p{font-size:15.5px;line-height:1.6;color:var(--ink2)}
@@ -158,6 +150,9 @@ table.t tr.sel td{background:var(--brand2)}
 .peek .q .u{align-self:flex-end;background:var(--code);color:#fff;padding:7px 11px;border-radius:10px 10px 3px 10px;font-size:12.5px}
 .peek .q .a{align-self:flex-start;border:1px solid var(--line);padding:7px 11px;border-radius:3px 10px 10px 10px;font-size:12.5px}
 .peek .q .a em{font-style:normal;color:var(--ok);font-weight:600;margin-left:6px}
+.howto{margin-top:26px}
+.howto h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:10px}
+.howto video{width:100%;max-width:640px;display:block;border:1px solid var(--line);border-radius:10px;background:#0f2326}
 .dos{margin-top:46px}
 .dos h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:12px}
 .do{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid var(--line);cursor:pointer}
@@ -167,10 +162,32 @@ table.t tr.sel td{background:var(--brand2)}
 .do b{font-size:15px;font-weight:600}
 .do p{font-size:13px;color:var(--ink2);margin-top:2px}
 .do .go2{margin-left:auto;font-weight:600;color:var(--ink3);white-space:nowrap}
-.proof{display:flex;gap:36px;margin-top:34px;padding:18px 4px 0;flex-wrap:wrap}
-.proof div{font-size:12.5px;color:var(--ink2);max-width:220px;line-height:1.45}
-.proof b{display:block;font-size:22px;color:var(--ink);font-weight:600;margin-bottom:2px}
-.fine{font-size:11.5px;color:var(--ink3);margin-top:28px;line-height:1.5}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px;padding:18px 4px 0;flex-wrap:wrap}
+.proof div{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.proof b{display:block;font-size:15px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.win{margin-top:18px;padding:0 4px;font-size:14px;font-weight:600;color:var(--brand-d)}
+.appname{font-size:26px;font-weight:700;color:var(--brand-d);letter-spacing:-.01em}
+.start{background:#fff;border:2px solid var(--brand);border-radius:12px;padding:16px 20px 18px;box-shadow:0 14px 34px -22px rgba(11,110,120,.55)}
+.start-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.start h2{font-size:24px;font-weight:700;margin:10px 0 12px}
+.start p{font-size:14px;line-height:1.55;margin-top:8px}
+.stepno{display:inline-block;font-size:12px;font-weight:600;background:var(--brand);color:#fff;border-radius:20px;padding:3px 10px}
+h3.step{display:flex;align-items:center;gap:10px;font-size:15px;margin:26px 0 10px}
+.facts{display:flex;gap:34px;flex-wrap:wrap}
+.facts span{display:block;font-size:12.5px;color:var(--ink3)}
+.facts b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.facts small{font-size:14px;font-weight:600}
+.asks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.asks span{font-size:12.5px;color:var(--ink3);width:100%}
+.asks button{border:1px solid var(--line);background:var(--side);border-radius:8px;padding:7px 11px;font-size:13px;text-align:left}
+.asks button:hover{border-color:var(--brand);color:var(--brand-d)}
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.order label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink2)}
+.order input,.order output{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%}
+.order output{background:var(--side);font-weight:600}
+.result{margin-top:12px;font-size:14px}
+.result b{font-size:20px;color:var(--brand-d)}
+.fine{font-size:12.5px;color:var(--ink3);margin-top:28px;line-height:1.5}
 details.fold>summary{list-style:none;cursor:pointer}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold .chev{transition:transform .15s;color:var(--ink3)}
@@ -181,7 +198,7 @@ details.fold[open] .chev{transform:rotate(90deg)}
 .pipe{display:flex;align-items:stretch}
 .pipe .st{flex:1;padding:12px 14px;border:1px solid var(--line);background:var(--side);border-radius:8px}
 .pipe .ar{display:grid;place-items:center;width:26px;color:var(--ink3)}
-.pipe .st .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.pipe .st .n{font-family:var(--mono);font-size:12px;color:var(--brand)}
 .pipe .st b{display:block;margin:4px 0 3px;font-size:13px}
 .pipe .st p{font-size:12px;color:var(--ink2);line-height:1.5}
 .pipe .st.ai{border-color:#bfe0e1;background:var(--brand2)}
@@ -193,18 +210,18 @@ details.fold[open] .chev{transform:rotate(90deg)}
 .asst-h{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);flex-shrink:0}
 .asst-h .sp{width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px}
 .asst-h b{font-size:14px}
-.asst-h small{display:block;font-size:11px;color:var(--ink3);font-weight:400}
-.asst-h .clr{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.asst-h small{display:block;font-size:12px;color:var(--ink3);font-weight:400}
+.asst-h .clr{margin-left:auto;font-size:12.5px;color:var(--ink3)}
 .asst-h .clr:hover{color:var(--ink)}
 .chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fcfcfb}
 .msg-u{align-self:flex-end;max-width:88%;background:var(--code);color:#fff;padding:9px 12px;border-radius:12px 12px 3px 12px;line-height:1.45}
-.msg-u small{display:block;font-size:10.5px;color:#7fc9c0;margin-bottom:2px;font-family:var(--mono)}
+.msg-u small{display:block;font-size:12px;color:#7fc9c0;margin-bottom:2px;font-family:var(--mono)}
 .msg-a{align-self:flex-start;width:100%;background:#fff;border:1px solid var(--line);border-radius:3px 12px 12px 12px;padding:12px 13px}
 .msg-a .ans{font-size:13.5px;line-height:1.5}
 .msg-a .ans b{font-weight:600}
 .msg-a .big{font-size:26px;font-weight:600;line-height:1.2}
 .mini{margin-top:8px;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
-.mini table.t th{padding:5px 8px;font-size:10px}
+.mini table.t th{padding:5px 8px;font-size:12.5px}
 .mini table.t td{padding:5px 8px;font-size:12px}
 details.how{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
 details.how summary{cursor:pointer;font-size:12px;color:var(--brand);font-weight:600;list-style:none}
@@ -212,11 +229,11 @@ details.how summary::-webkit-details-marker{display:none}
 details.how summary:before{content:"▸ "}
 details.how[open] summary:before{content:"▾ "}
 .planrow{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
-.pk{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:4px;background:var(--side);border:1px solid var(--line);color:var(--ink2)}
+.pk{font-family:var(--mono);font-size:12px;padding:2px 7px;border-radius:4px;background:var(--side);border:1px solid var(--line);color:var(--ink2)}
 .pk.dim{color:var(--ink3);border-style:dashed}
 .pk.hot{background:#fbeedd;border-color:#efd3b0;color:#8a4e0d}
 .pk em{font-style:normal;color:var(--ink3)}
-pre.sql{font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);color:#d7e4e2;border-radius:7px;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
+pre.sql{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--code);color:#d7e4e2;border-radius:7px;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
 pre.sql b{color:#5fd0c4;font-weight:500}
 pre.sql em{color:#f2c287;font-style:normal}
 .chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:7px}
@@ -231,14 +248,35 @@ pre.sql em{color:#f2c287;font-style:normal}
 .inrow input:disabled{background:#f2f4f1;color:var(--ink3)}
 .inrow button{padding:0 14px;border-radius:8px;background:var(--brand);color:#fff;font-weight:600}
 .inrow button[disabled]{opacity:.4;cursor:not-allowed}
-.foot-note{font-size:11.5px;color:var(--ink3);margin-top:7px;line-height:1.45}
+.foot-note{font-size:12.5px;color:var(--ink3);margin-top:7px;line-height:1.45}
 .foot-note a{color:var(--brand);cursor:pointer;font-weight:600}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .typing{display:flex;gap:4px;padding:4px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bl{50%{opacity:.25}}
 #tip{position:fixed;pointer-events:none;background:var(--code);color:#fff;font-size:12px;padding:8px 10px;border-radius:6px;line-height:1.5;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
-@media (max-width:1250px){.shell{grid-template-columns:64px 1fr 340px}.side .lbl,.brand div,.nav-h,.side-foot,.nav .c{display:none}.nav{justify-content:center}.g2{grid-template-columns:1fr !important}}
+@media (max-width:1250px){.shell:not(.solo):not(.closed){grid-template-columns:64px 1fr 340px}.shell:not(.solo):not(.closed) :is(.side .lbl,.brand div,.nav-h,.side-foot,.nav .c){display:none}.shell:not(.solo):not(.closed) .nav{justify-content:center}.g2{grid-template-columns:1fr !important}}
+.verdict{max-width:760px;margin-bottom:16px}
+.verdict h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.verdict p{font-size:15px;line-height:1.6;color:var(--ink2)}
+.foldbox{margin-top:10px}
+.foldbox>summary .hint{margin-left:auto}
+.foldbox>.in{padding:4px 16px 16px;overflow-x:auto}
+.foldbox h4{font-size:13px;margin:16px 0 6px}
+details.more summary{cursor:pointer;font-size:12.5px;color:var(--brand);font-weight:600;margin-top:6px}
+.sugg .all{color:var(--brand);font-weight:600}
+@media (max-width:760px){
+.shell,.shell.solo,.shell.closed{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.side{flex-direction:row;align-items:center;gap:4px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+.brand{padding:0;margin-right:auto}.nav{width:auto}.side .lbl,.brand div,.nav-h,.side-foot,.nav .c{display:none}
+.asst{position:fixed;inset:0;z-index:8}
+.bar{padding:0 12px}.page{padding:14px 12px 28px}.sub{display:none}
+.hero2,.g2,.stat3,.strip,.proof{grid-template-columns:1fr !important}.order{grid-template-columns:1fr 1fr}
+.strip>div+div{border-left:0;border-top:1px solid var(--line2)}
+.peek{display:none}.hero2 h2{font-size:28px}.acts{flex-wrap:wrap}
+.box-h{flex-wrap:wrap}.box-h h3{white-space:normal}.box-h .r{margin-left:0}.legend{flex-wrap:wrap}
+.pipe{flex-direction:column;gap:6px}.pipe .ar{display:none}
+}
 </style>
 </head>
 <body>
@@ -247,12 +285,8 @@ pre.sql em{color:#f2c287;font-style:normal}
     <div class="brand"><div class="m"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
       <div><b>Demand Desk</b><small>Supply chain AI assistant</small></div></div>
     <button class="nav on" data-p="ov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Overview</span></button>
-    <div class="nav-h">Workspace</div>
-    <button class="nav" data-p="plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span class="lbl">Weekly plan</span></button>
-    <button class="nav" data-p="qs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="lbl">Tested questions</span><span class="c" id="navQ"></span></button>
+    <button class="nav" data-p="plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span class="lbl">Plan next week</span></button>
     <button class="nav" data-p="acc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="lbl">Accuracy</span></button>
-    <div class="nav-h">Project</div>
-    <button class="nav" data-p="about"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="lbl">How it works</span></button>
     <div class="side-foot" id="sideFoot"></div>
   </aside>
 
@@ -260,13 +294,11 @@ pre.sql em{color:#f2c287;font-style:normal}
     <div class="bar"><h1 id="pageTitle">Overview</h1><span class="sub" id="ctx"></span><button class="opener" id="opener">✦ Ask the data</button></div>
     <section class="page on" id="p-ov"></section>
     <section class="page" id="p-plan"></section>
-    <section class="page" id="p-qs"></section>
     <section class="page" id="p-acc"></section>
-    <section class="page" id="p-about"></section>
   </main>
 
   <aside class="asst">
-    <div class="asst-h"><div class="sp">✦</div><div><b>Ask the data</b><small>Plain English in, checked numbers out</small></div><button class="clr" id="clr">Clear</button><button class="clr" id="hideA" title="Hide the assistant" style="margin-left:10px;font-size:15px">✕</button></div>
+    <div class="asst-h"><div class="sp">✦</div><div><b>Ask the data</b><small>Sales and next week's forecast</small></div><button class="clr" id="clr">Clear</button><button class="clr" id="hideA" title="Hide the assistant" style="margin-left:10px;font-size:15px">✕</button></div>
     <div class="chat" id="chat"></div>
     <div class="asst-f" id="asstFoot"></div>
   </aside>
@@ -293,10 +325,7 @@ const dlong = s => dshort(s) + " " + s.slice(0,4);
 const CAT = {FOODS:["Foods","var(--foods)","#2a9d6f"], HOUSEHOLD:["Household","var(--household)","#8457b0"], HOBBIES:["Hobbies","var(--hobbies)","#c2711a"]};
 const STORE = {CA_1:"California", TX_1:"Texas", WI_1:"Wisconsin"};
 const catTag = c => `<span class="cat"><i style="background:${CAT[c][1]}"></i>${CAT[c][0]}</span>`;
-const note = q => q.plan && q.plan.measure==="unsupported"
-  ? ["Declined, out of scope", "The planner has no option for this kind of question, so the model declined instead of approximating. It still counts as a miss."]
-  : ["Wrong result", q.error || "The returned rows differ from the independent calculation."];
-const SUGGEST = [22, 3, 20, 28];
+const SUGGEST = [3, 20, 28];   // plus one date question
 let D;
 const tip = $("#tip");
 function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1;
@@ -306,16 +335,14 @@ function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1;
 const hideTip = () => tip.style.opacity = 0;
 const modelName = () => { const m = D.meta && D.meta.model || "";
   return m.includes("haiku-5-5") ? "Claude Haiku 5.5" : (m || "the model"); };
-function qType(q){ const p = q.plan || {};
-  if (p.measure==="unsupported") return "Scope"; if (p.period==="next") return "Forecast";
-  if (p.measure==="change") return "Change"; return "Sales"; }
-const TYPE_NAME = {Sales:"Sales", Change:"Change", Forecast:"Forecast", Scope:"Out of scope"};
+const writerName = () => { const w = D.meta && D.meta.writer || "";
+  return w.includes("sonnet-5-6") ? "Claude Sonnet 5.6" : (w || modelName()); };
 const LBL = {Seasonal:"Repeat last week", WeekdayAvg:"Four-week average", XGBoost:"XGBoost"};
 const MCOL = {Seasonal:"#a9b4b1", WeekdayAvg:"#c2711a", XGBoost:"#0b6e78"};
 const numCell = x => typeof x === "number" ? (Number.isInteger(x) ? fmt(x) : x.toLocaleString("en-US",{maximumFractionDigits:1})) : esc(x);
 
 /* ---------- navigation ---------- */
-const TITLES = {ov:"Overview", plan:"Weekly plan", qs:"Tested questions", acc:"Accuracy", about:"How it works"};
+const TITLES = {ov:"Overview", plan:"Plan next week", acc:"Accuracy"};
 function go(p){
   document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on", n.dataset.p===p));
   document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on", s.id==="p-"+p));
@@ -327,43 +354,41 @@ document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.p));
 function context(p){
   const s = D.scope;
   $("#ctx").textContent = {
-    ov: "What this assistant does, in one minute",
-    plan: `What to check for the week of ${dshort(s.next_start)} to ${dlong(s.next_end)}`,
-    qs: `The ${D.questions.length} questions used to test the assistant, and how each was answered`,
-    acc: "How accurate the forecast and the answers are",
-    about: "How a question becomes a checked answer"}[p];
+    ov: "",
+    plan: `Week of ${dshort(s.next_start)} to ${dlong(s.next_end)}`,
+    acc: "Forecast and answers, tested"}[p];
 }
+function openAssistant(){ go("plan"); setAsst(true); }
+function openQuestions(){ go("acc"); if (innerWidth <= 760) setAsst(false); const f = $("#f-qs"); f.open = true; f.scrollIntoView({block:"start"}); }
 
 /* ---------- overview ---------- */
 function ovPage(){
-  const h = D.metrics.holdout, S = D.series, top = [...S].sort((a,b)=>(b.next-b.last)-(a.next-a.last))[0];
-  const E = D.metrics.earlier, nq = D.metrics.new_questions;
+  const S = D.series, top = [...S].sort((a,b)=>(b.next-b.last)-(a.next-a.last))[0];
+  const Y = D.metrics.year, h = D.metrics.holdout;
   const q = D.questions[3];
-  const ic = d => `<div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${d}</svg></div>`;
   $("#p-ov").innerHTML = `<div class="ov">
   <div class="hero2"><div>
-    <span class="kicker">✦ Portfolio project · AI for supply chain</span>
+    <div class="appname">Demand Desk</div>
     <h2>Know which store to check <span>before Monday's order.</span></h2>
-    <p>Demand Desk forecasts next week's sales for three Walmart stores, points to where demand is moving, and answers questions about the numbers in plain English. Every answer shows how it was calculated.</p>
-    <div class="acts"><button class="b1" data-go="plan">Open the weekly plan →</button><button class="b2" data-go="qs">Explore the tested questions</button></div></div>
+    <p>Demand Desk shows what three Walmart stores are likely to sell next week and which one to look at first. You can also ask it about past sales.</p>
+    <div class="acts"><button class="b1" data-go="plan">Plan next week →</button><button class="b2" id="askNow">Ask a question</button></div></div>
     <div class="peek"><div class="peek-h"><i></i><i></i><i></i><span style="margin-left:6px">Demand Desk · week of ${dshort(D.scope.next_start)}</span></div>
-      <div class="peek-b"><div class="al"><b>Largest projected rise: ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]}</b>Forecast ${sgn(top.next-top.last)} units on last week</div>
+      <div class="peek-b"><div class="al"><b>Largest projected rise: ${STORE[top.store]} ${CAT[top.category][0].toLowerCase()}</b>Forecast ${sgn(top.next-top.last)} units on last week</div>
         <div id="peekChart" style="margin-top:10px"></div>
-        <div class="q"><div class="u">${esc(q.question)}</div><div class="a">${q.rows[0][0]}, ${fmt(q.rows[0][1])} units<em>✓ checked</em></div></div></div></div>
-  </div>
-  <div class="dos"><h4>What you can do here</h4>
-    <div class="do" data-go="plan">${ic('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>')}<div><b>See where demand is moving next week</b><p>A forecast for every store and category, with the one to check first.</p></div><span class="go2">Weekly plan →</span></div>
-    <div class="do" data-go="qs">${ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}<div><b>Ask the data a question</b><p>Pick one of ${D.questions.length} tested questions and see the plan, the SQL and the check.</p></div><span class="go2">Questions →</span></div>
-    <div class="do" data-go="acc">${ic('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>')}<div><b>Judge how reliable it is</b><p>XGBoost against two simple baselines over ${D.metrics.holdout_weeks} held-out and ${E.weeks} earlier weeks, and every answer the model got wrong.</p></div><span class="go2">Accuracy →</span></div>
+        <div class="q"><div class="u">${esc(q.question)}</div><div class="a">${STORE[q.rows[0][0]]}, ${fmt(q.rows[0][1])} units</div></div></div></div>
   </div>
   <div class="proof">
-    <div><b>${(E.scores.XGBoost.weekly_WAPE*100).toFixed(1)}–${pct(h.XGBoost.weekly_WAPE)}</b>typical weekly forecast error, measured on two separate periods</div>
-    <div><b>${D.metrics.origins} weeks</b>of rolling backtests, scored per day and per week</div>
-    <div><b>${D.metrics.correct} of ${D.questions.length}</b>original questions answered exactly by ${modelName()}; ${nq.correct} of ${nq.total} newer ones right</div>
+    <div><b>Who it's for</b>A planner at a retail chain who decides each week what to order.</div>
+    <div><b>The data</b>Real daily sales from three Walmart stores: food, hobbies and household goods. The forecast learns from five years; you can ask about the last two.</div>
+    <div><b>What you can do</b>See next week's forecast, find where to start, ask about past sales and estimate an order.</div>
   </div>
-  <p class="fine">Built on real Walmart data from the M5 competition, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}. This is a historical simulation. ${live.enabled?"Tested questions are replayed; typed questions go to the model live.":"This page replays one saved live run and makes no API calls."} <a style="color:var(--brand);cursor:pointer;font-weight:600" data-go="about">How it works →</a></p>
+  <p class="win">Weekly forecasts were at least ${Math.floor(100-100*Math.max(Y.scores.XGBoost.weekly_WAPE, h.XGBoost.weekly_WAPE))}% accurate on average across the stores and categories, both over a full test year and in the latest 12 weeks.</p>
+  <div class="howto"><h4>Watch: one order, start to finish (2 minutes, with sound)</h4>
+    <video controls preload="none" playsinline poster="howto.png" src="howto.mp4"></video></div>
+  <p class="fine">Real Walmart sales, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}, replayed as a historical simulation. <a style="color:var(--brand);cursor:pointer;font-weight:600" data-go="acc">How reliable is it? →</a></p>
   </div>`;
   document.querySelectorAll("#p-ov [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $("#askNow").onclick = openAssistant;
   drawPeek(top);
 }
 function drawPeek(x){
@@ -375,66 +400,97 @@ function drawPeek(x){
   el.innerHTML = `<svg width="${W}" height="${H}" style="display:block"><rect x="${X(na-0.5)}" y="0" width="${W-X(na-0.5)}" height="${H}" fill="#f2f7f7" rx="4"/><path d="${a}" fill="none" stroke="${CAT[x.category][2]}" stroke-width="2"/><path d="${f}" fill="none" stroke="#0b6e78" stroke-width="2" stroke-dasharray="4 3"/><text x="${W-6}" y="14" text-anchor="end" font-size="10.5" fill="#0b6e78" font-weight="600">Next week</text></svg>`;
 }
 
-/* ---------- weekly plan ---------- */
-let pick = null, buffer = null, method = null;
+/* ---------- plan next week ---------- */
+let pick = null, method = null, stock = {};   // what the visitor typed, per store and category
 const nextOf = (x, m) => ((m || method || D.metrics.chosen) === "WeekdayAvg" ? x.next_avg : x.next);
 const topOf = m => [...D.series].sort((a,b)=>(nextOf(b,m)-b.last)-(nextOf(a,m)-a.last))[0];
 function cellColor(r){ const a = Math.min(Math.abs(r)/0.10, 1);
   return r>=0 ? `rgba(11,110,120,${0.07+0.30*a})` : `rgba(180,83,47,${0.07+0.30*a})`; }
 function planPage(){
-  const S = D.series;
-  const M = D.metrics; if (!method) method = M.chosen;
-  const wk = M.holdout[method].weekly_WAPE, cf = M.check_first_by[method];
-  if (buffer===null) buffer = Math.max(1, Math.round(M.holdout[M.chosen].weekly_WAPE*100));
-  const tops = Object.fromEntries(M.planners.map(m=>[m, topOf(m)])), others = M.planners.filter(m=>m!==method);
-  const differ = others.filter(m=>tops[m].store+tops[m].category !== tops[method].store+tops[method].category);
-  const top = topOf(method || D.metrics.chosen); if (!pick) pick = top.store + "|" + top.category;
+  const S = D.series, M = D.metrics; if (!method) method = M.chosen;
+  const wk = M.year.scores[method].weekly_WAPE, cf = M.check_first_by[method];
+  const key = z => z.store + "|" + z.category, what = z => `${STORE[z.store]} ${CAT[z.category][0].toLowerCase()}`;
   const T = D.totals, stores = D.scope.stores, cats = D.scope.categories, tn = method==="WeekdayAvg" ? T.next_avg : T.next;
+  const pairOf = (z, m) => M.series.find(y=>y.store===z.store&&y.category===z.category)[m];
+  // a change counts only when it is bigger than that pair's average weekly miss with that method
+  const withinMiss = (z, m) => Math.abs(nextOf(z,m)-z.last) < pairOf(z, m).weekly * z.last;
+  const top = topOf(method), noise = withinMiss(top, method);
+  const clear = [...S].filter(z=>nextOf(z)>z.last && !withinMiss(z, method)).sort((a,b)=>(nextOf(b)-b.last)-(nextOf(a)-a.last))[0];
+  const first = noise && clear ? clear : top, low = [...S].sort((a,b)=>(nextOf(a)-a.last)-(nextOf(b)-b.last))[0];
+  const fall = nextOf(low) < low.last ? low : null;
+  if (!pick) pick = key(first);
+  const x = S.find(z=>key(z)===pick), ch = nextOf(x)-x.last, isFirst = x===first, isFall = !!fall && x===fall;
+  const other = M.planners.find(m=>m!==method), otherName = other==="XGBoost" ? "XGBoost forecast" : "four-week average";
+  const headline = isFirst ? (clear || !noise ? `Check ${what(x)} first` : "No clear rise next week") : isFall ? `Biggest fall: ${what(x)}` : what(x);
+  const meaning = withinMiss(x, method)
+    ? `This change is smaller than the forecast's average weekly miss here (${pct(pairOf(x,method).weekly)}), so treat it as flat.`
+    : ch>0 ? "Demand is rising: check that stock on hand and incoming shipments can cover it."
+    : "Demand is falling: check before reordering, so stock does not pile up.";
+  const asks = D.plan_questions.map((q,i)=>[q,i]).filter(([q])=>q.store===x.store && q.category===x.category);
+  const v = stock[pick] || {};
   $("#p-plan").innerHTML = `
-  <div class="methodbar"><span class="hint">Planning method</span><div class="mseg">${M.planners.map(m=>`<button data-m="${m}" class="${m===method?"on":""}"><b>${LBL[m]}</b><small>${m===M.chosen?"Chosen in the backtest":"Simple alternative"}</small></button>`).join("")}</div></div>
+  <div class="methodbar"><span class="hint">Forecast method</span><div class="seg mseg">${M.planners.map(m=>`<button data-m="${m}" class="${m===method?"on":""}">${LBL[m]}</button>`).join("")}</div></div>
+  <div class="start">
+    <div class="start-top"><span class="stepno">1 · Start here</span>
+      <div class="seg"><button data-k="${key(first)}" class="${isFirst?"on":""}">${first===top ? "Biggest rise" : "Rise to check"}</button>${fall?`<button data-k="${key(fall)}" class="${isFall?"on":""}">Biggest fall</button>`:""}</div></div>
+    <h2>${headline}</h2>
+    <div class="facts">
+      <div><span>Sold last week</span><b>${fmt(x.last)}</b></div>
+      <div><span>Forecast next week</span><b>${fmt(nextOf(x))}</b></div>
+      <div><span>Change</span><b style="color:${ch>=0?"var(--brand)":"var(--bad)"}">${sgn(ch)} <small>${spct(ch/x.last)}</small></b></div>
+    </div>
+    <p>${meaning}</p>
+    <p class="hint">The ${otherName} says ${fmt(nextOf(x,other))} (${spct(nextOf(x,other)/x.last-1)}).${isFirst && noise && clear ? ` ${what(top)} rises by more units (${sgn(nextOf(top)-top.last)}), but within its average miss.` : ""}</p>
+    ${isFirst?`<details class="more"><summary>How much to trust this pick</summary><p>${noise ? "Skipping rises within the average miss has not been tested. The record here is for simply taking the largest rise. " : ""}In past test weeks the largest forecast rise was among the three largest actual rises in ${cf.top3} of ${cf.weeks} weeks, and was the largest in ${cf.hits}.</p></details>`:""}
+    <div class="asks"><span>Look closer. The last one is the same week a year earlier, which had a holiday (Memorial Day) that next week does not.</span>${asks.map(([q,i])=>`<button data-plan="${i}">${esc(q.question)}</button>`).join("")}</div>
+  </div>
+  <h3 class="step"><span class="stepno">2</span>Compare all stores and categories</h3>
   <div class="strip">
-    <div><div class="k">Sold last week</div><div class="v">${fmt(T.last)}</div><div class="d">${spct(T.last/T.prior-1)} vs prior week</div></div>
-    <div><div class="k">Forecast next week</div><div class="v">${fmt(tn)}</div><div class="d">${spct(tn/T.last-1)} vs last week</div></div>
-    <div><div class="k">Typical weekly error</div><div class="v">${pct(wk)}</div><div class="d">${M.holdout_weeks}-week holdout</div></div>
+    <div><div class="k">Sold last week, all stores</div><div class="v">${fmt(T.last)}</div><div class="d">${spct(T.last/T.prior-1)} on the week before</div></div>
+    <div><div class="k">Forecast next week</div><div class="v">${fmt(tn)}</div><div class="d">${spct(tn/T.last-1)} on last week</div></div>
+    <div><div class="k">Average weekly miss</div><div class="v">${pct(wk)}</div><div class="d">in a one-year test</div></div>
   </div>
-  <div class="alert"><div class="ic">!</div><div><b>Largest projected rise: ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]} (${top.store}), ${sgn(nextOf(top)-top.last)} units.</b>
-    <p>${Math.abs(nextOf(top)-top.last) < M.series.find(z=>z.store===top.store&&z.category===top.category)[method].weekly*top.last ? "This rise is within the usual weekly forecast error for this pair, so treat it as noise. " : ""}Review stock on hand and inbound shipments before adjusting replenishment. In the backtest this signal pointed to one of the three largest actual rises in ${cf.top3} of ${cf.weeks} weeks.</p>
-    ${differ.map(m=>`<div class="disagree"><b>Methods disagree.</b> ${LBL[m]} points to ${CAT[tops[m].category][0].toLowerCase()} at ${STORE[tops[m].store]} (${sgn(nextOf(tops[m],m)-tops[m].last)} units). Review both before finalizing the plan.</div>`).join("")}</div>
-    <button class="go" id="whyBtn">Ask the assistant →</button></div>
   <div class="g2 mt" style="grid-template-columns:minmax(360px,1fr) 1.25fr">
-    <div class="box"><div class="box-h"><h3>Where demand is moving</h3><span class="tag tag-fc">vs last week</span></div>
+    <div class="box"><div class="box-h"><h3>Next week vs last week</h3></div>
       <div class="box-b"><div class="matrix"><div></div>${cats.map(c=>`<div class="h">${catTag(c)}</div>`).join("")}
-        ${stores.map(s=>`<div class="h">${STORE[s]}<br>${s}</div>` + cats.map(c=>{ const x = S.find(z=>z.store===s&&z.category===c), r = nextOf(x)/x.last-1;
-          return `<button class="cell ${pick===s+"|"+c?"on":""}" data-k="${s}|${c}" style="background:${cellColor(r)}"><div class="u">${fmt(nextOf(x))}</div><div class="c">${sgn(nextOf(x)-x.last)}</div><div class="c" style="opacity:.75">${spct(r)}</div></button>`; }).join("")).join("")}</div>
-        <div class="scale"><span>Falling</span><span class="sb"></span><span>Rising</span><span style="margin-left:auto">Click a cell</span></div></div></div>
-    <div class="box"><div class="box-h"><h3 id="dTitle"></h3><div class="r legend"><span><i class="ln" id="lgA"></i>Actual</span><span><i class="ln" style="border-top-style:dashed;border-color:var(--brand)"></i>${LBL[method]}</span><span><i class="sw" style="background:rgba(11,110,120,.15)"></i>80% range</span></div></div>
-      <div class="box-b" style="padding:10px 12px 8px"><div id="daily"></div><div class="hint" id="pairErr" style="margin-top:6px"></div></div></div>
+        ${stores.map(s=>`<div class="h">${STORE[s]}</div>` + cats.map(c=>{ const z = S.find(y=>y.store===s&&y.category===c), r = nextOf(z)/z.last-1;
+          return `<button class="cell ${pick===s+"|"+c?"on":""}" data-k="${s}|${c}" style="background:${cellColor(r)}"><div class="u">${fmt(nextOf(z))}</div><div class="c">${spct(r)}</div></button>`; }).join("")).join("")}</div>
+        <div class="scale"><span>Falling</span><span class="sb"></span><span>Rising</span><span style="margin-left:auto">Click a box to select it</span></div></div></div>
+    <div class="box"><div class="box-h"><h3 id="dTitle"></h3><div class="r legend"><span><i class="ln" id="lgA"></i>Actual</span><span><i class="ln" style="border-top-style:dashed;border-color:var(--brand)"></i>Forecast</span><span><i class="sw" style="background:rgba(11,110,120,.15)"></i>80% range</span></div></div>
+      <div class="box-b" style="padding:10px 12px 8px"><div id="daily"></div><details class="more"><summary>Past misses for this pair</summary><div class="hint" id="pairErr" style="margin-top:6px"></div></details></div></div>
   </div>
-  <details class="box mt fold"><summary class="box-h"><span class="chev">▸</span><h3>Order planning</h3><span class="tag tag-scen">Scenario</span><span class="hint">Turn the forecast into units to plan for, with an illustrative buffer</span></summary>
-    <div class="box-b" style="border-bottom:1px solid var(--line2)"><div class="slider-row"><span class="hint">Illustrative buffer</span><input type="range" id="buf" min="0" max="20" step="1" value="${buffer}"><b id="bV"></b></div></div>
-    <div id="bTable"></div>
-    <div class="box-b" style="padding-top:0"><p class="note">The buffer is an illustrative assumption. Move it to see how extra cover changes the plan. It is not a safety stock calculation. A real plan would add stock on hand, lead times and the cost of running out.</p></div></details>`;
-  document.querySelectorAll(".cell").forEach(c=>c.onclick=()=>select(c.dataset.k));
-  $("#buf").oninput = e => { buffer = +e.target.value; bufCalc(); };
-  $("#whyBtn").onclick = () => askTested(22);
-  document.querySelectorAll(".mseg button").forEach(b=>b.onclick=()=>{ method = b.dataset.m; const t = topOf(method); pick = t.store+"|"+t.category; planPage(); drawDaily(); });
-  bufCalc();
+  <h3 class="step"><span class="stepno">3</span>Estimate your order: ${what(x)}</h3>
+  <div class="box"><div class="box-b">
+    <p class="hint">The data has sales only. Type what you know to get a rough order for next week.</p>
+    <div class="order">
+      <label>Forecast sales<output>${fmt(nextOf(x))}</output></label>
+      <label>Units in stock now<input type="number" min="0" step="1" inputmode="numeric" id="oStock" value="${esc(v.stock ?? "")}"></label>
+      <label>Units arriving in time<input type="number" min="0" step="1" inputmode="numeric" id="oIn" value="${esc(v.coming ?? "")}"></label>
+      <label>Extra for safety (optional)<input type="number" min="0" step="1" inputmode="numeric" id="oExtra" value="${esc(v.extra ?? "")}" placeholder="0"></label>
+    </div>
+    <div class="result" id="oOut" aria-live="polite"></div>
+    <p class="note">The forecast's average weekly miss here is ${pct(pairOf(x,method).weekly)}, about ${fmt(pairOf(x,method).weekly*nextOf(x))} units on this forecast. Before ordering, also check supplier lead time, pack sizes and stock per product.</p>
+  </div></div>`;
+  document.querySelectorAll("#p-plan [data-k]").forEach(c=>c.onclick=()=>select(c.dataset.k));
+  document.querySelectorAll("#p-plan [data-plan]").forEach(b=>b.onclick=()=>askTested(+b.dataset.plan, "plan"));
+  document.querySelectorAll(".mseg button").forEach(b=>b.onclick=()=>{ method = b.dataset.m; pick = null; planPage(); drawDaily(); });
+  [["oStock","stock"],["oIn","coming"],["oExtra","extra"]].forEach(([id,k])=>$("#"+id).oninput = e => { (stock[pick] ||= {})[k] = e.target.validity.badInput ? "?" : e.target.value; orderCalc(nextOf(x)); });
+  orderCalc(nextOf(x));
 }
-function select(k){ pick = k; document.querySelectorAll(".cell").forEach(x=>x.classList.toggle("on", x.dataset.k===k)); drawDaily(); bufCalc(); }
-function bufCalc(){
-  const b = buffer/100, S = D.series; $("#bV").textContent = buffer + "%";
-  const rows = [...S].sort((a,c)=>a.store.localeCompare(c.store)||a.category.localeCompare(c.category));
-  const tot = k => rows.reduce((a,x)=>a+k(x),0), bu = x => Math.round(nextOf(x)*b);
-  $("#bTable").innerHTML = `<table class="t"><tr><th>Store</th><th>Category</th><th class="r">Last week</th><th class="r">Forecast</th><th class="r">Change</th><th class="r">Buffer</th><th class="r">Plan for</th></tr>` +
-    rows.map(x=>`<tr class="click ${pick===x.store+"|"+x.category?"sel":""}" data-k="${x.store}|${x.category}"><td>${STORE[x.store]} <span class="hint">${x.store}</span></td><td>${catTag(x.category)}</td><td class="r">${fmt(x.last)}</td><td class="r">${fmt(nextOf(x))}</td><td class="r mono" style="color:${nextOf(x)>=x.last?"var(--brand)":"var(--bad)"}">${sgn(nextOf(x)-x.last)}</td><td class="r hint">+${fmt(bu(x))}</td><td class="r"><b>${fmt(nextOf(x)+bu(x))}</b></td></tr>`).join("") +
-    `<tr><td colspan="2"><b>All stores</b></td><td class="r"><b>${fmt(tot(x=>x.last))}</b></td><td class="r"><b>${fmt(tot(x=>nextOf(x)))}</b></td><td class="r mono"><b>${sgn(tot(x=>nextOf(x)-x.last))}</b></td><td class="r"><b>+${fmt(tot(bu))}</b></td><td class="r"><b>${fmt(tot(x=>nextOf(x)+bu(x)))}</b></td></tr></table>`;
-  document.querySelectorAll("#bTable tr.click").forEach(r=>r.onclick=()=>select(r.dataset.k));
+function select(k){ pick = k; planPage(); drawDaily(); }
+function orderCalc(forecast){
+  const v = stock[pick] || {}, el = $("#oOut");
+  // an empty box is unknown, not zero: show nothing until both are filled in
+  if (!(v.stock ?? "") || !(v.coming ?? "")) { el.innerHTML = `<span class="hint">Fill in stock and arrivals to see the order. Enter 0 if there is none.</span>`; return; }
+  if (![v.stock, v.coming, v.extra || "0"].every(n=>/^\d+$/.test(n))) { el.innerHTML = `<span class="hint">Use whole numbers, 0 or more.</span>`; return; }
+  const need = forecast + (+v.extra || 0) - v.stock - v.coming;
+  el.innerHTML = need > 0 ? `<b>Order about ${fmt(need)} units</b>` : `<b>No order needed</b> <span class="hint">stock and arrivals cover the forecast${need<0?`, with about ${fmt(-need)} units to spare`:""}.</span>`;
 }
 function drawDaily(){
   const el = $("#daily"); if (!el || !el.offsetWidth) return;
   const [s,c] = pick.split("|"), x = D.series.find(z=>z.store===s&&z.category===c), mm = method || D.metrics.chosen, iv = D.metrics.intervals[mm].by_category[c], fi = mm==="WeekdayAvg" ? 3 : 1;
   const ser = D.metrics.series.find(z=>z.store===s&&z.category===c);
-  $("#pairErr").innerHTML = `Past weekly error for this pair: ` + ["XGBoost","WeekdayAvg","Seasonal"].map(m=>m===mm?`<span style="color:var(--ink)">${LBL[m]} <b>${pct(ser[m].weekly)}</b></span>`:`${LBL[m]} ${pct(ser[m].weekly)}`).join(" · ");
+  $("#pairErr").innerHTML = "Weekly miss in the one-year test: " + ["XGBoost","WeekdayAvg","Seasonal"].map(m=>m===mm?`<span style="color:var(--ink)">${LBL[m]} <b>${pct(ser[m].weekly)}</b></span>`:`${LBL[m]} ${pct(ser[m].weekly)}`).join(" · ");
   $("#dTitle").innerHTML = `${STORE[s]} · ${CAT[c][0]} <span class="hint" style="font-weight:400">daily units</span>`; $("#lgA").style.borderColor = CAT[c][2];
   const pts = x.daily.map(d=>({d:d[0], v:d[1], a:true})).concat(x.forecast.map(f=>({d:f[0], v:f[fi], a:false})));
   const W = el.offsetWidth, H = 236, L = 42, R = 8, T = 10, B = 24;
@@ -463,131 +519,100 @@ function drawDaily(){
   hit.onmouseleave = () => { xh.style.display="none"; xd.style.display="none"; hideTip(); };
 }
 
-/* ---------- tested questions ---------- */
-let qFilter = "all";
-function shortResult(q){
-  if (!q.columns.length) return `<span class="hint">declined</span>`;
-  if (q.rows.length===1 && q.columns.length===1) return fmt(q.rows[0][0]);
-  return `<span class="hint">${q.rows.length} row${q.rows.length>1?"s":""}</span>`;
-}
-function qsPage(){
-  const qs = D.questions.map((q,i)=>({...q,i})).filter(q => qFilter==="all" || (qFilter==="ok"?q.correct:!q.correct));
-  $("#p-qs").innerHTML = `<div class="box"><div class="box-h"><h3>Questions written before the live run</h3>
-    <div class="r"><span class="hint">Click a row to open it in the assistant</span><div class="seg" id="seg"><button data-f="all">All</button><button data-f="ok">Exact</button><button data-f="bad">Missed</button></div></div></div>
-    <table class="t"><tr><th style="width:36px">#</th><th>Question</th><th>Type</th><th>Plan chosen by the model</th><th class="r">Result</th><th class="r">Check</th></tr>
-    ${qs.map(q=>{ const t = qType(q), p = q.plan||{}; const parts = ["period","measure","store","category","group","rank"].filter(k=>!["all","none"].includes(p[k])).map(k=>p[k]);
-      return `<tr class="click" data-i="${q.i}"><td class="mono hint">${String(q.i+1).padStart(2,"0")}</td><td>${esc(q.question)}</td><td><span class="ty ${t}">${TYPE_NAME[t]}</span></td><td class="mono" style="color:var(--ink2)">${esc(parts.join(" · "))}</td><td class="r">${shortResult(q)}</td><td class="r ${q.correct?"ok":"bad"}">${q.correct?"✓":"✗"}</td></tr>`; }).join("")}</table></div>`;
-  document.querySelectorAll("#seg button").forEach(b=>{ b.classList.toggle("on", b.dataset.f===qFilter); b.onclick=()=>{ qFilter=b.dataset.f; qsPage(); }; });
-  document.querySelectorAll("#p-qs tr.click").forEach(r=>r.onclick=()=>askTested(+r.dataset.i));
-}
-
 /* ---------- accuracy ---------- */
+const MODEL_LINE = () => modelName() + (D.meta && D.meta.writer ? " and " + writerName() : "");
+function shortResult(q){
+  if (q.error || !q.columns.length || !q.rows.length) return `<span class="hint">not answered</span>`;
+  const row = r => r.map(x => typeof x === "number" ? x.toLocaleString("en-US",{maximumFractionDigits:2}) : nameOf(x)).join(" · ");
+  return row(q.rows[0]) + (q.rows.length>1 ? ` <span class="hint">+${q.rows.length-1} more</span>` : "");
+}
+const fold = (id, title, hint, body) => `<details class="box fold foldbox" id="${id}"><summary class="box-h"><span class="chev">▸</span><h3>${title}</h3><span class="hint">${hint}</span></summary><div class="in">${body}</div></details>`;
+const qTable = (list, kind) => `<table class="t"><tr><th>Question</th><th>Answer</th><th class="r">Check</th></tr>${list.map((q,i)=>`<tr class="click" data-q="${i}" data-kind="${kind}"><td>${esc(q.question)}</td><td>${shortResult(q)}</td><td class="r ${q.correct?"ok":"bad"}">${q.correct?"✓":"✗"}</td></tr>`).join("")}</table>`;
 function accPage(){
-  const m = D.metrics, h = m.holdout, v = m.validation, n = D.questions.length, C = m.chosen, cf = m.check_first, iv = m.interval;
+  const m = D.metrics, h = m.holdout, Y = m.year, R = m.recent, iv = m.interval, fq = m.free_questions, nq = m.new_questions, dq = m.date_questions, s = D.scope;
   const MS = ["Seasonal","WeekdayAvg","XGBoost"];
-  const types = ["Sales","Change","Forecast","Scope"].map(t=>{ const qs = D.questions.filter(q=>qType(q)===t); return [t, qs.filter(q=>q.correct).length, qs.length]; }).filter(t=>t[2]);
-  const misses = D.questions.map((q,i)=>({...q,i})).filter(q=>!q.correct);
-  const supported = D.questions.filter(q=>qType(q)!=="Scope"), scope = D.questions.filter(q=>qType(q)==="Scope");
   const best = (row, k) => Math.min(...MS.map(mm=>row[mm][k]));
-  const blocks = (k, tot) => Array.from({length:tot},(_,j)=>`<i style="background:${j<k?"var(--brand)":"#e5e8e3"}"></i>`).join("");
+  const cost = D.meta ? D.meta.usd : m.usd;
+  const misses = D.questions.filter(q=>!q.correct).concat(D.new_questions.filter(q=>!q.correct));
+  const name = mm => mm===m.chosen ? "<b>"+LBL[mm]+"</b> <span class='ty Forecast'>used</span>" : LBL[mm];
+
+  const forecast = `<h4>One-year test, ${dlong(Y.first)} to ${dlong(Y.last)}</h4>
+    <table class="t"><tr><th>Method</th><th class="r">Weekly WAPE</th><th class="r">Daily WAPE</th><th class="r">Bias</th></tr>
+    ${MS.map(mm=>`<tr><td>${name(mm)}</td><td class="r">${pct(Y.scores[mm].weekly_WAPE,2)}</td><td class="r">${pct(Y.scores[mm].WAPE,2)}</td><td class="r mono">${spct(Y.scores[mm].bias)}</td></tr>`).join("")}</table>
+    <p class="note">WAPE is the average miss: total absolute error divided by units sold. Weekly WAPE adds up each week first. XGBoost was closer than the four-week average in ${Y.xgb_wins} of ${Y.series_weeks} store, category and week cases.</p>
+    <h4>Later weeks</h4>
+    <table class="t"><tr><th>Method</th><th class="r">Latest ${R.weeks} weeks, weekly</th><th class="r">Latest ${m.holdout_weeks} weeks, weekly</th><th class="r">Latest ${m.holdout_weeks} weeks, daily</th></tr>
+    ${MS.map(mm=>`<tr><td>${name(mm)}</td><td class="r">${pct(R.scores[mm].weekly_WAPE,2)}</td><td class="r">${pct(h[mm].weekly_WAPE,2)}</td><td class="r">${pct(h[mm].WAPE,2)}</td></tr>`).join("")}</table>
+    <h4>How the model was set up</h4>
+    <p class="note">XGBoost learns how far next week will be from the four-week average, using every day of sales since 2011, food-benefit (SNAP) days and holidays. It is refitted every week. Its settings were chosen on the year before the one-year test, and that test decided it would be used. The later weeks had been looked at while the project was being built.</p>
+    <h4>Is the largest-rise signal useful?</h4>
+    <table class="t"><tr><th>One-year test</th>${m.planners.map(p=>`<th class="r">${LBL[p]}</th>`).join("")}</tr>
+    ${[["hits","Picked the largest rise"],["top3","Pick in the actual top three"],["rose","Pick actually rose"]].map(([k,l])=>`<tr><td>${l}</td>${m.planners.map(p=>`<td class="r">${m.check_first_by[p][k]} of ${m.check_first_by[p].weeks}</td>`).join("")}</tr>`).join("")}</table>
+    <p class="note">A good place to start a review, not a reliable ranking.</p>
+    <h4>Is the 80% range honest?</h4>
+    <p class="note">It is for single days. In the latest ${m.holdout_weeks} weeks it contained <b>${Math.round(iv.coverage*100)}%</b> of daily sales: ${s.categories.map(c=>`${CAT[c][0]} ${Math.round(iv.by_category[c].coverage*100)}%`).join(", ")}.</p>`;
+
+  const pairs = `<table class="t"><tr><th>Pair</th>${MS.map(mm=>`<th class="r">${LBL[mm]}</th>`).join("")}</tr>
+    ${m.series.map(r=>`<tr><td style="white-space:nowrap">${STORE[r.store]} · ${catTag(r.category)}</td>${MS.map(mm=>`<td class="r">${r[mm].weekly===best(r,"weekly")?"<b>"+pct(r[mm].weekly)+"</b>":pct(r[mm].weekly)}</td>`).join("")}</tr>`).join("")}</table>
+    <p class="note">Weekly miss in the one-year test; the lowest is in bold.</p>`;
+
+  const questions = `<p class="note">At first the assistant could only fill a fixed form, so questions the form had no field for went unanswered. Now ${modelName()} fills the form, and when the form cannot say it, ${writerName()} writes the query.</p>
+    <p class="note">It was tried on sets of new questions written by an AI model, a new set each time. On the first set it answered 14 of 20 answerable questions correctly; on the latest, ${fq.right} of ${fq.answerable}. The latest set also had ${fq.out_of_scope} questions the data cannot answer: it declined ${fq.declined}. The other ${fq.out_of_scope-fq.declined} asked why sales changed; it showed the numbers and said the data holds no reason.</p>
+    <p class="note">The questions below were used while building it. ${m.correct} of ${D.questions.length} original, ${nq.correct} of ${nq.total} newer and ${dq.correct} of ${dq.total} date and holiday questions are answered right.</p>
+    ${misses.length?`<h4>Misses on the questions below</h4>${misses.map(q=>`<div class="miss"><div class="mq">${esc(q.question)}</div><div class="w">Counted as a miss by the strict check. ${esc(q.note||q.error||"")}</div></div>`).join("")}`:""}
+    <h4>Click a question to open it in the assistant</h4>${qTable(D.questions, "tested")}
+    <h4>Date and holiday questions</h4>${qTable(D.date_questions, "date")}`;
+
+  const how = `<div class="pipe" style="margin-top:12px">
+    <div class="st"><div class="n">01</div><b>Question</b><p>You ask in plain English.</p></div><div class="ar">→</div>
+    <div class="st ai"><div class="n">02 · ${modelName()}</div><b>Plan</b><p>Fills a fixed form. If the form cannot say it, ${writerName()} writes the SQL.</p></div><div class="ar">→</div>
+    <div class="st"><div class="n">03 · Python</div><b>SQL</b><p>Builds the query from the form, or checks that the model wrote a single SELECT.</p></div><div class="ar">→</div>
+    <div class="st"><div class="n">04 · DuckDB</div><b>Answer</b><p>Runs on a locked copy of the data. The SQL is shown with the answer.</p></div></div>
+    <h4>Data</h4><table class="t">
+    <tr><td>Source</td><td class="r">Walmart M5 competition</td></tr><tr><td>Stores</td><td class="r">${s.stores.map(x=>STORE[x]+" "+x).join(", ")}</td></tr>
+    <tr><td>Categories</td><td class="r">${s.categories.map(c=>CAT[c][0]).join(", ")}</td></tr><tr><td>Questions cover</td><td class="r">${dlong(s.start)} to ${dlong(s.end)}</td></tr><tr><td>Forecast learns from</td><td class="r">29 Jan 2011 onwards, with SNAP days and holidays</td></tr>
+    <tr><td>Rows</td><td class="r">${fmt(s.rows)} daily totals</td></tr></table>
+    <p class="note">The full live test run cost $${cost!=null?cost.toFixed(4):"–"}. Next step: add stock on hand and supplier lead times, then try it with real planners.</p>`;
+
   $("#p-acc").innerHTML = `
+  <div class="verdict"><h2>How reliable is it?</h2><p>Over a full year of test weeks, the forecast missed weekly sales by ${pct(Y.scores.XGBoost.weekly_WAPE)} on average. A simple four-week average missed by ${pct(Y.scores.WeekdayAvg.weekly_WAPE)}. In the latest ${m.holdout_weeks} weeks the two were about level.</p></div>
   <div class="stat3">
-    <div class="box"><div class="box-b"><div class="hint">Daily error · XGBoost</div><div class="v" style="color:var(--brand)">${pct(h.XGBoost.WAPE)}</div><div class="k">${Math.round((1-h.XGBoost.WAPE/h.Seasonal.WAPE)*100)}% lower than repeating last week (${pct(h.Seasonal.WAPE)}). The four-week average reached ${pct(h.WeekdayAvg.WAPE)}.</div></div></div>
-    <div class="box"><div class="box-b"><div class="hint">Weekly error · XGBoost</div><div class="v">${pct(h.XGBoost.weekly_WAPE)}</div><div class="k">The four-week average reached ${pct(h.WeekdayAvg.weekly_WAPE)}. It did as well here, but not on the earlier weeks below.</div></div></div>
-    <div class="box"><div class="box-b"><div class="hint">Questions answered exactly</div><div class="v">${m.correct} / ${n}</div><div class="k">${modelName()}. On ${m.new_questions.total} newer questions: ${m.new_questions.correct} right.</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">Weekly forecast miss, one-year test</div><div class="v" style="color:var(--brand)">${pct(Y.scores.XGBoost.weekly_WAPE)}</div><div class="k">Four-week average: ${pct(Y.scores.WeekdayAvg.weekly_WAPE)}</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">Latest ${m.holdout_weeks} weeks</div><div class="v">${pct(h.XGBoost.weekly_WAPE)}</div><div class="k">Four-week average: ${pct(h.WeekdayAvg.weekly_WAPE)}</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">New questions</div><div class="v">${fq.right} of ${fq.answerable}</div><div class="k">answered correctly</div></div></div>
   </div>
-  <div class="alert" style="border-left-color:var(--brand);border-color:#bfe0e1"><div class="ic" style="background:var(--brand2);color:var(--brand)">i</div><div><b>What I would tell a planning team</b>
-    <p>XGBoost is the default: it won the selection weeks and the ${m.earlier.weeks} earlier weeks. On the ${m.holdout_weeks}-week holdout a simple four-week average did as well for weekly totals. I would run both for a while and compare them before trusting either for orders.</p></div></div>
-  <div class="box mt"><div class="box-h"><h3>Weekly forecast error by week</h3><div class="r legend">${MS.map(mm=>`<span><i class="ln" style="border-color:${MCOL[mm]}"></i>${LBL[mm]}</span>`).join("")}</div></div>
-    <div class="box-b"><div id="errChart"></div><p class="note">Every Sunday each method forecast the next seven days, with the model retrained on all data up to that day. The first ${m.selection_weeks} weeks chose the model by weekly error and the following ${m.holdout_weeks} weeks scored it. The backtest was extended after an earlier, shorter analysis, so part of the holdout had been seen during development.</p></div></div>
-  <div class="box mt"><div class="box-h"><h3>Holdout scores, ${dshort(m.first)} to ${dlong(m.last)}</h3></div>
-    <table class="t"><tr><th>Method</th><th class="r">Selection weekly WAPE</th><th class="r">Holdout daily WAPE</th><th class="r">Holdout weekly WAPE</th><th class="r">Bias</th><th class="r">XGBoost better</th></tr>
-    ${MS.map(mm=>`<tr><td>${mm===C?"<b>"+LBL[mm]+"</b> <span class='ty Forecast'>chosen</span>":LBL[mm]}</td><td class="r">${pct(v[mm].weekly_WAPE,2)}</td><td class="r">${pct(h[mm].WAPE,2)}</td><td class="r">${pct(h[mm].weekly_WAPE,2)}</td><td class="r mono">${spct(h[mm].bias)}</td><td class="r">${mm===C?"–":`${m.weekly_wins[mm]} of ${m.series_weeks}`}</td></tr>`).join("")}</table>
-    <div class="box-b" style="padding-top:4px"><p class="note">WAPE is total absolute error divided by units sold. Weekly WAPE adds up each forecast over the week first. Bias below zero means the method forecast too little overall. "XGBoost better" counts the store, category and week combinations where XGBoost's weekly error was lower.</p></div></div>
-  <div class="box mt"><div class="box-h"><h3>Second check: ${m.earlier.weeks} earlier weeks, ${dlong(m.earlier.first)} to ${dlong(m.earlier.last)}</h3></div>
-    <table class="t"><tr><th>Method</th><th class="r">Daily WAPE</th><th class="r">Weekly WAPE</th><th class="r">Bias</th></tr>
-    ${MS.map(mm=>`<tr><td>${LBL[mm]}</td><td class="r">${pct(m.earlier.scores[mm].WAPE,2)}</td><td class="r">${pct(m.earlier.scores[mm].weekly_WAPE,2)}</td><td class="r mono">${spct(m.earlier.scores[mm].bias)}</td></tr>`).join("")}</table>
-    <div class="box-b" style="padding-top:4px"><p class="note">Scored once, after the results above, on weeks no version of this project had scored. Later models trained on these days, and the period includes the holidays.</p></div></div>
-  <div class="g2 mt">
-    <div class="box"><div class="box-h"><h3>Weekly error by store and category</h3></div>
-      <table class="t"><tr><th>Pair</th>${MS.map(mm=>`<th class="r">${LBL[mm]}</th>`).join("")}</tr>
-      ${m.series.map(r=>`<tr><td style="white-space:nowrap">${r.store} · ${catTag(r.category)}</td>${MS.map(mm=>`<td class="r">${r[mm].weekly===best(r,"weekly")?"<b>"+pct(r[mm].weekly)+"</b>":pct(r[mm].weekly)}</td>`).join("")}</tr>`).join("")}</table>
-      <div class="box-b" style="padding-top:4px"><p class="note">Lowest error in bold. ${MS.map(mm=>[mm, m.series.filter(r=>r[mm].weekly===best(r,"weekly")).length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).map(x=>`${LBL[x[0]]} is lowest for ${x[1]} pair${x[1]>1?"s":""}`).join(", ")}. No method wins everywhere.</p></div></div>
-    <div>
-      <div class="box"><div class="box-h"><h3>Is the largest-rise signal useful?</h3></div><div class="box-b">
-        <table class="t"><tr><th></th>${m.planners.map(p=>`<th class="r">${LBL[p]}</th>`).join("")}</tr>
-        ${[["hits","Picked the largest rise"],["top3","Pick in the actual top three"],["rose","Pick actually rose"]].map(([k,l])=>`<tr><td>${l}</td>${m.planners.map(p=>`<td class="r">${m.check_first_by[p][k]} of ${m.check_first_by[p].weeks}</td>`).join("")}</tr>`).join("")}</table>
-        <p class="note">Each holdout week, the pair with the largest projected rise compared with what actually rose most. A good place to start a review, not a reliable ranking.</p></div></div>
-      <div class="box mt"><div class="box-h"><h3>Is the 80% range honest?</h3></div><div class="box-b">
-        <p style="color:var(--ink2);line-height:1.55">The shaded range on the weekly plan is for single days and comes from selection week errors only, one range per category. Nominally 80%, on the holdout it contained <b>${Math.round(iv.coverage*100)}%</b> of daily sales: ${D.scope.categories.map(c=>`${CAT[c][0]} ${Math.round(iv.by_category[c].coverage*100)}%`).join(", ")}.</p></div></div>
-    </div>
-  </div>
-  <div class="g2 mt">
-    <div class="box"><div class="box-h"><h3>Question answering</h3></div>
-      <table class="t"><tr><td>Exact match, all questions</td><td class="r"><b>${m.correct}/${n}</b></td></tr>
-      <tr><td>Exact match, supported questions</td><td class="r">${supported.filter(q=>q.correct).length}/${supported.length}</td></tr>
-      <tr><td>Out of scope questions declined</td><td class="r">${scope.filter(q=>!q.columns.length).length}/${scope.length}</td></tr>
-      <tr><td>Newer questions, supported and right</td><td class="r"><b>${m.new_questions.answered}/${m.new_questions.answerable}</b></td></tr>
-      <tr><td>Newer questions, unsupported and declined</td><td class="r"><b>${m.new_questions.declined}/${m.new_questions.out_of_scope}</b></td></tr></table>
-      <div class="box-b" style="padding-top:4px">${types.map(t=>`<div class="typebar"><span>${TYPE_NAME[t[0]]}</span><div class="track">${Array.from({length:t[2]},(_,k)=>`<i style="background:${k<t[1]?"var(--brand)":"#e8c9b8"}"></i>`).join("")}</div><span class="val">${t[1]}/${t[2]}</span></div>`).join("")}
-      <p class="note">The newer questions are worded differently and were fixed, with expected plans, before this model saw them. The prompt was not changed after scoring.</p></div></div>
-    <div class="box"><div class="box-h"><h3>Every miss, kept in the score</h3></div><div class="box-b" style="padding-top:4px">
-      ${misses.map(q=>{ const nt = note(q); return `<div class="miss ${q.plan&&q.plan.measure==="unsupported"?"scope":""}"><div class="id">Question ${q.i+1} · ${nt[0]}</div><div class="mq">${esc(q.question)}</div><div class="w">${esc(nt[1])}</div></div>`; }).join("")}
-      ${D.new_questions.filter(q=>!q.correct).map(q=>`<div class="miss"><div class="id">Newer question · ${q.expected.measure==="unsupported"?"Should have declined":"Wrong plan"}</div><div class="mq">${esc(q.question)}</div><div class="w">${planChips(q.plan)}</div></div>`).join("")}</div></div>
+  <div class="box mt"><div class="box-h"><h3>Weekly forecast miss, week by week</h3><div class="r legend">${["WeekdayAvg","XGBoost"].map(mm=>`<span><i class="ln" style="border-color:${MCOL[mm]}"></i>${LBL[mm]}</span>`).join("")}</div></div>
+    <div class="box-b"><div id="errChart"></div><p class="note">Lower is better. Each point is one week, forecast with only the sales up to the week before.</p></div></div>
+  <div class="box mt"><div class="box-h"><h3>Known limits</h3></div><div class="box-b"><ul>
+    <li>Sales only: no stock, prices or promotions. Sales cannot show demand lost when shelves were empty.</li>
+    <li>A historical simulation that ends in ${MON[+s.end.slice(5,7)-1]} ${s.end.slice(0,4)}.</li>
+    <li>Typed answers are not checked. A query the model wrote can be wrong.</li>
+    <li>Not yet tried with real planners, so their questions may differ.</li></ul></div></div>
+  <div class="mt">
+    ${fold("f-fc", "Forecast test details", "scores, ranges, signal", forecast)}
+    ${fold("f-pair", "Results by store and category", "9 pairs", pairs)}
+    ${fold("f-qs", "Tested questions", `${D.questions.length + D.date_questions.length} shown, with their checks`, questions)}
+    ${fold("f-how", "How it works and the data", "four steps", how)}
   </div>`;
+  document.querySelectorAll("#p-acc tr[data-q]").forEach(r=>r.onclick=()=>askTested(+r.dataset.q, r.dataset.kind));
 }
 function drawErr(){
   const el = $("#errChart"); if (!el || !el.offsetWidth) return;
-  const E = D.weekly_error, MS = ["Seasonal","WeekdayAvg","XGBoost"], S = D.metrics.selection_weeks;
+  const E = D.weekly_error, MS = ["WeekdayAvg","XGBoost"], S = E.filter(e=>e.period==="year").length;
   const W = el.offsetWidth, H = 220, L = 36, R = 8, T = 22, B = 24;
-  const max = Math.max(...E.flatMap(e=>MS.map(mm=>e[mm])))*1.12;
+  const max = Math.max(...E.flatMap(e=>MS.map(mm=>e[mm])))*1.08, step = max > 0.12 ? 0.04 : 0.02;
   const gw = (W-L-R)/E.length, X = i => L + (i+0.5)*gw, Y = v => T + (H-T-B)*(1-v/max);
-  let s = `<rect x="${L}" y="${T-18}" width="${gw*S}" height="${H-B-T+18}" fill="#f4f5f2"/><text x="${L+6}" y="${T-6}" font-size="10.5" font-weight="600" fill="#7b8783" letter-spacing=".06em">MODEL SELECTION</text><text x="${L+gw*S+6}" y="${T-6}" font-size="10.5" font-weight="600" fill="#0b6e78" letter-spacing=".06em">HOLDOUT</text>`;
-  for (let v=0.02; v<max; v+=0.02) s += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceeeb"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#7b8783">${Math.round(v*100)}%</text>`;
-  MS.forEach(mm=>{ s += `<path d="${E.map((e,i)=>`${i?"L":"M"}${X(i)},${Y(e[mm])}`).join("")}" fill="none" stroke="${MCOL[mm]}" stroke-width="${mm==="XGBoost"?2.4:1.8}" stroke-linejoin="round"/>`;
-    E.forEach((e,i)=>{ s += `<circle cx="${X(i)}" cy="${Y(e[mm])}" r="2.6" fill="${MCOL[mm]}"/>`; }); });
-  E.forEach((e,i)=>{ if (i%2===0) s += `<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#7b8783">${dshort(e.start)}</text>`;
+  let s = `<rect x="${L}" y="${T-18}" width="${gw*S}" height="${H-B-T+18}" fill="#f4f5f2"/><text x="${L+6}" y="${T-6}" font-size="10.5" font-weight="600" fill="#0b6e78" letter-spacing=".06em">ONE-YEAR TEST</text><text x="${L+gw*S+6}" y="${T-6}" font-size="10.5" font-weight="600" fill="#7b8783" letter-spacing=".06em">LATER WEEKS</text>`;
+  for (let v=step; v<max; v+=step) s += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e8e5"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#7b8783">${Math.round(v*100)}%</text>`;
+  MS.forEach(mm=>{ s += `<path d="${E.map((e,i)=>`${i?"L":"M"}${X(i)},${Y(e[mm])}`).join("")}" fill="none" stroke="${MCOL[mm]}" stroke-width="${mm==="XGBoost"?2.2:1.4}" stroke-linejoin="round"/>`; });
+  const every = Math.ceil(E.length/8);
+  E.forEach((e,i)=>{ if (i%every===0) s += `<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#7b8783">${MON[+e.start.slice(5,7)-1]} ${e.start.slice(0,4)}</text>`;
     s += `<rect class="eh" data-i="${i}" x="${L+gw*i}" y="${T}" width="${gw}" height="${H-B-T}" fill="transparent"/>`; });
   s += `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#c9cfca"/>`;
   el.innerHTML = `<svg width="${W}" height="${H}" style="display:block">${s}</svg>`;
-  el.querySelectorAll(".eh").forEach(r=>{ r.onmousemove = ev => { const i = +r.dataset.i, e = E[i];
-    showTip(ev, `<b>Week of ${dshort(e.start)}</b> · ${i<S?"selection":"holdout"}<br>` + MS.slice().reverse().map(mm=>`${LBL[mm]}: ${pct(e[mm])}`).join("<br>")); };
+  el.querySelectorAll(".eh").forEach(r=>{ r.onmousemove = ev => { const e = E[+r.dataset.i];
+    showTip(ev, `<b>Week of ${dlong(e.start)}</b><br>` + MS.slice().reverse().map(mm=>`${LBL[mm]}: ${pct(e[mm])}`).join("<br>")); };
     r.onmouseleave = hideTip; });
-}
-
-/* ---------- about ---------- */
-function aboutPage(){
-  const s = D.scope, cost = D.meta ? D.meta.usd : D.metrics.usd;
-  $("#p-about").innerHTML = `
-  <p class="lead">Every Monday a replenishment planner has to decide which store and category needs attention first. Demand Desk forecasts the coming week, shows where demand is moving, and lets the planner check any number by asking in plain English. The language model never touches the data directly. It only fills in a small plan, and Python does the rest.</p>
-  <div class="box mt"><div class="box-h"><h3>From question to checked answer</h3></div><div class="box-b"><div class="pipe">
-    <div class="st"><div class="n">01</div><b>Question</b><p>The planner asks in plain English.</p></div><div class="ar">→</div>
-    <div class="st ai"><div class="n">02 · ${modelName()}</div><b>Plan</b><p>Picks a window, measure and filters from fixed lists, or declines.</p></div><div class="ar">→</div>
-    <div class="st"><div class="n">03 · Python</div><b>SQL</b><p>Validates the plan and builds the query. No model text reaches the database.</p></div><div class="ar">→</div>
-    <div class="st"><div class="n">04 · DuckDB</div><b>Answer</b><p>Runs on the sales data. Every step is shown next to the answer.</p></div>
-  </div></div></div>
-  <div class="g2 mt">
-    <div class="box"><div class="box-h"><h3>Why a planning team would use it</h3></div><div class="box-b"><ul>
-      <li>One screen shows where demand is moving before orders are reviewed.</li>
-      <li>Managers check numbers themselves instead of waiting for an analyst.</li>
-      <li>Each answer shows its plan and SQL, so it can be audited.</li>
-      <li>The pattern fits any sales, stock or operations table a team already has.</li></ul></div></div>
-    <div class="box"><div class="box-h"><h3>Why the results can be trusted</h3></div><div class="box-b"><ul>
-      <li>Real Walmart sales from the M5 competition.</li>
-      <li>XGBoost is compared with two simple baselines over ${D.metrics.origins} weeks, scored per day and per week.</li>
-      <li>The 30 original answers are compared row by row with an independent calculation, newer ones with a hand-written plan. Typed answers are not checked.</li>
-      <li>The full live test cost $${cost!=null?cost.toFixed(4):"–"}. Misses stay in the score.</li></ul></div></div>
-  </div>
-  <div class="g2 mt">
-    <div class="box"><div class="box-h"><h3>Data</h3></div><table class="t">
-      <tr><td>Source</td><td class="r">Walmart M5 competition</td></tr><tr><td>Stores</td><td class="r">${s.stores.map(x=>STORE[x]+" "+x).join(", ")}</td></tr>
-      <tr><td>Categories</td><td class="r">${s.categories.map(c=>CAT[c][0]).join(", ")}</td></tr><tr><td>Period</td><td class="r">${dlong(s.start)} to ${dlong(s.end)}</td></tr>
-      <tr><td>Rows</td><td class="r">${fmt(s.rows)} daily totals</td></tr></table></div>
-    <div class="box"><div class="box-h"><h3>Limits and next step</h3></div><div class="box-b"><ul>
-      <li>Sales cannot show demand lost to stockouts.</li><li>No prices, promotions or stock levels yet.</li>
-      <li>Small question sets (30 and ${D.metrics.new_questions.total}), not written by planners. Time filters are fixed windows, not dates.</li></ul>
-      <p class="note" style="margin-top:8px">Next: add stock on hand and supplier lead times so the plan can suggest order quantities, then test on questions written by planners.</p></div></div>
-  </div>`;
 }
 
 /* ---------- assistant ---------- */
@@ -595,16 +620,33 @@ let live = {enabled:false, left:0}, pending = null, lastNonce = null, thread = [
 function sqlHtml(s){ return esc(s).replace(/'([^']*)'/g, "<em>'$1'</em>")
   .replace(/\b(SELECT|FROM|WHERE|AND|GROUP BY|ORDER BY|LIMIT|AS|SUM|AVG|BETWEEN|DESC|ASC|MAX|MIN)\b/g, "<b>$1</b>"); }
 function planChips(p){ if (!p) return "";
-  const names = {period:"window", measure:"measure", store:"store", category:"category", group:"group", rank:"rank"};
-  return `<div class="planrow">${Object.keys(names).map(k=>`<span class="pk ${["all","none"].includes(p[k])?"dim":""} ${p[k]==="unsupported"?"hot":""}"><em>${names[k]}</em> ${esc(p[k])}</span>`).join("")}</div>`; }
-const nameOf = x => STORE[x] ? `${STORE[x]} (${x})` : CAT[x] ? CAT[x][0] : typeof x === "number" ? numCell(x) : esc(x);
+  const names = {period:"window", on_day:"day", measure:"measure", store:"store", category:"category", group:"group", rank:"rank"};
+  const extra = p.period==="dates" ? [["from",p.start||"?"],["to",p.end||"?"],...(p.start2?[["against",`${p.start2} to ${p.end2}`]]:[])] : p.period==="holiday" ? [["holiday",p.holiday],["year",p.holiday_year],["days",p.holiday_window==="days_before"?"week before":"the day"]] : [];
+  return `<div class="planrow">${Object.keys(names).map(k=>`<span class="pk ${["all","none","any",undefined].includes(p[k])?"dim":""} ${p[k]==="unsupported"?"hot":""}"><em>${names[k]}</em> ${esc(p[k]??"any")}</span>`).join("")}${extra.map(([k,v])=>`<span class="pk"><em>${k}</em> ${esc(v)}</span>`).join("")}</div>`; }
+const weekdayOf = s => ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(s+"T00:00:00").getDay()];
+const nameOf = x => /^\d{4}-\d{2}-\d{2}$/.test(x) ? `${weekdayOf(x)} ${dlong(x)}` : /^\d{4}-\d{2}$/.test(x) ? `${MON[+x.slice(5)-1]} ${x.slice(0,4)}` : Object.hasOwn(STORE,x) ? `${STORE[x]} (${x})` : Object.hasOwn(CAT,x) ? CAT[x][0] : typeof x === "number" ? numCell(x) : esc(x);
+const isDay = x => /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day$/.test(x);
+const dayFirst = (row, value, label) => { const d = row.find(isDay); return d && `<div class="big">${d}</div><div>${[value+" "+label, ...row.filter(x=>typeof x==="string" && x!==d).map(nameOf)].join(" · ")}</div>`; };
+// one row holding one number reads better as a headline than as a table
+const single = q => q.mode==="sql" && q.rows && q.rows.length===1 && q.rows[0].filter(x=>typeof x==="number").length===1;
+const exact = x => x.toLocaleString("en-US",{maximumFractionDigits:2});
+const isPct = c => /pct|percent/i.test(String(c));
+const colName = c => String(c).replace(/_/g," ").replace(/\b(pct|percent|percentage)\b/i,"%");
 function answerText(q){
+  if (q.mode==="sql"){
+    if (!single(q)) return q.columns ? "" : "No query was run.";
+    const r = q.rows[0], i = r.findIndex(x=>typeof x==="number");
+    const day = dayFirst(r, exact(r[i]), "units per day"); if (day) return day;
+    return `<div class="big">${exact(r[i])}${isPct(q.columns[i])?"%":""}</div><div>${[...r.filter((x,j)=>j!==i && x!==null).map(nameOf), esc(colName(q.columns[i]))].join(" · ")}</div>`;
+  }
   if (!q.columns || !q.columns.length) return q.plan && q.plan.measure==="unsupported"
     ? "I can't answer this one exactly with the measures I have, so I declined instead of guessing." : "No query was run.";
   const r = q.rows, p = q.plan;
   if (!r.length) return "No rows.";
-  const label = [p.period==="next" ? "Forecast units" : p.measure==="change" ? "Change in units" : p.measure==="daily_mean" ? "Units per day" : "Units sold",
+  const byDay = ["dayofweek","weekpart"].includes(p.group);
+  const label = [byDay && p.measure!=="change" ? (p.period==="next" ? "Forecast units per day" : "Average units per day") : p.period==="next" ? "Forecast units" : p.measure==="change" && !p.start2 ? "Change in units" : p.measure==="daily_mean" ? "Units per day" : "Units sold",
     p.store!=="all" ? nameOf(p.store) : "", p.category!=="all" ? nameOf(p.category) : ""].filter(Boolean).join(" · ");
+  const day = byDay && r.length===1 && dayFirst(r[0], numCell(r[0][r[0].length-1]), "units per day on average"); if (day) return day;
   if (r.length===1) return `<div class="big">${numCell(r[0][r[0].length-1])}</div>` +
     `<div>${[...r[0].slice(0,-1).map(nameOf), label].join(" · ")}</div>`;
   return `<div>${label}</div>`;
@@ -612,41 +654,58 @@ function answerText(q){
 function windowText(p){
   return {week:"Last 7 days of data", prior:"The 7 days before that", four:"Last 28 days of data", latest:`Latest day, ${dlong(D.scope.end)}`,
     first:`First day, ${dlong(D.scope.start)}`, all:`All dates, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}`,
-    next:`Forecast, ${dshort(D.scope.next_start)} to ${dlong(D.scope.next_end)}`}[p] || ""; }
+    next:`XGBoost forecast, ${dshort(D.scope.next_start)} to ${dlong(D.scope.next_end)}`}[p] || ""; }
+function hintOf(q){
+  if (q.mode==="sql") return q.note || "";
+  const p = q.plan.period==="latest" && !["any",undefined].includes(q.plan.on_day) ? "week" : q.plan.period;
+  if ((q.note||"").includes("Days used")) return q.note;  // a dated answer already states its days
+  return [windowText(p), q.note].filter(Boolean).join(". "); }
+function sqlTable(q){  // model-written SQL can return any columns and any text: escape every cell
+  if (!q.columns || !q.columns.length || !q.rows.length || single(q)) return "";
+  const cell = x => x===null ? "–" : typeof x==="number" ? exact(x) : nameOf(x);
+  return `<div class="mini" style="overflow-x:auto"><table class="t"><tr>${q.columns.map((c,j)=>`<th class="${typeof q.rows[0][j]==="number"?"r":""}">${esc(colName(c))}</th>`).join("")}</tr>` +
+    q.rows.slice(0,31).map(r=>`<tr>${r.map(x=>`<td class="${typeof x==="number"?"r":""}">${cell(x)}</td>`).join("")}</tr>`).join("") +
+    `</table></div>` + (q.rows.length>31?`<div class="hint" style="margin-top:4px">Showing 31 of ${q.rows.length} rows</div>`:"");
+}
 function miniTable(q){
-  if (!q.columns || !q.columns.length || q.rows.length===1) return "";
+  if (q.mode==="sql") return sqlTable(q);
+  if (!q.columns || !q.columns.length || q.rows.length<2) return "";
   const num = x => typeof x === "number";
-  return `<div class="mini"><table class="t"><tr>${q.columns.map((c,j)=>`<th class="${num(q.rows[0][j])?"r":""}">${esc(c==="value"?"units":c)}</th>`).join("")}</tr>` +
-    q.rows.slice(0,8).map(r=>`<tr>${r.map(x=>`<td class="${num(x)?"r":""}">${nameOf(x)}</td>`).join("")}</tr>`).join("") +
-    `</table></div>` + (q.rows.length>8?`<div class="hint" style="margin-top:4px">Showing 8 of ${q.rows.length} rows</div>`:"");
+  return `<div class="mini"><table class="t"><tr>${q.columns.map((c,j)=>`<th class="${num(q.rows[0][j])?"r":""}">${esc(c==="value"?(["dayofweek","weekpart"].includes(q.plan.group)?"avg units":"units"):c==="occurrence"?"dates":c==="dayofweek"?"day":c==="weekpart"?"days":c)}</th>`).join("")}</tr>` +
+    q.rows.slice(0,q.columns[0]==="month"?24:8).map(r=>`<tr>${r.map(x=>`<td class="${num(x)?"r":""}">${nameOf(x)}</td>`).join("")}</tr>`).join("") +
+    `</table></div>` + (q.rows.length>8&&q.columns[0]!=="month"?`<div class="hint" style="margin-top:4px">Showing 8 of ${q.rows.length} rows</div>`:"");
 }
 function bubble(m){
-  if (m.kind==="intro") return `<div class="msg-a"><div class="ans">I answer questions about sales and next week's forecast for three Walmart stores. Each answer shows the plan I chose and the SQL that Python ran, so you can check it.</div>
-    <div class="sugg">${SUGGEST.map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}</div></div>`;
+  if (m.kind==="intro") return `<div class="msg-a"><div class="ans"><b>What would you like to know?</b></div>
+    <div class="sugg">${SUGGEST.map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}<button data-date="16">${esc(D.date_questions[16].question)}</button><button class="all" data-all>Browse all questions →</button></div></div>`;
   if (m.kind==="wait") return `<div class="msg-u">${esc(m.q)}</div><div class="msg-a"><div class="typing"><i></i><i></i><i></i></div></div>`;
-  const q = m.q, isLive = m.kind==="live";
+  const q = m.q, isLive = m.kind==="live", sql = q.mode==="sql";
   let check;
-  const declined = isLive && q.plan && q.plan.measure==="unsupported";
-  if (declined) check = `<div class="chk live">Outside what I can answer exactly. I cover units sold and next week's forecast, not prices, stock, dates or reasons. Try one of these:</div><div class="sugg">${SUGGEST.slice(0,3).map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}</div>`;
-  else if (isLive) check = q.error ? `<div class="chk c-bad">${esc(q.error)}</div>` : `<div class="hint">✦ Live answer, not checked against a reference.</div>`;
-  else if (q.correct) check = `<div class="chk c-ok">✓ Matches the independent pandas calculation.</div>`;
-  else { const n = note(q); check = `<div class="chk c-bad">✗ <span><b>${n[0]}.</b> ${esc(n[1])}</span></div>`; }
-  return `<div class="msg-u">${isLive?"<small>live</small>":`<small>test question ${m.i+1}</small>`}${esc(q.question)}</div>
-    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${q.sql ? `<div class="hint">${windowText(q.plan.period)}</div>` : ""}${miniTable(q)}
-      <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}${isLive&&q.usd!=null?`<div class="hint">Model cost: $${q.usd.toFixed(5)}</div>`:""}</details>${check}</div>`;
+  const declined = isLive && !sql && q.plan && q.plan.measure==="unsupported";
+  if (declined) check = `<div class="chk live">I cover units sold and next week's forecast, not prices, stock or reasons. Try one of these:</div><div class="sugg">${SUGGEST.map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}</div>`;
+  else if (isLive) check = q.error ? `<div class="chk c-bad">${esc(q.error)}</div>` : `<div class="hint">✦ ${sql?"Written by AI for your question and not checked. See How I got this.":"Live answer, not checked against a reference."}</div>`;
+  else if (q.correct) check = `<div class="chk c-ok">✓ ${q.error ? "Correctly not answered: "+esc(q.error) : "Checked against a separate calculation."}</div>`;
+  else check = `<div class="chk c-bad">✗ <span><b>Counted as a miss.</b> ${esc(q.error||"The check expected a different result.")}</span></div>`;
+  const described = sql && !isLive && q.note;   // a tested answer keeps the model's own wording in the fold
+  return `<div class="msg-u">${isLive?"<small>live</small>":""}${esc(q.question)}</div>
+    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : q.error && sql ? "" : answerText(q)}</div>${q.sql && !described ? `<div class="hint">${esc(hintOf(q))}</div>` : ""}${miniTable(q)}
+      <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${sql?`<div class="hint">${described?"The model describes its query as: "+esc(q.note):"The fixed form had no way to say this, so the model wrote the query."}</div>`:planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}${isLive&&q.usd!=null?`<div class="hint">Model cost: $${q.usd.toFixed(5)}</div>`:""}</details>${check}</div>`;
 }
 function renderChat(){
   const el = $("#chat"); el.innerHTML = thread.map(bubble).join("");
   el.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>askTested(+b.dataset.ask));
-  el.scrollTop = el.scrollHeight;
+  el.querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>askTested(+b.dataset.date, "date"));
+  el.querySelectorAll("[data-all]").forEach(b=>b.onclick=openQuestions);
+  // show the newest question at the top, so a long answer is read from its start
+  const last = [...el.querySelectorAll(".msg-u")].pop();
+  el.scrollTop = last ? last.offsetTop - el.offsetTop - 12 : 0;
 }
-function askTested(i){ if ($("#shell").classList.contains("solo")) go("qs"); if (!asstOpen) setAsst(true); thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false);
-  thread.push({kind:"tested", i, q:D.questions[i], open:true}); renderChat(); }
+function askTested(i, kind="tested"){ if ($("#shell").classList.contains("solo")) go("plan"); if (!asstOpen) setAsst(true); thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false);
+  thread.push({kind, i, q:({date:D.date_questions, plan:D.plan_questions}[kind] || D.questions)[i], open:false}); renderChat(); }
 function footer(){
   const on = live.enabled, busy = !!pending;
-  $("#asstFoot").innerHTML = `<div class="inrow"><input id="liveQ" maxlength="400" placeholder="${on?"Ask about sales or the forecast":"Live questions are off in this demo"}" ${on&&!busy?"":"disabled"}><button id="liveGo" ${on&&!busy?"":"disabled"}>${busy?'<span class="spin"></span>':"Ask"}</button></div>
-    <div class="foot-note">${on?`✦ Sent to the model live · ${Number(live.left)||0} left this session`:`🔒 Typed questions are off here; this page replays one saved live run. Try a suggestion or <a id="browse">browse all ${D.questions.length} tested questions</a>.${liveUrl?` To type your own, open the <a href="${esc(liveUrl)}" target="_blank" rel="noopener">live app</a>.`:""}`}</div>`;
-  const b = $("#browse"); if (b) b.onclick = () => go("qs");
+  $("#asstFoot").innerHTML = `<div class="inrow"><input id="liveQ" maxlength="400" placeholder="${on?"Ask about sales or the forecast":"Typing is off in this demo"}" ${on&&!busy?"":"disabled"}><button id="liveGo" ${on&&!busy?"":"disabled"}>${busy?'<span class="spin"></span>':"Ask"}</button></div>
+    <div class="foot-note">${on?`✦ Sent to the model live · ${Number(live.left)||0} left this session`:`This page uses saved answers. Pick a question${liveUrl?`, or open the <a href="${esc(liveUrl)}" target="_blank" rel="noopener">live app</a> to type your own`:""}.`}</div>`;
   if (on && !busy){ const send = () => { const q = $("#liveQ").value.trim(); if (!q) return;
       pending = {question:q, nonce: Date.now()+"-"+Math.random().toString(36).slice(2)};
       thread.push({kind:"wait", q}); renderChat(); Bridge.value(pending); footer(); };
@@ -664,11 +723,9 @@ let booted = false, liveUrl = "";
 function render(args){
   live = args.live || {enabled:false, left:0}; liveUrl = args.liveUrl || "";
   if (!booted) { booted = true; D = args.data;
-    $("#navQ").textContent = D.metrics.correct + "/" + D.questions.length;
     const mo = s => MON[+s.slice(5,7)-1] + " " + s.slice(0,4);
-    $("#sideFoot").innerHTML = `<div class="row"><span>Data</span><b>Walmart M5</b></div><div class="row"><span>Period</span><b>${mo(D.scope.start)} to ${mo(D.scope.end)}</b></div><div class="row"><span>Forecast</span><b>XGBoost</b></div>
-      <div class="badge"><i></i>${D.meta?"Evaluated live with "+modelName():"Offline replay"}</div>${args.repo?`<a class="gh" href="${esc(args.repo)}" target="_blank" rel="noopener">View code on GitHub ↗</a>`:""}`;
-    [planPage, qsPage, accPage, aboutPage, ovPage].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
+    $("#sideFoot").innerHTML = `<div>Walmart M5 sales, ${mo(D.scope.start)} to ${mo(D.scope.end)}. A historical simulation.</div>${args.repo?`<a class="gh" href="${esc(args.repo)}" target="_blank" rel="noopener">View code on GitHub ↗</a>`:""}`;
+    [planPage, accPage, ovPage].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
     context("ov"); setAsst(asstOpen);
     thread = [{kind:"intro"}]; renderChat(); }
   const a = args.answer;

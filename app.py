@@ -8,7 +8,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from src.demo import (MAX_LIVE_PER_DAY, MAX_LIVE_PER_SESSION, REPO_URL, DailyCap,
-                      answer_live, live_enabled, payload)
+                      answer_live, clean_question, live_enabled, payload)
 from src.sample import ROOT
 
 st.set_page_config(page_title="Supply Chain AI Analytics Assistant", page_icon="📦",
@@ -51,15 +51,17 @@ event = demo(data=cached_payload(report_version()), repo=REPO_URL, answer=state.
 
 if event and event.get("nonce") != state.seen:
     state.seen = event["nonce"]
-    if live and state.asked >= MAX_LIVE_PER_SESSION:
+    question = clean_question(event.get("question"))
+    billable = live and bool(question)  # an empty question never reaches the model
+    if billable and state.asked >= MAX_LIVE_PER_SESSION:
         result = dict(question=event.get("question"),
                       error="You have used all live questions for this session.")
-    elif live and str(event.get("question") or "").strip() and not daily_cap().take():
+    elif billable and not daily_cap().take():
         result = dict(question=event.get("question"),
                       error="The demo has reached today's limit for live questions. Please try the tested ones.")
     else:
-        if live:
+        if billable:
             state.asked += 1  # counted before the call, so an interrupted run cannot skip it
-        result = answer_live(event.get("question"))
+        result = answer_live(question)
     state.answer = dict(result, nonce=event["nonce"])
     st.rerun()

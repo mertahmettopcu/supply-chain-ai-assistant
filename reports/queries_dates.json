@@ -1,0 +1,1145 @@
+[
+  {
+    "question": "Total units sold in March 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-03-01",
+          "2015-03-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-03-01",
+      "end": "2015-03-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-03-01' AND DATE '2015-03-31'",
+    "written": null,
+    "note": "Days used: 2015-03-01 to 2015-03-31.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many food units did Texas sell in December 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-12-01",
+          "2015-12-31"
+        ]
+      ],
+      "store": "TX_1",
+      "category": "FOODS"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "TX_1",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-12-01",
+      "end": "2015-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-12-01' AND DATE '2015-12-31' AND store = 'TX_1' AND category = 'FOODS'",
+    "written": null,
+    "note": "Days used: 2015-12-01 to 2015-12-31.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What did California sell between 1 and 15 June 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-06-01",
+          "2015-06-15"
+        ]
+      ],
+      "store": "CA_1",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "CA_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-06-01",
+      "end": "2015-06-15",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-06-01' AND DATE '2015-06-15' AND store = 'CA_1'",
+    "written": null,
+    "note": "Days used: 2015-06-01 to 2015-06-15.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Units sold on 4 July 2014?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-07-04",
+          "2014-07-04"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2014-07-04",
+      "end": "2014-07-04",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-07-04' AND DATE '2014-07-04'",
+    "written": null,
+    "note": "Days used: 2014-07-04.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How much did we sell in 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-01-01",
+          "2015-12-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-01-01",
+      "end": "2015-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-01-01' AND DATE '2015-12-31'",
+    "written": null,
+    "note": "Days used: 2015-01-01 to 2015-12-31.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Household units in Wisconsin in February 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2016-02-01",
+          "2016-02-29"
+        ]
+      ],
+      "store": "WI_1",
+      "category": "HOUSEHOLD"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "WI_1",
+      "category": "HOUSEHOLD",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2016-02-01",
+      "end": "2016-02-29",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2016-02-01' AND DATE '2016-02-29' AND store = 'WI_1' AND category = 'HOUSEHOLD'",
+    "written": null,
+    "note": "Days used: 2016-02-01 to 2016-02-29.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Sales in May 2014?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-05-26",
+          "2014-05-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2014-05-01",
+      "end": "2014-05-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-05-26' AND DATE '2014-05-31'",
+    "written": null,
+    "note": "Days used: 2014-05-26 to 2014-05-31. The data covers 2014-05-26 to 2016-05-22, so only that part is counted.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many units did we sell on Christmas Day?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-12-25",
+          "2014-12-25"
+        ],
+        [
+          "2015-12-25",
+          "2015-12-25"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Christmas",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT * FROM ((SELECT DATE '2014-12-25' AS occurrence, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-12-25' AND DATE '2014-12-25') UNION ALL (SELECT DATE '2015-12-25' AS occurrence, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-12-25' AND DATE '2015-12-25')) ORDER BY occurrence",
+    "written": null,
+    "note": "Days used: 2014-12-25, 2015-12-25. The stores were closed on 25 December: almost no sales are recorded.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Units sold on Thanksgiving 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-11-26",
+          "2015-11-26"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Thanksgiving",
+      "holiday_year": "2015",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-11-26' AND DATE '2015-11-26'",
+    "written": null,
+    "note": "Days used: 2015-11-26.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Food sales in the week before Easter 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2016-03-20",
+          "2016-03-26"
+        ]
+      ],
+      "store": "all",
+      "category": "FOODS"
+    },
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Easter",
+      "holiday_year": "2016",
+      "holiday_window": "days_before",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2016-03-20' AND DATE '2016-03-26' AND category = 'FOODS'",
+    "written": null,
+    "note": "Days used: 2016-03-20 to 2016-03-26.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many units on Super Bowl Sunday?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-02-01",
+          "2015-02-01"
+        ],
+        [
+          "2016-02-07",
+          "2016-02-07"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Super Bowl",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT * FROM ((SELECT DATE '2015-02-01' AS occurrence, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-02-01' AND DATE '2015-02-01') UNION ALL (SELECT DATE '2016-02-07' AS occurrence, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2016-02-07' AND DATE '2016-02-07')) ORDER BY occurrence",
+    "written": null,
+    "note": "Days used: 2015-02-01, 2016-02-07.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What did Texas sell on San Jacinto Day 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2016-04-21",
+          "2016-04-21"
+        ]
+      ],
+      "store": "TX_1",
+      "category": "all"
+    },
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "TX_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "San Jacinto Day",
+      "holiday_year": "2016",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2016-04-21' AND DATE '2016-04-21' AND store = 'TX_1'",
+    "written": null,
+    "note": "Days used: 2016-04-21. San Jacinto Day is a state holiday in TX. All three stores are counted unless you name one.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "California units on Cesar Chavez Day 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-03-31",
+          "2015-03-31"
+        ]
+      ],
+      "store": "CA_1",
+      "category": "all"
+    },
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "CA_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Cesar Chavez Day",
+      "holiday_year": "2015",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-03-31' AND DATE '2015-03-31' AND store = 'CA_1'",
+    "written": null,
+    "note": "Days used: 2015-03-31. Cesar Chavez Day is a state holiday in CA. All three stores are counted unless you name one.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How much did we sell in March?",
+    "expected": null,
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "March has no year written in the question, so the calendar dates cannot be set",
+    "sql": null,
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": "Which dates? Please include the year, for example March 2015."
+  },
+  {
+    "question": "Units sold in March 2013?",
+    "expected": null,
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2013-03-01",
+      "end": "2013-03-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "The data runs from 2014-05-26 to 2016-05-22, so March 2013 is outside the available data and cannot be answered.",
+    "sql": null,
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": "The data covers 2014-05-26 to 2016-05-22, plus a forecast for the following seven days."
+  },
+  {
+    "question": "What did we sell on Diwali?",
+    "expected": null,
+    "plan": {
+      "period": "holiday",
+      "measure": "unsupported",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "sql",
+    "left_out": "Diwali is not in the supported holiday list",
+    "sql": "SELECT h.date AS holiday_date, s.category, SUM(s.units) AS units_sold FROM (SELECT DISTINCT date FROM holidays WHERE name ILIKE '%diwali%' OR name ILIKE '%deepavali%') h JOIN sales s ON s.day = h.date GROUP BY h.date, s.category ORDER BY h.date, s.category",
+    "written": {
+      "sql": "SELECT h.date AS holiday_date, s.category, SUM(s.units) AS units_sold FROM (SELECT DISTINCT date FROM holidays WHERE name ILIKE '%diwali%' OR name ILIKE '%deepavali%') h JOIN sales s ON s.day = h.date GROUP BY h.date, s.category ORDER BY h.date, s.category",
+      "reading": "This shows units sold by product category, across all three stores, on each Diwali date listed in the holiday calendar that falls between 26 May 2014 and 22 May 2016; an empty result means the calendar and sales records have no matching Diwali date.",
+      "missing": "none"
+    },
+    "note": "",
+    "correct": true,
+    "error": "No matching data for that question."
+  },
+  {
+    "question": "Did we sell more in March 2015 than in March 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-03-01",
+          "2015-03-31"
+        ],
+        [
+          "2016-03-01",
+          "2016-03-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-03-01",
+      "end": "2015-03-31",
+      "start2": "2016-03-01",
+      "end2": "2016-03-31"
+    },
+    "mode": "sql",
+    "left_out": "Comparison of which period had more sales (answer requires comparing the two totals)",
+    "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) AS units_sold FROM sales WHERE (day BETWEEN DATE '2015-03-01' AND DATE '2015-03-31') OR (day BETWEEN DATE '2016-03-01' AND DATE '2016-03-31') GROUP BY 1 ORDER BY 1",
+    "written": {
+      "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) AS units_sold FROM sales WHERE (day BETWEEN DATE '2015-03-01' AND DATE '2015-03-31') OR (day BETWEEN DATE '2016-03-01' AND DATE '2016-03-31') GROUP BY 1 ORDER BY 1",
+      "reading": "This compares total units sold across all stores and categories from 1 to 31 March 2015 with 1 to 31 March 2016.",
+      "missing": "none"
+    },
+    "note": "This compares total units sold across all stores and categories from 1 to 31 March 2015 with 1 to 31 March 2016. The data covers 2014-05-26 to 2016-05-22, so a period reaching outside is only partly counted.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which month had the highest sales?",
+    "expected": {
+      "months": "highest",
+      "between": [
+        "2014-06-01",
+        "2016-04-30"
+      ]
+    },
+    "plan": {
+      "period": "all",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "month",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-06-01' AND DATE '2016-04-30' GROUP BY month ORDER BY value DESC, month LIMIT 1",
+    "written": null,
+    "note": "Days used: 2014-06-01 to 2016-04-30. Only complete months are counted, because May 2014 and May 2016 are partly missing.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What was our weakest month?",
+    "expected": {
+      "months": "lowest",
+      "between": [
+        "2014-06-01",
+        "2016-04-30"
+      ]
+    },
+    "plan": {
+      "period": "all",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "month",
+      "rank": "lowest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-06-01' AND DATE '2016-04-30' GROUP BY month ORDER BY value ASC, month LIMIT 1",
+    "written": null,
+    "note": "Days used: 2014-06-01 to 2016-04-30. Only complete months are counted, because May 2014 and May 2016 are partly missing.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which month of 2016 sold the most?",
+    "expected": {
+      "months": "highest",
+      "between": [
+        "2016-01-01",
+        "2016-04-30"
+      ]
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "month",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "2016",
+      "holiday_window": "day",
+      "start": "2016-01-01",
+      "end": "2016-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2016-01-01' AND DATE '2016-04-30' GROUP BY month ORDER BY value DESC, month LIMIT 1",
+    "written": null,
+    "note": "Days used: 2016-01-01 to 2016-04-30. Only complete months are counted, because May 2014 and May 2016 are partly missing.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which month sold the most food in 2015?",
+    "expected": {
+      "months": "highest",
+      "between": [
+        "2015-01-01",
+        "2015-12-31"
+      ],
+      "category": "FOODS"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "month",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-01-01",
+      "end": "2015-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-01-01' AND DATE '2015-12-31' AND category = 'FOODS' GROUP BY month ORDER BY value DESC, month LIMIT 1",
+    "written": null,
+    "note": "Days used: 2015-01-01 to 2015-12-31. Only complete months are counted, because May 2014 and May 2016 are partly missing.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How much did Texas sales change from June 2014 to June 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-06-01",
+          "2014-06-30"
+        ],
+        [
+          "2015-06-01",
+          "2015-06-30"
+        ]
+      ],
+      "store": "TX_1",
+      "category": "all"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "TX_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2014-06-01",
+      "end": "2014-06-30",
+      "start2": "2015-06-01",
+      "end2": "2015-06-30"
+    },
+    "mode": "sql",
+    "left_out": "signed change between the two month totals is not expressible; change applies only to prior versus week",
+    "sql": "WITH t AS (SELECT SUM(units) FILTER (WHERE day BETWEEN DATE '2014-06-01' AND DATE '2014-06-30') AS units_june_2014, SUM(units) FILTER (WHERE day BETWEEN DATE '2015-06-01' AND DATE '2015-06-30') AS units_june_2015 FROM sales WHERE store = 'TX_1') SELECT units_june_2014, units_june_2015, units_june_2015 - units_june_2014 AS change_units, ROUND(100.0 * (units_june_2015 - units_june_2014) / units_june_2014, 2) AS change_percent FROM t",
+    "written": {
+      "sql": "WITH t AS (SELECT SUM(units) FILTER (WHERE day BETWEEN DATE '2014-06-01' AND DATE '2014-06-30') AS units_june_2014, SUM(units) FILTER (WHERE day BETWEEN DATE '2015-06-01' AND DATE '2015-06-30') AS units_june_2015 FROM sales WHERE store = 'TX_1') SELECT units_june_2014, units_june_2015, units_june_2015 - units_june_2014 AS change_units, ROUND(100.0 * (units_june_2015 - units_june_2014) / units_june_2014, 2) AS change_percent FROM t",
+      "reading": "This compares total units sold in the Texas store over 1 to 30 June 2014 with 1 to 30 June 2015, showing the change in units and as a percentage.",
+      "missing": "none"
+    },
+    "note": "This compares total units sold in the Texas store over 1 to 30 June 2014 with 1 to 30 June 2015, showing the change in units and as a percentage. The data covers 2014-05-26 to 2016-05-22, so a period reaching outside is only partly counted.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Compare household units in December 2014 and December 2015.",
+    "expected": {
+      "ranges": [
+        [
+          "2014-12-01",
+          "2014-12-31"
+        ],
+        [
+          "2015-12-01",
+          "2015-12-31"
+        ]
+      ],
+      "store": "all",
+      "category": "HOUSEHOLD"
+    },
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "HOUSEHOLD",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2014-12-01",
+      "end": "2014-12-31",
+      "start2": "2015-12-01",
+      "end2": "2015-12-31"
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT * FROM ((SELECT '2014-12-01 to 2014-12-31' AS occurrence, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-12-01' AND DATE '2014-12-31' AND category = 'HOUSEHOLD') UNION ALL (SELECT '2015-12-01 to 2015-12-31' AS occurrence, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-12-01' AND DATE '2015-12-31' AND category = 'HOUSEHOLD')) ORDER BY occurrence",
+    "written": null,
+    "note": "2015-12-01 to 2015-12-31 was higher by 12,218 units than 2014-12-01 to 2014-12-31. Days used: 2014-12-01 to 2014-12-31, 2015-12-01 to 2015-12-31.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Did we sell more in 2015 or in 2016?",
+    "expected": null,
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-01-01",
+      "end": "2015-12-31",
+      "start2": "2016-01-01",
+      "end2": "2016-12-31"
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": null,
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": "The data covers 2014-05-26 to 2016-05-22, so those two totals would not cover the same time. Ask for units per day, or for dates that are fully in the data."
+  },
+  {
+    "question": "Compare March 2013 with March 2015.",
+    "expected": null,
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2013-03-01",
+      "end": "2013-03-31",
+      "start2": "2015-03-01",
+      "end2": "2015-03-31"
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": null,
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": "The data covers 2014-05-26 to 2016-05-22, plus a forecast for the following seven days."
+  },
+  {
+    "question": "Which weekday sells the most?",
+    "expected": {
+      "weekday": "highest"
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "all",
+      "group": "dayofweek",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT dayname(day) AS dayofweek, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND NOT (month(day) = 12 AND day(day) = 25) GROUP BY dayofweek ORDER BY value DESC, dayofweek LIMIT 1",
+    "written": null,
+    "note": "These are average units per day, so a day that occurs more often does not win. 25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which day of the week is weakest for food in Texas?",
+    "expected": {
+      "weekday": "lowest",
+      "store": "TX_1",
+      "category": "FOODS"
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "TX_1",
+      "category": "FOODS",
+      "group": "dayofweek",
+      "rank": "lowest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT dayname(day) AS dayofweek, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND store = 'TX_1' AND category = 'FOODS' AND NOT (month(day) = 12 AND day(day) = 25) GROUP BY dayofweek ORDER BY value ASC, dayofweek LIMIT 1",
+    "written": null,
+    "note": "These are average units per day, so a day that occurs more often does not win. 25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What do we usually sell on a Saturday in California?",
+    "expected": {
+      "on_day": "Saturday",
+      "store": "CA_1"
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "CA_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "Saturday",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND store = 'CA_1' AND dayname(day) = 'Saturday' AND NOT (month(day) = 12 AND day(day) = 25) HAVING COUNT(*) > 0",
+    "written": null,
+    "note": "25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Do we sell more on weekends or on weekdays?",
+    "expected": {
+      "weekend": true
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "all",
+      "group": "weekpart",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT CASE WHEN isodow(day) > 5 THEN 'Weekend' ELSE 'Monday to Friday' END AS weekpart, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND NOT (month(day) = 12 AND day(day) = 25) GROUP BY weekpart ORDER BY min(isodow(day))",
+    "written": null,
+    "note": "These are average units per day, so a day that occurs more often does not win. 25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What is our busiest day of the week for household items?",
+    "expected": {
+      "weekday": "highest",
+      "category": "HOUSEHOLD"
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "HOUSEHOLD",
+      "group": "dayofweek",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT dayname(day) AS dayofweek, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND category = 'HOUSEHOLD' AND NOT (month(day) = 12 AND day(day) = 25) GROUP BY dayofweek ORDER BY value DESC, dayofweek LIMIT 1",
+    "written": null,
+    "note": "These are average units per day, so a day that occurs more often does not win. 25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "How many units do we normally sell on Mondays?",
+    "expected": {
+      "on_day": "Monday"
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "Monday",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND dayname(day) = 'Monday' AND NOT (month(day) = 12 AND day(day) = 25) HAVING COUNT(*) > 0",
+    "written": null,
+    "note": "25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which weekday is strongest for hobbies in Wisconsin?",
+    "expected": {
+      "weekday": "highest",
+      "store": "WI_1",
+      "category": "HOBBIES"
+    },
+    "plan": {
+      "period": "all",
+      "measure": "daily_mean",
+      "store": "WI_1",
+      "category": "HOBBIES",
+      "group": "dayofweek",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT dayname(day) AS dayofweek, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE AND store = 'WI_1' AND category = 'HOBBIES' AND NOT (month(day) = 12 AND day(day) = 25) GROUP BY dayofweek ORDER BY value DESC, dayofweek LIMIT 1",
+    "written": null,
+    "note": "These are average units per day, so a day that occurs more often does not win. 25 December is left out, because the stores were closed.",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "Which day of the week will be the busiest next week?",
+    "expected": {
+      "forecast": "busiest"
+    },
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "day",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT day, SUM(units) AS value FROM projection WHERE TRUE GROUP BY day ORDER BY value DESC, day LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null
+  },
+  {
+    "question": "What do we expect to sell day by day next week?",
+    "expected": {
+      "forecast": "daily"
+    },
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "day",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT day, SUM(units) AS value FROM projection WHERE TRUE GROUP BY day ORDER BY day",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null
+  }
+]

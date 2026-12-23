@@ -1,0 +1,351 @@
+[
+  {
+    "question": "Total units sold in March 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-03-01",
+          "2015-03-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "How many food units did Texas sell in December 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-12-01",
+          "2015-12-31"
+        ]
+      ],
+      "store": "TX_1",
+      "category": "FOODS"
+    }
+  },
+  {
+    "question": "What did California sell between 1 and 15 June 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-06-01",
+          "2015-06-15"
+        ]
+      ],
+      "store": "CA_1",
+      "category": "all"
+    }
+  },
+  {
+    "question": "Units sold on 4 July 2014?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-07-04",
+          "2014-07-04"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "How much did we sell in 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-01-01",
+          "2015-12-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "Household units in Wisconsin in February 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2016-02-01",
+          "2016-02-29"
+        ]
+      ],
+      "store": "WI_1",
+      "category": "HOUSEHOLD"
+    }
+  },
+  {
+    "question": "Sales in May 2014?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-05-26",
+          "2014-05-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "How many units did we sell on Christmas Day?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-12-25",
+          "2014-12-25"
+        ],
+        [
+          "2015-12-25",
+          "2015-12-25"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "Units sold on Thanksgiving 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-11-26",
+          "2015-11-26"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "Food sales in the week before Easter 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2016-03-20",
+          "2016-03-26"
+        ]
+      ],
+      "store": "all",
+      "category": "FOODS"
+    }
+  },
+  {
+    "question": "How many units on Super Bowl Sunday?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-02-01",
+          "2015-02-01"
+        ],
+        [
+          "2016-02-07",
+          "2016-02-07"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "What did Texas sell on San Jacinto Day 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2016-04-21",
+          "2016-04-21"
+        ]
+      ],
+      "store": "TX_1",
+      "category": "all"
+    }
+  },
+  {
+    "question": "California units on Cesar Chavez Day 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-03-31",
+          "2015-03-31"
+        ]
+      ],
+      "store": "CA_1",
+      "category": "all"
+    }
+  },
+  {
+    "question": "How much did we sell in March?",
+    "expected": null
+  },
+  {
+    "question": "Units sold in March 2013?",
+    "expected": null
+  },
+  {
+    "question": "What did we sell on Diwali?",
+    "expected": null
+  },
+  {
+    "question": "Did we sell more in March 2015 than in March 2016?",
+    "expected": {
+      "ranges": [
+        [
+          "2015-03-01",
+          "2015-03-31"
+        ],
+        [
+          "2016-03-01",
+          "2016-03-31"
+        ]
+      ],
+      "store": "all",
+      "category": "all"
+    }
+  },
+  {
+    "question": "Which month had the highest sales?",
+    "expected": {
+      "months": "highest",
+      "between": [
+        "2014-06-01",
+        "2016-04-30"
+      ]
+    }
+  },
+  {
+    "question": "What was our weakest month?",
+    "expected": {
+      "months": "lowest",
+      "between": [
+        "2014-06-01",
+        "2016-04-30"
+      ]
+    }
+  },
+  {
+    "question": "Which month of 2016 sold the most?",
+    "expected": {
+      "months": "highest",
+      "between": [
+        "2016-01-01",
+        "2016-04-30"
+      ]
+    }
+  },
+  {
+    "question": "Which month sold the most food in 2015?",
+    "expected": {
+      "months": "highest",
+      "between": [
+        "2015-01-01",
+        "2015-12-31"
+      ],
+      "category": "FOODS"
+    }
+  },
+  {
+    "question": "How much did Texas sales change from June 2014 to June 2015?",
+    "expected": {
+      "ranges": [
+        [
+          "2014-06-01",
+          "2014-06-30"
+        ],
+        [
+          "2015-06-01",
+          "2015-06-30"
+        ]
+      ],
+      "store": "TX_1",
+      "category": "all"
+    }
+  },
+  {
+    "question": "Compare household units in December 2014 and December 2015.",
+    "expected": {
+      "ranges": [
+        [
+          "2014-12-01",
+          "2014-12-31"
+        ],
+        [
+          "2015-12-01",
+          "2015-12-31"
+        ]
+      ],
+      "store": "all",
+      "category": "HOUSEHOLD"
+    }
+  },
+  {
+    "question": "Did we sell more in 2015 or in 2016?",
+    "expected": null
+  },
+  {
+    "question": "Compare March 2013 with March 2015.",
+    "expected": null
+  },
+  {
+    "question": "Which weekday sells the most?",
+    "expected": {
+      "weekday": "highest"
+    }
+  },
+  {
+    "question": "Which day of the week is weakest for food in Texas?",
+    "expected": {
+      "weekday": "lowest",
+      "store": "TX_1",
+      "category": "FOODS"
+    }
+  },
+  {
+    "question": "What do we usually sell on a Saturday in California?",
+    "expected": {
+      "on_day": "Saturday",
+      "store": "CA_1"
+    }
+  },
+  {
+    "question": "Do we sell more on weekends or on weekdays?",
+    "expected": {
+      "weekend": true
+    }
+  },
+  {
+    "question": "What is our busiest day of the week for household items?",
+    "expected": {
+      "weekday": "highest",
+      "category": "HOUSEHOLD"
+    }
+  },
+  {
+    "question": "How many units do we normally sell on Mondays?",
+    "expected": {
+      "on_day": "Monday"
+    }
+  },
+  {
+    "question": "Which weekday is strongest for hobbies in Wisconsin?",
+    "expected": {
+      "weekday": "highest",
+      "store": "WI_1",
+      "category": "HOBBIES"
+    }
+  },
+  {
+    "question": "Which day of the week will be the busiest next week?",
+    "expected": {
+      "forecast": "busiest"
+    }
+  },
+  {
+    "question": "What do we expect to sell day by day next week?",
+    "expected": {
+      "forecast": "daily"
+    }
+  }
+]

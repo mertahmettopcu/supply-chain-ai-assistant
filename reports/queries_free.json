@@ -1,0 +1,1143 @@
+[
+  {
+    "question": "How many units did we sell last week, all stores combined?",
+    "answerable": true,
+    "mode": "form",
+    "left_out": "",
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6",
+    "written": null,
+    "rows": [
+      [
+        85919
+      ]
+    ],
+    "error": null,
+    "expected": [
+      85919
+    ],
+    "correct": true
+  },
+  {
+    "question": "What were last week's FOODS units by store?",
+    "answerable": true,
+    "mode": "form",
+    "left_out": "",
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "store",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND category = 'FOODS' GROUP BY store ORDER BY store",
+    "written": null,
+    "rows": [
+      [
+        "CA_1",
+        22765
+      ],
+      [
+        "TX_1",
+        15795
+      ],
+      [
+        "WI_1",
+        19170
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "CA_1",
+      22765,
+      "TX_1",
+      15795,
+      "WI_1",
+      19170
+    ],
+    "correct": true
+  },
+  {
+    "question": "Rank the stores by HOUSEHOLD units over the last four weeks, highest first. Include the counts.",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "Ranking all stores highest first with counts is expressed by group store and rank highest, so left_out is empty.",
+    "plan": {
+      "period": "four",
+      "measure": "sum",
+      "store": "all",
+      "category": "HOUSEHOLD",
+      "group": "store",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT store, SUM(units) AS units FROM sales WHERE category = 'HOUSEHOLD' AND age BETWEEN 0 AND 27 GROUP BY store ORDER BY units DESC, store",
+    "written": {
+      "sql": "SELECT store, SUM(units) AS units FROM sales WHERE category = 'HOUSEHOLD' AND age BETWEEN 0 AND 27 GROUP BY store ORDER BY units DESC, store",
+      "reading": "Stores ranked by total household units sold from 25 April to 22 May 2016 (the last four weeks), highest first.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "CA_1",
+        27794
+      ],
+      [
+        "TX_1",
+        26837
+      ],
+      [
+        "WI_1",
+        21502
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "CA_1",
+      27794,
+      "TX_1",
+      26837,
+      "WI_1",
+      21502
+    ],
+    "correct": true
+  },
+  {
+    "question": "What percent of TX_1's units were HOBBIES last week?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "percentage share of TX_1's units that were HOBBIES last week",
+    "plan": {
+      "period": "week",
+      "measure": "unsupported",
+      "store": "TX_1",
+      "category": "HOBBIES",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT store, ROUND(100.0 * SUM(units) FILTER (WHERE category = 'HOBBIES') / SUM(units), 2) AS hobbies_pct FROM sales WHERE store = 'TX_1' AND age BETWEEN 0 AND 6 GROUP BY store",
+    "written": {
+      "sql": "SELECT store, ROUND(100.0 * SUM(units) FILTER (WHERE category = 'HOBBIES') / SUM(units), 2) AS hobbies_pct FROM sales WHERE store = 'TX_1' AND age BETWEEN 0 AND 6 GROUP BY store",
+      "reading": "This is HOBBIES units as a percentage of all units sold in the Texas store (TX_1) from 16 to 22 May 2016.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "TX_1",
+        9.11
+      ]
+    ],
+    "error": null,
+    "expected": [
+      9.113844213181961
+    ],
+    "correct": true
+  },
+  {
+    "question": "How many days of FOODS stock does CA_1 have left?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "days of stock left; stock levels are not available",
+    "plan": {
+      "period": "all",
+      "measure": "unsupported",
+      "store": "CA_1",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": null,
+    "written": {
+      "sql": "",
+      "reading": "You asked how many days the current FOODS stock in the California store CA_1 will last, but there is no stock data, only units sold and a sales forecast for 23 to 29 May 2016.",
+      "missing": "stock"
+    },
+    "rows": null,
+    "error": "The data has units sold only. It does not know the stock on hand or deliveries.",
+    "expected": null,
+    "correct": true
+  },
+  {
+    "question": "Which category gained the most units last week vs the prior week across all stores? By how many?",
+    "answerable": true,
+    "mode": "form",
+    "left_out": "",
+    "plan": {
+      "period": "week",
+      "measure": "change",
+      "store": "all",
+      "category": "all",
+      "group": "category",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT category, SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY category ORDER BY value DESC, category LIMIT 1",
+    "written": null,
+    "rows": [
+      [
+        "HOUSEHOLD",
+        13
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "HOUSEHOLD",
+      13
+    ],
+    "correct": true
+  },
+  {
+    "question": "What's WI_1 averaging in total units per week over the last four weeks?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "average total units per week (weekly averages are not expressible; the field gives a daily mean over the last 28 days)",
+    "plan": {
+      "period": "four",
+      "measure": "daily_mean",
+      "store": "WI_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT store, ROUND(SUM(units) / 4.0, 2) AS avg_weekly_units FROM sales WHERE store = 'WI_1' AND age BETWEEN 0 AND 27 GROUP BY store",
+    "written": {
+      "sql": "SELECT store, ROUND(SUM(units) / 4.0, 2) AS avg_weekly_units FROM sales WHERE store = 'WI_1' AND age BETWEEN 0 AND 27 GROUP BY store",
+      "reading": "This is the Wisconsin store's total units sold across all categories from 25 April to 22 May 2016, divided by four weeks.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "WI_1",
+        28111.0
+      ]
+    ],
+    "error": null,
+    "expected": [
+      28111.0
+    ],
+    "correct": true
+  },
+  {
+    "question": "What was our average monthly FOODS volume in 2015 across all stores?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "average per month: the fields give a daily mean over the year, not a monthly average",
+    "plan": {
+      "period": "dates",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-01-01",
+      "end": "2015-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT ROUND(AVG(month_units), 2) AS avg_monthly_foods_units FROM (SELECT date_trunc('month', day) AS month, SUM(units) AS month_units FROM sales WHERE category = 'FOODS' AND year(day) = 2015 GROUP BY 1) AS m",
+    "written": {
+      "sql": "SELECT ROUND(AVG(month_units), 2) AS avg_monthly_foods_units FROM (SELECT date_trunc('month', day) AS month, SUM(units) AS month_units FROM sales WHERE category = 'FOODS' AND year(day) = 2015 GROUP BY 1) AS m",
+      "reading": "This is the average of the monthly FOODS units sold, totalled across all three stores, for the twelve calendar months from 1 January to 31 December 2015.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        219891.58
+      ]
+    ],
+    "error": null,
+    "expected": [
+      219891.58333333334
+    ],
+    "correct": true
+  },
+  {
+    "question": "Which full month in 2015 had the lowest daily average for HOBBIES across all stores? Give me the month and average.",
+    "answerable": true,
+    "mode": "form",
+    "left_out": "",
+    "plan": {
+      "period": "dates",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "HOBBIES",
+      "group": "month",
+      "rank": "lowest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-01-01",
+      "end": "2015-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT strftime(day, '%Y-%m') AS month, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE day BETWEEN DATE '2015-01-01' AND DATE '2015-12-31' AND category = 'HOBBIES' GROUP BY month ORDER BY value ASC, month LIMIT 1",
+    "written": null,
+    "rows": [
+      [
+        "2015-01",
+        1089.516129032258
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "2015-01",
+      1089.516129032258
+    ],
+    "correct": true
+  },
+  {
+    "question": "Which FOODS item sold the most units at TX_1 last week?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "the single item with the most units is not an item-level breakdown; the fields only rank by category and store, not by individual item",
+    "plan": {
+      "period": "week",
+      "measure": "sum",
+      "store": "TX_1",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": null,
+    "written": {
+      "sql": "",
+      "reading": "You asked for the best-selling single food item at the Texas store for 16 to 22 May 2016, but sales are only recorded by category (foods, hobbies, household), not by item.",
+      "missing": "product"
+    },
+    "rows": null,
+    "error": "The data only has totals for each store and category, not single products.",
+    "expected": null,
+    "correct": true
+  },
+  {
+    "question": "How much did CA_1's total units change in April 2016 vs April 2015, percentage-wise?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "percentage change in total units between April 2016 and April 2015",
+    "plan": {
+      "period": "dates",
+      "measure": "unsupported",
+      "store": "CA_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-04-01",
+      "end": "2015-04-30",
+      "start2": "2016-04-01",
+      "end2": "2016-04-30"
+    },
+    "sql": "SELECT store, ROUND(100.0 * (SUM(units) FILTER (WHERE day BETWEEN DATE '2016-04-01' AND DATE '2016-04-30') - SUM(units) FILTER (WHERE day BETWEEN DATE '2015-04-01' AND DATE '2015-04-30')) / NULLIF(SUM(units) FILTER (WHERE day BETWEEN DATE '2015-04-01' AND DATE '2015-04-30'), 0), 2) AS pct_change FROM sales WHERE store = 'CA_1' GROUP BY store",
+    "written": {
+      "sql": "SELECT store, ROUND(100.0 * (SUM(units) FILTER (WHERE day BETWEEN DATE '2016-04-01' AND DATE '2016-04-30') - SUM(units) FILTER (WHERE day BETWEEN DATE '2015-04-01' AND DATE '2015-04-30')) / NULLIF(SUM(units) FILTER (WHERE day BETWEEN DATE '2015-04-01' AND DATE '2015-04-30'), 0), 2) AS pct_change FROM sales WHERE store = 'CA_1' GROUP BY store",
+      "reading": "This compares total units sold at the California store (CA_1) from 1 to 30 April 2016 with 1 to 30 April 2015, as a percentage change from 2015.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "CA_1",
+        3.43
+      ]
+    ],
+    "error": null,
+    "expected": [
+      3.4332205814421313
+    ],
+    "correct": true
+  },
+  {
+    "question": "For each store, how many more or fewer FOODS units did we sell May 1\u201322, 2016 vs the same dates in 2015?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "The difference between the two periods for each store (the question asks for a subtraction, and the fields only compare the two totals side by side)",
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "store",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-05-01",
+      "end": "2015-05-22",
+      "start2": "2016-05-01",
+      "end2": "2016-05-22"
+    },
+    "sql": "SELECT store, SUM(units) FILTER (WHERE day BETWEEN DATE '2016-05-01' AND DATE '2016-05-22') AS units_2016, SUM(units) FILTER (WHERE day BETWEEN DATE '2015-05-01' AND DATE '2015-05-22') AS units_2015, SUM(units) FILTER (WHERE day BETWEEN DATE '2016-05-01' AND DATE '2016-05-22') - SUM(units) FILTER (WHERE day BETWEEN DATE '2015-05-01' AND DATE '2015-05-22') AS unit_change FROM sales WHERE category = 'FOODS' AND (day BETWEEN DATE '2016-05-01' AND DATE '2016-05-22' OR day BETWEEN DATE '2015-05-01' AND DATE '2015-05-22') GROUP BY store ORDER BY store",
+    "written": {
+      "sql": "SELECT store, SUM(units) FILTER (WHERE day BETWEEN DATE '2016-05-01' AND DATE '2016-05-22') AS units_2016, SUM(units) FILTER (WHERE day BETWEEN DATE '2015-05-01' AND DATE '2015-05-22') AS units_2015, SUM(units) FILTER (WHERE day BETWEEN DATE '2016-05-01' AND DATE '2016-05-22') - SUM(units) FILTER (WHERE day BETWEEN DATE '2015-05-01' AND DATE '2015-05-22') AS unit_change FROM sales WHERE category = 'FOODS' AND (day BETWEEN DATE '2016-05-01' AND DATE '2016-05-22' OR day BETWEEN DATE '2015-05-01' AND DATE '2015-05-22') GROUP BY store ORDER BY store",
+      "reading": "This compares total FOODS units sold in each store from 1 to 22 May 2016 with 1 to 22 May 2015, matching calendar dates rather than weekdays, where a positive change means more units in 2016.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "CA_1",
+        73527,
+        68078,
+        5449
+      ],
+      [
+        "TX_1",
+        50160,
+        44508,
+        5652
+      ],
+      [
+        "WI_1",
+        63731,
+        52525,
+        11206
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "CA_1",
+      5449,
+      "TX_1",
+      5652,
+      "WI_1",
+      11206
+    ],
+    "correct": true
+  },
+  {
+    "question": "What was the average selling price for HOUSEHOLD at WI_1 last week?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "average selling price is not available; only units sold are",
+    "plan": {
+      "period": "week",
+      "measure": "unsupported",
+      "store": "WI_1",
+      "category": "HOUSEHOLD",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": null,
+    "written": {
+      "sql": "",
+      "reading": "The average selling price of household items at the Wisconsin store for 16 to 22 May 2016 cannot be worked out, because there is no price data, only units sold.",
+      "missing": "price"
+    },
+    "rows": null,
+    "error": "The data has units sold only, with no prices, costs or money.",
+    "expected": null,
+    "correct": true
+  },
+  {
+    "question": "At TX_1, what were average daily FOODS units on weekends vs weekdays over the last four weeks? Weekend first.",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "weekend first ordering of the two weekpart results",
+    "plan": {
+      "period": "four",
+      "measure": "daily_mean",
+      "store": "TX_1",
+      "category": "FOODS",
+      "group": "weekpart",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH d AS (SELECT day, CASE WHEN weekday IN ('Saturday','Sunday') THEN 'Weekend' ELSE 'Weekday' END AS day_type, SUM(units) AS units FROM sales WHERE store='TX_1' AND category='FOODS' AND age BETWEEN 0 AND 27 GROUP BY 1,2) SELECT day_type, ROUND(AVG(units),2) AS avg_daily_units FROM d GROUP BY day_type ORDER BY CASE WHEN day_type='Weekend' THEN 0 ELSE 1 END",
+    "written": {
+      "sql": "WITH d AS (SELECT day, CASE WHEN weekday IN ('Saturday','Sunday') THEN 'Weekend' ELSE 'Weekday' END AS day_type, SUM(units) AS units FROM sales WHERE store='TX_1' AND category='FOODS' AND age BETWEEN 0 AND 27 GROUP BY 1,2) SELECT day_type, ROUND(AVG(units),2) AS avg_daily_units FROM d GROUP BY day_type ORDER BY CASE WHEN day_type='Weekend' THEN 0 ELSE 1 END",
+      "reading": "Average FOODS units sold per day at TX_1 from 25 April to 22 May 2016, comparing Saturdays and Sundays with Monday to Friday, weekend shown first.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "Weekend",
+        2652.13
+      ],
+      [
+        "Weekday",
+        2056.4
+      ]
+    ],
+    "error": null,
+    "expected": [
+      2652.125,
+      2056.4
+    ],
+    "correct": true
+  },
+  {
+    "question": "Which day of the week averaged the most total units across all stores over the last four weeks? Include the average.",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "Also needs the average value reported, which the fields express only through daily_mean and ranking.",
+    "plan": {
+      "period": "four",
+      "measure": "daily_mean",
+      "store": "all",
+      "category": "all",
+      "group": "dayofweek",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT weekday, ROUND(AVG(total),2) AS avg_units FROM (SELECT day, weekday, SUM(units) AS total FROM sales WHERE age BETWEEN 0 AND 27 GROUP BY day, weekday) t GROUP BY weekday QUALIFY RANK() OVER (ORDER BY AVG(total) DESC)=1",
+    "written": {
+      "sql": "SELECT weekday, ROUND(AVG(total),2) AS avg_units FROM (SELECT day, weekday, SUM(units) AS total FROM sales WHERE age BETWEEN 0 AND 27 GROUP BY day, weekday) t GROUP BY weekday QUALIFY RANK() OVER (ORDER BY AVG(total) DESC)=1",
+      "reading": "Over the four weeks from 25 April to 22 May 2016, I added up units across all stores and categories for each day, then averaged those daily totals by day of the week and picked the highest.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "Sunday",
+        15416.5
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "Sunday",
+      15416.5
+    ],
+    "correct": true
+  },
+  {
+    "question": "How many FOODS units did each store sell on Thanksgiving 2015?",
+    "answerable": true,
+    "mode": "form",
+    "left_out": "",
+    "plan": {
+      "period": "holiday",
+      "measure": "sum",
+      "store": "all",
+      "category": "FOODS",
+      "group": "store",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Thanksgiving",
+      "holiday_year": "2015",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT store, SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2015-11-26' AND DATE '2015-11-26' AND category = 'FOODS' GROUP BY store ORDER BY store",
+    "written": null,
+    "rows": [
+      [
+        "CA_1",
+        1580
+      ],
+      [
+        "TX_1",
+        1772
+      ],
+      [
+        "WI_1",
+        1214
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "CA_1",
+      1580,
+      "TX_1",
+      1772,
+      "WI_1",
+      1214
+    ],
+    "correct": true
+  },
+  {
+    "question": "Did a promotion drive the change in HOBBIES sales at CA_1 on Black Friday 2015?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "Whether a promotion drove the change in sales cannot be determined from unit sales data.",
+    "plan": {
+      "period": "holiday",
+      "measure": "unsupported",
+      "store": "CA_1",
+      "category": "HOBBIES",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "Black Friday",
+      "holiday_year": "2015",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH d AS (SELECT day, SUM(units) AS units FROM sales WHERE store = 'CA_1' AND category = 'HOBBIES' AND day IN (DATE '2015-11-27', DATE '2015-11-20', DATE '2015-11-13', DATE '2015-11-06', DATE '2015-10-30') GROUP BY day), t AS (SELECT SUM(units) FILTER (WHERE day = DATE '2015-11-27') AS bf, AVG(units) FILTER (WHERE day < DATE '2015-11-27') AS prior FROM d) SELECT 'CA_1' AS store, 'HOBBIES' AS category, bf AS black_friday_units, ROUND(prior, 2) AS prior_four_friday_avg_units, ROUND(100.0 * (bf - prior) / NULLIF(prior, 0), 2) AS pct_change FROM t",
+    "written": {
+      "sql": "WITH d AS (SELECT day, SUM(units) AS units FROM sales WHERE store = 'CA_1' AND category = 'HOBBIES' AND day IN (DATE '2015-11-27', DATE '2015-11-20', DATE '2015-11-13', DATE '2015-11-06', DATE '2015-10-30') GROUP BY day), t AS (SELECT SUM(units) FILTER (WHERE day = DATE '2015-11-27') AS bf, AVG(units) FILTER (WHERE day < DATE '2015-11-27') AS prior FROM d) SELECT 'CA_1' AS store, 'HOBBIES' AS category, bf AS black_friday_units, ROUND(prior, 2) AS prior_four_friday_avg_units, ROUND(100.0 * (bf - prior) / NULLIF(prior, 0), 2) AS pct_change FROM t",
+      "reading": "This compares hobbies units sold at the California store on Black Friday, 27 November 2015, with the average of the four Fridays before it (30 October to 20 November 2015); it shows what changed, but there is no promotion data to say whether a promotion caused it.",
+      "missing": "cause"
+    },
+    "rows": [
+      [
+        "CA_1",
+        "HOBBIES",
+        402,
+        612.5,
+        -34.37
+      ]
+    ],
+    "error": null,
+    "expected": null,
+    "correct": false
+  },
+  {
+    "question": "How many more or fewer units did we sell chainwide on Christmas Eve 2015 than on Christmas Eve 2014?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "The question asks for the difference between two single-day totals; the fields express each day as a sum but cannot compute their difference, so the subtraction is left out.",
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-12-24",
+      "end": "2015-12-24",
+      "start2": "2014-12-24",
+      "end2": "2014-12-24"
+    },
+    "sql": "SELECT SUM(units) FILTER (WHERE day = DATE '2015-12-24') AS units_2015_12_24, SUM(units) FILTER (WHERE day = DATE '2014-12-24') AS units_2014_12_24, SUM(units) FILTER (WHERE day = DATE '2015-12-24') - SUM(units) FILTER (WHERE day = DATE '2014-12-24') AS difference_units FROM sales WHERE day IN (DATE '2015-12-24', DATE '2014-12-24')",
+    "written": {
+      "sql": "SELECT SUM(units) FILTER (WHERE day = DATE '2015-12-24') AS units_2015_12_24, SUM(units) FILTER (WHERE day = DATE '2014-12-24') AS units_2014_12_24, SUM(units) FILTER (WHERE day = DATE '2015-12-24') - SUM(units) FILTER (WHERE day = DATE '2014-12-24') AS difference_units FROM sales WHERE day IN (DATE '2015-12-24', DATE '2014-12-24')",
+      "reading": "This compares total units sold across all three stores and all categories on 24 December 2015 with 24 December 2014, where a positive difference means more were sold in 2015.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        10566,
+        9227,
+        1339
+      ]
+    ],
+    "error": null,
+    "expected": [
+      1339
+    ],
+    "correct": true
+  },
+  {
+    "question": "What's the longest run of days WI_1 outsold TX_1 in total units during 2015?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "longest consecutive run of days where WI_1 total units exceeded TX_1 total units; requires comparing two stores day by day and computing a run length, which these fields cannot express",
+    "plan": {
+      "period": "dates",
+      "measure": "unsupported",
+      "store": "all",
+      "category": "all",
+      "group": "day",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2015-01-01",
+      "end": "2015-12-31",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH d AS (SELECT day, SUM(units) FILTER (WHERE store='WI_1') AS wi, SUM(units) FILTER (WHERE store='TX_1') AS tx FROM sales WHERE day BETWEEN DATE '2015-01-01' AND DATE '2015-12-31' AND store IN ('WI_1','TX_1') GROUP BY day), w AS (SELECT day, date_diff('day', DATE '2015-01-01', day) - ROW_NUMBER() OVER (ORDER BY day) AS grp FROM d WHERE wi > tx), r AS (SELECT MIN(day) AS start_day, MAX(day) AS end_day, COUNT(*) AS days_in_run FROM w GROUP BY grp) SELECT start_day, end_day, days_in_run FROM r QUALIFY RANK() OVER (ORDER BY days_in_run DESC) = 1 ORDER BY start_day",
+    "written": {
+      "sql": "WITH d AS (SELECT day, SUM(units) FILTER (WHERE store='WI_1') AS wi, SUM(units) FILTER (WHERE store='TX_1') AS tx FROM sales WHERE day BETWEEN DATE '2015-01-01' AND DATE '2015-12-31' AND store IN ('WI_1','TX_1') GROUP BY day), w AS (SELECT day, date_diff('day', DATE '2015-01-01', day) - ROW_NUMBER() OVER (ORDER BY day) AS grp FROM d WHERE wi > tx), r AS (SELECT MIN(day) AS start_day, MAX(day) AS end_day, COUNT(*) AS days_in_run FROM w GROUP BY grp) SELECT start_day, end_day, days_in_run FROM r QUALIFY RANK() OVER (ORDER BY days_in_run DESC) = 1 ORDER BY start_day",
+      "reading": "This finds the longest stretch of consecutive days from 1 January to 31 December 2015 on which the Wisconsin store sold strictly more total units than the Texas store, showing every such stretch if there is a tie.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "2015-10-14",
+        "2015-11-15",
+        33
+      ]
+    ],
+    "error": null,
+    "expected": [
+      33
+    ],
+    "correct": true
+  },
+  {
+    "question": "Over the last four weeks, what's the longest streak of days CA_1 sold more FOODS units than its own 28-day average?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "longest streak of consecutive days above the store's own 28-day average, which these fields cannot express",
+    "plan": {
+      "period": "four",
+      "measure": "unsupported",
+      "store": "CA_1",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH d AS (SELECT day, SUM(units) AS u FROM sales WHERE store='CA_1' AND category='FOODS' AND age BETWEEN 0 AND 27 GROUP BY day), f AS (SELECT day, u > AVG(u) OVER () AS above, ROW_NUMBER() OVER (ORDER BY day) AS rn FROM d), g AS (SELECT day, rn - ROW_NUMBER() OVER (ORDER BY day) AS grp FROM f WHERE above), s AS (SELECT MIN(day) AS first_day, MAX(day) AS last_day, COUNT(*) AS streak_days FROM g GROUP BY grp) SELECT first_day, last_day, streak_days FROM s QUALIFY RANK() OVER (ORDER BY streak_days DESC) = 1 ORDER BY first_day",
+    "written": {
+      "sql": "WITH d AS (SELECT day, SUM(units) AS u FROM sales WHERE store='CA_1' AND category='FOODS' AND age BETWEEN 0 AND 27 GROUP BY day), f AS (SELECT day, u > AVG(u) OVER () AS above, ROW_NUMBER() OVER (ORDER BY day) AS rn FROM d), g AS (SELECT day, rn - ROW_NUMBER() OVER (ORDER BY day) AS grp FROM f WHERE above), s AS (SELECT MIN(day) AS first_day, MAX(day) AS last_day, COUNT(*) AS streak_days FROM g GROUP BY grp) SELECT first_day, last_day, streak_days FROM s QUALIFY RANK() OVER (ORDER BY streak_days DESC) = 1 ORDER BY first_day",
+      "reading": "This finds the longest run of consecutive days from 25 April to 22 May 2016 on which CA_1 sold more FOODS units than its average day over that same four-week period, showing every run that ties for longest.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "2016-05-06",
+        "2016-05-09",
+        4
+      ]
+    ],
+    "error": null,
+    "expected": [
+      4
+    ],
+    "correct": true
+  },
+  {
+    "question": "How many units did we lose to stockouts at TX_1 last week?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "units lost to stockouts (only units sold are available)",
+    "plan": {
+      "period": "week",
+      "measure": "unsupported",
+      "store": "TX_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": null,
+    "written": {
+      "sql": "",
+      "reading": "This asks for sales lost at the Texas store from 16 to 22 May 2016 because items were out of stock, but there is no stock data to measure that.",
+      "missing": "stock"
+    },
+    "rows": null,
+    "error": "The data has units sold only. It does not know the stock on hand or deliveries.",
+    "expected": null,
+    "correct": true
+  },
+  {
+    "question": "What's the May 23\u201329, 2016 forecast in total units for each store?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "The question asks for a forecast, but the data runs only to 2016-05-22 and the next period covers just the next seven days, so a May 23\u201329 forecast cannot be expressed.",
+    "plan": {
+      "period": "dates",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "store",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2016-05-23",
+      "end": "2016-05-29",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT store, ROUND(SUM(units), 2) AS forecast_units FROM projection WHERE day BETWEEN DATE '2016-05-23' AND DATE '2016-05-29' GROUP BY store ORDER BY store",
+    "written": {
+      "sql": "SELECT store, ROUND(SUM(units), 2) AS forecast_units FROM projection WHERE day BETWEEN DATE '2016-05-23' AND DATE '2016-05-29' GROUP BY store ORDER BY store",
+      "reading": "This is the forecast total units, across all categories, for each store for 23 to 29 May 2016.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "CA_1",
+        31775
+      ],
+      [
+        "TX_1",
+        22918
+      ],
+      [
+        "WI_1",
+        26834
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "CA_1",
+      31775,
+      "TX_1",
+      22918,
+      "WI_1",
+      26834
+    ],
+    "correct": true
+  },
+  {
+    "question": "How far up or down is next week's chainwide FOODS forecast vs last week's actuals in percent?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "percentage change between next week's forecast and last week's actuals",
+    "plan": {
+      "period": "next",
+      "measure": "unsupported",
+      "store": "all",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH f AS (SELECT SUM(units) AS u FROM projection WHERE category = 'FOODS'), a AS (SELECT SUM(units) AS u FROM sales WHERE category = 'FOODS' AND age BETWEEN 0 AND 6) SELECT 'FOODS' AS category, ROUND(f.u, 2) AS forecast_units, a.u AS actual_units, ROUND(100.0 * (f.u - a.u) / NULLIF(a.u, 0), 2) AS pct_change FROM f, a",
+    "written": {
+      "sql": "WITH f AS (SELECT SUM(units) AS u FROM projection WHERE category = 'FOODS'), a AS (SELECT SUM(units) AS u FROM sales WHERE category = 'FOODS' AND age BETWEEN 0 AND 6) SELECT 'FOODS' AS category, ROUND(f.u, 2) AS forecast_units, a.u AS actual_units, ROUND(100.0 * (f.u - a.u) / NULLIF(a.u, 0), 2) AS pct_change FROM f, a",
+      "reading": "This compares total FOODS units forecast across all three stores for 23 to 29 May 2016 with units actually sold from 16 to 22 May 2016, as a percentage change (positive means up, negative means down).",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "FOODS",
+        54138,
+        57730,
+        -6.22
+      ]
+    ],
+    "error": null,
+    "expected": [
+      -6.222068248744151
+    ],
+    "correct": true
+  },
+  {
+    "question": "Which store and category combo has the biggest forecast increase in units for May 23\u201329, 2016 vs its last four weeks' weekly average? Include the increase.",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "Comparison of a future forecast window with the four-week weekly average is not expressible; forecast period cannot be combined with a dated range comparison and an average per week",
+    "plan": {
+      "period": "dates",
+      "measure": "unsupported",
+      "store": "all",
+      "category": "all",
+      "group": "store_category",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2016-05-23",
+      "end": "2016-05-29",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH f AS (SELECT store, category, SUM(units) AS fc FROM projection WHERE day BETWEEN DATE '2016-05-23' AND DATE '2016-05-29' GROUP BY store, category), h AS (SELECT store, category, SUM(units)/4.0 AS avg_wk FROM sales WHERE age BETWEEN 0 AND 27 GROUP BY store, category) SELECT f.store, f.category, ROUND(f.fc - h.avg_wk, 2) AS increase_units FROM f JOIN h USING (store, category) ORDER BY f.fc - h.avg_wk DESC LIMIT 1",
+    "written": {
+      "sql": "WITH f AS (SELECT store, category, SUM(units) AS fc FROM projection WHERE day BETWEEN DATE '2016-05-23' AND DATE '2016-05-29' GROUP BY store, category), h AS (SELECT store, category, SUM(units)/4.0 AS avg_wk FROM sales WHERE age BETWEEN 0 AND 27 GROUP BY store, category) SELECT f.store, f.category, ROUND(f.fc - h.avg_wk, 2) AS increase_units FROM f JOIN h USING (store, category) ORDER BY f.fc - h.avg_wk DESC LIMIT 1",
+      "reading": "This compares forecast units for 23\u201329 May 2016 with average weekly units sold from 25 April to 22 May 2016, and picks the store and category with the largest rise in units.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "WI_1",
+        "HOUSEHOLD",
+        -15.5
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "WI_1",
+      "HOUSEHOLD",
+      -15.5
+    ],
+    "correct": true
+  },
+  {
+    "question": "What will it cost us to replenish next week's forecasted FOODS units at WI_1?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "replenishment cost in currency, which needs unit costs not available in the data",
+    "plan": {
+      "period": "next",
+      "measure": "unsupported",
+      "store": "WI_1",
+      "category": "FOODS",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": null,
+    "written": {
+      "sql": "",
+      "reading": "Replenishment cost for the FOODS forecast at the Wisconsin store for 23 to 29 May 2016 cannot be worked out, because there is no price or cost data, only unit counts.",
+      "missing": "price"
+    },
+    "rows": null,
+    "error": "The data has units sold only, with no prices, costs or money.",
+    "expected": null,
+    "correct": true
+  },
+  {
+    "question": "Which date next week has the highest total forecast across all stores? How many units?",
+    "answerable": true,
+    "mode": "sql",
+    "left_out": "the single date with highest forecast total, and its unit count, requires reporting the top result from the day-by-day forecast, which the fields express only as grouping and ranking, not as a stated answer of date and units",
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "all",
+      "category": "all",
+      "group": "day",
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "SELECT day, ROUND(SUM(units), 2) AS forecast_units FROM projection GROUP BY day ORDER BY SUM(units) DESC, day LIMIT 1",
+    "written": {
+      "sql": "SELECT day, ROUND(SUM(units), 2) AS forecast_units FROM projection GROUP BY day ORDER BY SUM(units) DESC, day LIMIT 1",
+      "reading": "This takes next week to be 23 to 29 May 2016 and picks the date with the highest forecast units, added across all three stores and all categories.",
+      "missing": "none"
+    },
+    "rows": [
+      [
+        "2016-05-29",
+        14826
+      ]
+    ],
+    "error": null,
+    "expected": [
+      "2016-05-29",
+      14826
+    ],
+    "correct": true
+  },
+  {
+    "question": "How many HOUSEHOLD units should I order for CA_1 to cover next week after using up what's on hand?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "Stock on hand is not available, so the order quantity after using up inventory cannot be computed",
+    "plan": {
+      "period": "next",
+      "measure": "sum",
+      "store": "CA_1",
+      "category": "HOUSEHOLD",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": null,
+    "written": {
+      "sql": "",
+      "reading": "Working out an order needs the stock on hand for HOUSEHOLD at CA_1, which is not in the data; only the sales forecast for 23 to 29 May 2016 is available to show expected demand.",
+      "missing": "stock"
+    },
+    "rows": null,
+    "error": "The data has units sold only. It does not know the stock on hand or deliveries.",
+    "expected": null,
+    "correct": true
+  },
+  {
+    "question": "What caused the biggest day-to-day drop in total sales at WI_1 last week?",
+    "answerable": false,
+    "mode": "sql",
+    "left_out": "Explaining the cause of the biggest day-to-day drop in sales is not expressible; the fields only report quantities, not causes or day-to-day differences.",
+    "plan": {
+      "period": "week",
+      "measure": "unsupported",
+      "store": "WI_1",
+      "category": "all",
+      "group": "none",
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
+    },
+    "sql": "WITH c AS (SELECT day, category, SUM(units) AS u FROM sales WHERE store='WI_1' AND age BETWEEN 0 AND 7 GROUP BY day, category), x AS (SELECT day, category, u, LAG(u) OVER (PARTITION BY category ORDER BY day) AS p FROM c), t AS (SELECT day, SUM(p) AS prev_total, SUM(u) AS total, SUM(p)-SUM(u) AS total_drop FROM x WHERE p IS NOT NULL GROUP BY day), w AS (SELECT * FROM t WHERE total_drop>0 ORDER BY total_drop DESC LIMIT 1) SELECT w.day, dayname(w.day) AS weekday, w.prev_total AS previous_day_units, w.total AS units, w.total_drop, x.category, x.p-x.u AS category_drop, (SELECT string_agg(h.name, ', ') FROM holidays h WHERE h.date IN (w.day, w.day - 1)) AS holidays_on_either_day FROM w JOIN x ON x.day=w.day ORDER BY category_drop DESC",
+    "written": {
+      "sql": "WITH c AS (SELECT day, category, SUM(units) AS u FROM sales WHERE store='WI_1' AND age BETWEEN 0 AND 7 GROUP BY day, category), x AS (SELECT day, category, u, LAG(u) OVER (PARTITION BY category ORDER BY day) AS p FROM c), t AS (SELECT day, SUM(p) AS prev_total, SUM(u) AS total, SUM(p)-SUM(u) AS total_drop FROM x WHERE p IS NOT NULL GROUP BY day), w AS (SELECT * FROM t WHERE total_drop>0 ORDER BY total_drop DESC LIMIT 1) SELECT w.day, dayname(w.day) AS weekday, w.prev_total AS previous_day_units, w.total AS units, w.total_drop, x.category, x.p-x.u AS category_drop, (SELECT string_agg(h.name, ', ') FROM holidays h WHERE h.date IN (w.day, w.day - 1)) AS holidays_on_either_day FROM w JOIN x ON x.day=w.day ORDER BY category_drop DESC",
+      "reading": "This finds the largest fall in Wisconsin store units from one day to the next for days from 16 to 22 May 2016 (comparing 16 May with 15 May) and shows which categories fell and any listed holidays, which describes what changed but cannot prove why.",
+      "missing": "cause"
+    },
+    "rows": [
+      [
+        "2016-05-16",
+        "Monday",
+        5488,
+        3505,
+        1983,
+        "FOODS",
+        1335,
+        null
+      ],
+      [
+        "2016-05-16",
+        "Monday",
+        5488,
+        3505,
+        1983,
+        "HOUSEHOLD",
+        418,
+        null
+      ],
+      [
+        "2016-05-16",
+        "Monday",
+        5488,
+        3505,
+        1983,
+        "HOBBIES",
+        230,
+        null
+      ]
+    ],
+    "error": null,
+    "expected": null,
+    "correct": false
+  }
+]

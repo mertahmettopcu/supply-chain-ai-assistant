@@ -1,0 +1,164 @@
+[
+  {
+    "question": "How many food units did California sell in each of the last four weeks?",
+    "store": "CA_1",
+    "category": "FOODS",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most food units on average in California?",
+    "store": "CA_1",
+    "category": "FOODS",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many food units did California sell from 25 to 31 May 2015?",
+    "store": "CA_1",
+    "category": "FOODS",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many hobby units did California sell in each of the last four weeks?",
+    "store": "CA_1",
+    "category": "HOBBIES",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most hobby units on average in California?",
+    "store": "CA_1",
+    "category": "HOBBIES",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many hobby units did California sell from 25 to 31 May 2015?",
+    "store": "CA_1",
+    "category": "HOBBIES",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many household units did California sell in each of the last four weeks?",
+    "store": "CA_1",
+    "category": "HOUSEHOLD",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most household units on average in California?",
+    "store": "CA_1",
+    "category": "HOUSEHOLD",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many household units did California sell from 25 to 31 May 2015?",
+    "store": "CA_1",
+    "category": "HOUSEHOLD",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many food units did Texas sell in each of the last four weeks?",
+    "store": "TX_1",
+    "category": "FOODS",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most food units on average in Texas?",
+    "store": "TX_1",
+    "category": "FOODS",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many food units did Texas sell from 25 to 31 May 2015?",
+    "store": "TX_1",
+    "category": "FOODS",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many hobby units did Texas sell in each of the last four weeks?",
+    "store": "TX_1",
+    "category": "HOBBIES",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most hobby units on average in Texas?",
+    "store": "TX_1",
+    "category": "HOBBIES",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many hobby units did Texas sell from 25 to 31 May 2015?",
+    "store": "TX_1",
+    "category": "HOBBIES",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many household units did Texas sell in each of the last four weeks?",
+    "store": "TX_1",
+    "category": "HOUSEHOLD",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most household units on average in Texas?",
+    "store": "TX_1",
+    "category": "HOUSEHOLD",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many household units did Texas sell from 25 to 31 May 2015?",
+    "store": "TX_1",
+    "category": "HOUSEHOLD",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many food units did Wisconsin sell in each of the last four weeks?",
+    "store": "WI_1",
+    "category": "FOODS",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most food units on average in Wisconsin?",
+    "store": "WI_1",
+    "category": "FOODS",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many food units did Wisconsin sell from 25 to 31 May 2015?",
+    "store": "WI_1",
+    "category": "FOODS",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many hobby units did Wisconsin sell in each of the last four weeks?",
+    "store": "WI_1",
+    "category": "HOBBIES",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most hobby units on average in Wisconsin?",
+    "store": "WI_1",
+    "category": "HOBBIES",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many hobby units did Wisconsin sell from 25 to 31 May 2015?",
+    "store": "WI_1",
+    "category": "HOBBIES",
+    "kind": "last_year"
+  },
+  {
+    "question": "How many household units did Wisconsin sell in each of the last four weeks?",
+    "store": "WI_1",
+    "category": "HOUSEHOLD",
+    "kind": "weeks"
+  },
+  {
+    "question": "Which weekday sells the most household units on average in Wisconsin?",
+    "store": "WI_1",
+    "category": "HOUSEHOLD",
+    "kind": "weekday"
+  },
+  {
+    "question": "How many household units did Wisconsin sell from 25 to 31 May 2015?",
+    "store": "WI_1",
+    "category": "HOUSEHOLD",
+    "kind": "last_year"
+  }
+]

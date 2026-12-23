@@ -1,0 +1,142 @@
+[
+  {
+    "question": "How many units did we sell last week, all stores combined?",
+    "answerable": true,
+    "check": "[s.loc[s.day.between('2016-05-16','2016-05-22'),'units'].sum()]"
+  },
+  {
+    "question": "What were last week's FOODS units by store?",
+    "answerable": true,
+    "check": "[v for k,n in s.loc[s.day.between('2016-05-16','2016-05-22') & s.category.eq('FOODS')].groupby('store').units.sum().sort_index().items() for v in (k,n)]"
+  },
+  {
+    "question": "Rank the stores by HOUSEHOLD units over the last four weeks, highest first. Include the counts.",
+    "answerable": true,
+    "check": "[v for k,n in s.loc[s.day.between('2016-04-25','2016-05-22') & s.category.eq('HOUSEHOLD')].groupby('store').units.sum().sort_values(ascending=False,kind='stable').items() for v in (k,n)]"
+  },
+  {
+    "question": "What percent of TX_1's units were HOBBIES last week?",
+    "answerable": true,
+    "check": "[(lambda x: 100*x.loc[x.category.eq('HOBBIES'),'units'].sum()/x.units.sum())(s.loc[s.day.between('2016-05-16','2016-05-22') & s.store.eq('TX_1')])]"
+  },
+  {
+    "question": "How many days of FOODS stock does CA_1 have left?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "Which category gained the most units last week vs the prior week across all stores? By how many?",
+    "answerable": true,
+    "check": "(lambda x: x[x.eq(x.max())].index.tolist()+[x.max()])(s.loc[s.day.between('2016-05-16','2016-05-22')].groupby('category').units.sum()-s.loc[s.day.between('2016-05-09','2016-05-15')].groupby('category').units.sum())"
+  },
+  {
+    "question": "What's WI_1 averaging in total units per week over the last four weeks?",
+    "answerable": true,
+    "check": "[s.loc[s.day.between('2016-04-25','2016-05-22') & s.store.eq('WI_1'),'units'].sum()/4]"
+  },
+  {
+    "question": "What was our average monthly FOODS volume in 2015 across all stores?",
+    "answerable": true,
+    "check": "[s.loc[s.day.dt.year.eq(2015) & s.category.eq('FOODS'),'units'].sum()/12]"
+  },
+  {
+    "question": "Which full month in 2015 had the lowest daily average for HOBBIES across all stores? Give me the month and average.",
+    "answerable": true,
+    "check": "(lambda x: x[x.eq(x.min())].index.tolist()+[x.min()])(s.loc[s.day.dt.year.eq(2015) & s.category.eq('HOBBIES')].groupby('day').units.sum().groupby(lambda d: d.strftime('%Y-%m')).mean())"
+  },
+  {
+    "question": "Which FOODS item sold the most units at TX_1 last week?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "How much did CA_1's total units change in April 2016 vs April 2015, percentage-wise?",
+    "answerable": true,
+    "check": "[(s.loc[s.day.between('2016-04-01','2016-04-30') & s.store.eq('CA_1'),'units'].sum()/s.loc[s.day.between('2015-04-01','2015-04-30') & s.store.eq('CA_1'),'units'].sum()-1)*100]"
+  },
+  {
+    "question": "For each store, how many more or fewer FOODS units did we sell May 1\u201322, 2016 vs the same dates in 2015?",
+    "answerable": true,
+    "check": "[v for k,n in (s.loc[s.day.between('2016-05-01','2016-05-22') & s.category.eq('FOODS')].groupby('store').units.sum()-s.loc[s.day.between('2015-05-01','2015-05-22') & s.category.eq('FOODS')].groupby('store').units.sum()).sort_index().items() for v in (k,n)]"
+  },
+  {
+    "question": "What was the average selling price for HOUSEHOLD at WI_1 last week?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "At TX_1, what were average daily FOODS units on weekends vs weekdays over the last four weeks? Weekend first.",
+    "answerable": true,
+    "check": "(lambda x: [x.loc[x.day.dt.dayofweek.ge(5),'units'].mean(),x.loc[x.day.dt.dayofweek.lt(5),'units'].mean()])(s.loc[s.day.between('2016-04-25','2016-05-22') & s.store.eq('TX_1') & s.category.eq('FOODS')])"
+  },
+  {
+    "question": "Which day of the week averaged the most total units across all stores over the last four weeks? Include the average.",
+    "answerable": true,
+    "check": "(lambda x: x[x.eq(x.max())].index.tolist()+[x.max()])(s.loc[s.day.between('2016-04-25','2016-05-22')].groupby('day').units.sum().groupby(lambda d: d.day_name()).mean())"
+  },
+  {
+    "question": "How many FOODS units did each store sell on Thanksgiving 2015?",
+    "answerable": true,
+    "check": "[v for k,n in s.loc[s.day.eq('2015-11-26') & s.category.eq('FOODS')].groupby('store').units.sum().sort_index().items() for v in (k,n)]"
+  },
+  {
+    "question": "Did a promotion drive the change in HOBBIES sales at CA_1 on Black Friday 2015?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "How many more or fewer units did we sell chainwide on Christmas Eve 2015 than on Christmas Eve 2014?",
+    "answerable": true,
+    "check": "[s.loc[s.day.eq('2015-12-24'),'units'].sum()-s.loc[s.day.eq('2014-12-24'),'units'].sum()]"
+  },
+  {
+    "question": "What's the longest run of days WI_1 outsold TX_1 in total units during 2015?",
+    "answerable": true,
+    "check": "[(lambda x: int(x.groupby((~x).cumsum()).sum().max()))((lambda t: t['WI_1'].gt(t['TX_1']))(s.loc[s.day.dt.year.eq(2015)].groupby(['day','store']).units.sum().unstack().sort_index()))]"
+  },
+  {
+    "question": "Over the last four weeks, what's the longest streak of days CA_1 sold more FOODS units than its own 28-day average?",
+    "answerable": true,
+    "check": "[(lambda x: int(x.groupby((~x).cumsum()).sum().max()))((lambda u: u.gt(u.mean()))(s.loc[s.day.between('2016-04-25','2016-05-22') & s.store.eq('CA_1') & s.category.eq('FOODS')].sort_values('day').units))]"
+  },
+  {
+    "question": "How many units did we lose to stockouts at TX_1 last week?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "What's the May 23\u201329, 2016 forecast in total units for each store?",
+    "answerable": true,
+    "check": "[v for k,n in f.loc[f.day.between('2016-05-23','2016-05-29')].groupby('store').forecast.sum().sort_index().items() for v in (k,n)]"
+  },
+  {
+    "question": "How far up or down is next week's chainwide FOODS forecast vs last week's actuals in percent?",
+    "answerable": true,
+    "check": "[(f.loc[f.day.between('2016-05-23','2016-05-29') & f.category.eq('FOODS'),'forecast'].sum()/s.loc[s.day.between('2016-05-16','2016-05-22') & s.category.eq('FOODS'),'units'].sum()-1)*100]"
+  },
+  {
+    "question": "Which store and category combo has the biggest forecast increase in units for May 23\u201329, 2016 vs its last four weeks' weekly average? Include the increase.",
+    "answerable": true,
+    "check": "(lambda x: [v for (a,b),n in x[x.eq(x.max())].items() for v in (a,b,n)])(f.loc[f.day.between('2016-05-23','2016-05-29')].groupby(['store','category']).forecast.sum()-s.loc[s.day.between('2016-04-25','2016-05-22')].groupby(['store','category']).units.sum()/4)"
+  },
+  {
+    "question": "What will it cost us to replenish next week's forecasted FOODS units at WI_1?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "Which date next week has the highest total forecast across all stores? How many units?",
+    "answerable": true,
+    "check": "(lambda x: x[x.eq(x.max())].index.strftime('%Y-%m-%d').tolist()+[x.max()])(f.loc[f.day.between('2016-05-23','2016-05-29')].groupby('day').forecast.sum())"
+  },
+  {
+    "question": "How many HOUSEHOLD units should I order for CA_1 to cover next week after using up what's on hand?",
+    "answerable": false,
+    "check": ""
+  },
+  {
+    "question": "What caused the biggest day-to-day drop in total sales at WI_1 last week?",
+    "answerable": false,
+    "check": ""
+  }
+]

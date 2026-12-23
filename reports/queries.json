@@ -12,16 +12,28 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        85919.0
+        85919
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Break down last week's units by store.",
@@ -45,25 +57,37 @@
       "store": "all",
       "category": "all",
       "group": "store",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 GROUP BY store ORDER BY store",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
-        33134.0
+        33134
       ],
       [
         "TX_1",
-        25368.0
+        25368
       ],
       [
         "WI_1",
-        27417.0
+        27417
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What were last week's totals by category?",
@@ -87,25 +111,37 @@
       "store": "all",
       "category": "all",
       "group": "category",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT category, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 GROUP BY category ORDER BY category",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "FOODS",
-        57730.0
+        57730
       ],
       [
         "HOBBIES",
-        8735.0
+        8735
       ],
       [
         "HOUSEHOLD",
-        19454.0
+        19454
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which store sold the most food last week?",
@@ -121,17 +157,29 @@
       "store": "all",
       "category": "FOODS",
       "group": "store",
-      "rank": "highest"
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND category = 'FOODS' GROUP BY store ORDER BY value DESC, store LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
-        22765.0
+        22765
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which store sold the fewest hobby units over the last four weeks?",
@@ -147,17 +195,29 @@
       "store": "all",
       "category": "HOBBIES",
       "group": "store",
-      "rank": "lowest"
+      "rank": "lowest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND category = 'HOBBIES' GROUP BY store ORDER BY value ASC, store LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "TX_1",
-        8349.0
+        8349
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How many household units did Texas sell in the latest week?",
@@ -172,16 +232,28 @@
       "store": "TX_1",
       "category": "HOUSEHOLD",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND store = 'TX_1' AND category = 'HOUSEHOLD'",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        7261.0
+        7261
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What did California sell by category in the prior week?",
@@ -205,25 +277,37 @@
       "store": "CA_1",
       "category": "all",
       "group": "category",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT category, SUM(units) AS value FROM sales WHERE age BETWEEN 7 AND 13 AND store = 'CA_1' GROUP BY category ORDER BY category",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "FOODS",
-        23619.0
+        23619
       ],
       [
         "HOBBIES",
-        4212.0
+        4212
       ],
       [
         "HOUSEHOLD",
-        7066.0
+        7066
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How many units did Wisconsin sell over the latest four weeks?",
@@ -238,16 +322,28 @@
       "store": "WI_1",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND store = 'WI_1'",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        112444.0
+        112444
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What were total food sales in units on the latest Sunday?",
@@ -262,16 +358,28 @@
       "store": "all",
       "category": "FOODS",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "Sunday",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
-    "sql": "SELECT SUM(units) AS value FROM sales WHERE age = 0 AND category = 'FOODS'",
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND category = 'FOODS' AND dayname(day) = 'Sunday' HAVING COUNT(*) > 0",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        10683.0
+        10683
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Show daily household volume for the latest week.",
@@ -311,41 +419,53 @@
       "store": "all",
       "category": "HOUSEHOLD",
       "group": "day",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 AND category = 'HOUSEHOLD' GROUP BY day ORDER BY day",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "2016-05-16",
-        2652.0
+        2652
       ],
       [
         "2016-05-17",
-        2372.0
+        2372
       ],
       [
         "2016-05-18",
-        2350.0
+        2350
       ],
       [
         "2016-05-19",
-        2339.0
+        2339
       ],
       [
         "2016-05-20",
-        2659.0
+        2659
       ],
       [
         "2016-05-21",
-        3482.0
+        3482
       ],
       [
         "2016-05-22",
-        3600.0
+        3600
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which day sold the most units last week?",
@@ -361,17 +481,29 @@
       "store": "all",
       "category": "all",
       "group": "day",
-      "rank": "highest"
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 6 GROUP BY day ORDER BY value DESC, day LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "2016-05-22",
-        15967.0
+        15967
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What was California's weakest day for food over four weeks?",
@@ -387,17 +519,29 @@
       "store": "CA_1",
       "category": "FOODS",
       "group": "day",
-      "rank": "lowest"
+      "rank": "lowest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND store = 'CA_1' AND category = 'FOODS' GROUP BY day ORDER BY value ASC, day LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "2016-04-28",
-        2446.0
+        2446
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Show my three biggest days for hobby sales in the last four weeks.",
@@ -421,25 +565,37 @@
       "store": "all",
       "category": "HOBBIES",
       "group": "day",
-      "rank": "top3"
+      "rank": "top3",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND category = 'HOBBIES' GROUP BY day ORDER BY value DESC, day LIMIT 3",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "2016-05-22",
-        1684.0
+        1684
       ],
       [
         "2016-05-21",
-        1669.0
+        1669
       ],
       [
         "2016-05-07",
-        1618.0
+        1618
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How many units were sold across all dates?",
@@ -454,16 +610,28 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM sales WHERE TRUE",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        8040711.0
+        8040711
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Break down the entire sample by store and category.",
@@ -520,58 +688,70 @@
       "store": "all",
       "category": "all",
       "group": "store_category",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, category, SUM(units) AS value FROM sales WHERE TRUE GROUP BY store, category ORDER BY store, category",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
         "FOODS",
-        2153992.0
+        2153992
       ],
       [
         "CA_1",
         "HOBBIES",
-        380050.0
+        380050
       ],
       [
         "CA_1",
         "HOUSEHOLD",
-        686180.0
+        686180
       ],
       [
         "TX_1",
         "FOODS",
-        1458909.0
+        1458909
       ],
       [
         "TX_1",
         "HOBBIES",
-        193690.0
+        193690
       ],
       [
         "TX_1",
         "HOUSEHOLD",
-        631032.0
+        631032
       ],
       [
         "WI_1",
         "FOODS",
-        1746343.0
+        1746343
       ],
       [
         "WI_1",
         "HOBBIES",
-        286660.0
+        286660
       ],
       [
         "WI_1",
         "HOUSEHOLD",
-        503855.0
+        503855
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What was the daily average across the chain last week?",
@@ -586,16 +766,28 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE age BETWEEN 0 AND 6",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         12274.142857142857
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What was average daily food volume per store over four weeks?",
@@ -619,9 +811,23 @@
       "store": "all",
       "category": "FOODS",
       "group": "store",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE age BETWEEN 0 AND 27 AND category = 'FOODS' GROUP BY store ORDER BY store",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
@@ -635,9 +841,7 @@
         "WI_1",
         2819.035714285714
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What were total unit sales for the week before last?",
@@ -652,16 +856,28 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM sales WHERE age BETWEEN 7 AND 13",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        90245.0
+        90245
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How many more units did we sell last week versus the previous week?",
@@ -676,16 +892,28 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        -4326.0
+        -4326
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Show the week over week unit change by store.",
@@ -709,25 +937,37 @@
       "store": "all",
       "category": "all",
       "group": "store",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY store ORDER BY store",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
-        -1763.0
+        -1763
       ],
       [
         "TX_1",
-        -235.0
+        -235
       ],
       [
         "WI_1",
-        -2328.0
+        -2328
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which category gained the most units week over week?",
@@ -743,17 +983,29 @@
       "store": "all",
       "category": "all",
       "group": "category",
-      "rank": "highest"
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT category, SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY category ORDER BY value DESC, category LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "HOUSEHOLD",
-        13.0
+        13
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How did Texas food volume change compared with the previous week in units?",
@@ -768,23 +1020,35 @@
       "store": "TX_1",
       "category": "FOODS",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(CASE WHEN age < 7 THEN units ELSE -units END) AS value FROM sales WHERE age BETWEEN 0 AND 13 AND store = 'TX_1' AND category = 'FOODS'",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        -1089.0
+        -1089
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which store is forecast to lead next week in units?",
     "expected": [
       [
         "CA_1",
-        31723.0
+        31775.0
       ]
     ],
     "plan": {
@@ -793,32 +1057,44 @@
       "store": "all",
       "category": "all",
       "group": "store",
-      "rank": "highest"
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(units) AS value FROM projection WHERE TRUE GROUP BY store ORDER BY value DESC, store LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
-        31723.0
+        31775
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How many units are projected next week by category?",
     "expected": [
       [
         "FOODS",
-        54585.0
+        54138.0
       ],
       [
         "HOBBIES",
-        8854.0
+        8690.0
       ],
       [
         "HOUSEHOLD",
-        18754.0
+        18699.0
       ]
     ],
     "plan": {
@@ -827,31 +1103,43 @@
       "store": "all",
       "category": "all",
       "group": "category",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT category, SUM(units) AS value FROM projection WHERE TRUE GROUP BY category ORDER BY category",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "FOODS",
-        54585.0
+        54138
       ],
       [
         "HOBBIES",
-        8854.0
+        8690
       ],
       [
         "HOUSEHOLD",
-        18754.0
+        18699
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "How many household units are forecast for Wisconsin next week?",
     "expected": [
       [
-        5327.0
+        5360.0
       ]
     ],
     "plan": {
@@ -860,22 +1148,34 @@
       "store": "WI_1",
       "category": "HOUSEHOLD",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM projection WHERE TRUE AND store = 'WI_1' AND category = 'HOUSEHOLD'",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        5327.0
+        5360
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What is the forecast for the whole sample next week?",
     "expected": [
       [
-        82193.0
+        81527.0
       ]
     ],
     "plan": {
@@ -884,16 +1184,28 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT SUM(units) AS value FROM projection WHERE TRUE",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        82193.0
+        81527
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "What did we sell on the first day of the sample?",
@@ -903,21 +1215,33 @@
       ]
     ],
     "plan": {
-      "period": "first",
+      "period": "dates",
       "measure": "sum",
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "2014-05-26",
+      "end": "2014-05-26",
+      "start2": "",
+      "end2": ""
     },
-    "sql": "SELECT SUM(units) AS value FROM sales WHERE age = (SELECT MAX(age) FROM sales)",
+    "mode": "form",
+    "left_out": "",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE day BETWEEN DATE '2014-05-26' AND DATE '2014-05-26'",
+    "written": null,
+    "note": "Days used: 2014-05-26.",
+    "correct": true,
+    "error": null,
     "actual": [
       [
-        9973.0
+        9973
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which store had the highest average daily volume over the full period?",
@@ -933,17 +1257,29 @@
       "store": "all",
       "category": "all",
       "group": "store",
-      "rank": "highest"
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
+    "mode": "form",
+    "left_out": "",
     "sql": "SELECT store, SUM(units) / COUNT(DISTINCT day) AS value FROM sales WHERE TRUE GROUP BY store ORDER BY value DESC, store LIMIT 1",
+    "written": null,
+    "note": "",
+    "correct": true,
+    "error": null,
     "actual": [
       [
         "CA_1",
         4423.381868131868
       ]
-    ],
-    "correct": true,
-    "error": null
+    ]
   },
   {
     "question": "Which store had the largest percentage growth last week versus the prior week?",
@@ -959,12 +1295,33 @@
       "store": "all",
       "category": "all",
       "group": "store",
-      "rank": "highest"
+      "rank": "highest",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
-    "sql": null,
-    "actual": null,
-    "correct": false,
-    "error": "Outside the supported measures"
+    "mode": "sql",
+    "left_out": "percentage growth from prior week to week by store, ranked highest",
+    "sql": "WITH t AS (SELECT store, SUM(units) FILTER (WHERE age BETWEEN 0 AND 6) AS last_week, SUM(units) FILTER (WHERE age BETWEEN 7 AND 13) AS prior_week FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY store) SELECT store, ROUND(100.0 * (last_week - prior_week) / NULLIF(prior_week, 0), 2) AS growth_pct FROM t ORDER BY growth_pct DESC LIMIT 1",
+    "written": {
+      "sql": "WITH t AS (SELECT store, SUM(units) FILTER (WHERE age BETWEEN 0 AND 6) AS last_week, SUM(units) FILTER (WHERE age BETWEEN 7 AND 13) AS prior_week FROM sales WHERE age BETWEEN 0 AND 13 GROUP BY store) SELECT store, ROUND(100.0 * (last_week - prior_week) / NULLIF(prior_week, 0), 2) AS growth_pct FROM t ORDER BY growth_pct DESC LIMIT 1",
+      "reading": "I compared each store's total units sold from 16 to 22 May 2016 with 9 to 15 May 2016 and picked the one with the highest percentage change.",
+      "missing": "none"
+    },
+    "note": "I compared each store's total units sold from 16 to 22 May 2016 with 9 to 15 May 2016 and picked the one with the highest percentage change.",
+    "correct": true,
+    "error": null,
+    "actual": [
+      [
+        "TX_1",
+        -0.92
+      ]
+    ]
   },
   {
     "question": "How many days in the past four weeks did Texas outsell Wisconsin?",
@@ -979,11 +1336,31 @@
       "store": "all",
       "category": "all",
       "group": "none",
-      "rank": "none"
+      "rank": "none",
+      "on_day": "any",
+      "holiday": "none",
+      "holiday_year": "any",
+      "holiday_window": "day",
+      "start": "",
+      "end": "",
+      "start2": "",
+      "end2": ""
     },
-    "sql": null,
-    "actual": null,
-    "correct": false,
-    "error": "Outside the supported measures"
+    "mode": "sql",
+    "left_out": "Counting days in the past four weeks where Texas sales exceeded Wisconsin sales is a conditional day count comparing two stores, which these fields cannot express.",
+    "sql": "SELECT COUNT(*) FILTER (WHERE tx > wi) AS days_texas_outsold_wisconsin FROM (SELECT day, SUM(units) FILTER (WHERE store = 'TX_1') AS tx, SUM(units) FILTER (WHERE store = 'WI_1') AS wi FROM sales WHERE age BETWEEN 0 AND 27 GROUP BY day) AS d",
+    "written": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE tx > wi) AS days_texas_outsold_wisconsin FROM (SELECT day, SUM(units) FILTER (WHERE store = 'TX_1') AS tx, SUM(units) FILTER (WHERE store = 'WI_1') AS wi FROM sales WHERE age BETWEEN 0 AND 27 GROUP BY day) AS d",
+      "reading": "This counts the days from 25 April to 22 May 2016 on which the Texas store sold more units in total, across all categories, than the Wisconsin store; tied days are not counted.",
+      "missing": "none"
+    },
+    "note": "This counts the days from 25 April to 22 May 2016 on which the Texas store sold more units in total, across all categories, than the Wisconsin store; tied days are not counted.",
+    "correct": true,
+    "error": null,
+    "actual": [
+      [
+        1
+      ]
+    ]
   }
 ]
