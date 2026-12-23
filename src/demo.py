@@ -158,13 +158,14 @@ def answer_live(question, planner_factory=None):
         return dict(question=question, error=f"The model could not be reached: {type(exc).__name__}")
     try:
         sql = compile_sql(plan)
+    except ValueError as exc:  # our own plan check, safe to show
+        return dict(question=question, error=str(exc), plan=plan)
+    try:
         df = load()
         future = pd.read_csv(REPORTS / "forecast.csv", parse_dates=["day"])
         with connect(df, future) as db:
             result = db.execute(sql).df()
         return dict(question=question, plan=plan, sql=sql, columns=list(result.columns),
                     rows=_rows(result), usd=planner.usd, model=getattr(planner, "model", None))
-    except ValueError as exc:  # raised by our own plan check
-        return dict(question=question, error=str(exc), plan=plan)
     except Exception as exc:
         return dict(question=question, error=f"The query could not run: {type(exc).__name__}")
