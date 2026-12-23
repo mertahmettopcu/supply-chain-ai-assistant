@@ -16,6 +16,8 @@ st.set_page_config(page_title="Supply Chain AI Analytics Assistant", page_icon="
 st.markdown("""<style>
 #MainMenu, header, footer {visibility: hidden;}
 .block-container {padding: 0.6rem 0.8rem 0 0.8rem; max-width: 100%;}
+/* Fit the window, so the question box is visible without scrolling. */
+iframe {height: calc(100vh - 1.6rem) !important;}
 </style>""", unsafe_allow_html=True)
 
 demo = components.declare_component("supply_demo", path=str(ROOT / "ui"))

@@ -261,18 +261,17 @@
       "measure": "sum",
       "store": "all",
       "category": "FOODS",
-      "group": "day",
+      "group": "none",
       "rank": "none"
     },
-    "sql": "SELECT day, SUM(units) AS value FROM sales WHERE age = 0 AND category = 'FOODS' GROUP BY day ORDER BY day",
+    "sql": "SELECT SUM(units) AS value FROM sales WHERE age = 0 AND category = 'FOODS'",
     "actual": [
       [
-        "2016-05-22",
         10683.0
       ]
     ],
-    "correct": false,
-    "error": "Result differs from the pandas reference."
+    "correct": true,
+    "error": null
   },
   {
     "question": "Show daily household volume for the latest week.",
@@ -959,8 +958,8 @@
       "measure": "unsupported",
       "store": "all",
       "category": "all",
-      "group": "none",
-      "rank": "none"
+      "group": "store",
+      "rank": "highest"
     },
     "sql": null,
     "actual": null,

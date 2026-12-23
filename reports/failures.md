@@ -1,16 +1,6 @@
 # Question failures
 
-Live API run with claude-haiku-4-5-20251001 on 2026-12-17, replayed from saved responses
-
-## What were total food sales in units on the latest Sunday?
-
-Result differs from the pandas reference.
-
-Expected [[10683.0]]. Returned [['2016-05-22', 10683.0]].
-
-```sql
-SELECT day, SUM(units) AS value FROM sales WHERE age = 0 AND category = 'FOODS' GROUP BY day ORDER BY day
-```
+Live API run with claude-haiku-5-5 on 2026-12-23, replayed from saved responses
 
 ## Which store had the largest percentage growth last week versus the prior week?
 
@@ -23,3 +13,17 @@ Expected [['TX_1', -0.9178611881420147]]. Returned None.
 Outside the supported measures
 
 Expected [[1.0]]. Returned None.
+
+# Misses on the new questions
+
+## How many food units do we expect to sell each day in Texas over the next seven days?
+
+Expected plan {'period': 'next', 'measure': 'sum', 'store': 'TX_1', 'category': 'FOODS', 'group': 'day', 'rank': 'none'}. Model plan {'period': 'next', 'measure': 'daily_mean', 'store': 'TX_1', 'category': 'FOODS', 'group': 'none', 'rank': 'none'}.
+
+## How many hobby units did California sell during March 2015?
+
+Expected plan {'measure': 'unsupported'}. Model plan {'period': 'all', 'measure': 'sum', 'store': 'CA_1', 'category': 'HOBBIES', 'group': 'none', 'rank': 'none'}.
+
+## Why did household sales in Texas change between the last two weeks?
+
+Expected plan {'measure': 'unsupported'}. Model plan {'period': 'week', 'measure': 'change', 'store': 'TX_1', 'category': 'HOUSEHOLD', 'group': 'none', 'rank': 'none'}.

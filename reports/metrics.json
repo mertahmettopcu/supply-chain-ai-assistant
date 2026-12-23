@@ -51,6 +51,36 @@
     "WeekdayAvg": "Four-week weekday average",
     "XGBoost": "XGBoost"
   },
+  "earlier": {
+    "weeks": 20,
+    "first": "2015-08-17",
+    "last": "2016-01-03",
+    "scores": {
+      "Seasonal": {
+        "MAE": 164.5325396825397,
+        "WAPE": 0.13679966478271915,
+        "weekly_MAE": 537.0833333333334,
+        "weekly_WAPE": 0.06379356422413367,
+        "bias": 0.00447726230422288
+      },
+      "WeekdayAvg": {
+        "MAE": 129.05515873015872,
+        "WAPE": 0.1073021937595476,
+        "weekly_MAE": 462.5527777777778,
+        "weekly_WAPE": 0.05494099054066984,
+        "bias": 0.017098720829332833
+      },
+      "XGBoost": {
+        "MAE": 118.53815621270074,
+        "WAPE": 0.09855789052516467,
+        "weekly_MAE": 372.3128447638618,
+        "weekly_WAPE": 0.04422249192970673,
+        "bias": 0.010057842417490817
+      }
+    },
+    "series_weeks": 180,
+    "xgb_wins": 108
+  },
   "origins": 20,
   "selection_weeks": 8,
   "holdout_weeks": 12,
@@ -64,34 +94,64 @@
   ],
   "intervals": {
     "XGBoost": {
-      "low": 0.8183915235001488,
-      "high": 1.1791174157151207,
-      "coverage": 0.8558201058201058,
+      "coverage": 0.8624338624338624,
       "by_category": {
-        "FOODS": 0.9126984126984127,
-        "HOBBIES": 0.746031746031746,
-        "HOUSEHOLD": 0.9087301587301587
+        "FOODS": {
+          "low": 0.8834138617719018,
+          "high": 1.1612626810420368,
+          "coverage": 0.8531746031746031
+        },
+        "HOBBIES": {
+          "low": 0.7587659698868343,
+          "high": 1.184290482196634,
+          "coverage": 0.8253968253968254
+        },
+        "HOUSEHOLD": {
+          "low": 0.8300939048589046,
+          "high": 1.1844403454530255,
+          "coverage": 0.9087301587301587
+        }
       }
     },
     "WeekdayAvg": {
-      "low": 0.842968833136154,
-      "high": 1.2456637730217988,
-      "coverage": 0.8703703703703703,
+      "coverage": 0.8902116402116402,
       "by_category": {
-        "FOODS": 0.9365079365079365,
-        "HOBBIES": 0.753968253968254,
-        "HOUSEHOLD": 0.9206349206349206
+        "FOODS": {
+          "low": 0.8731543230084897,
+          "high": 1.2225634059491175,
+          "coverage": 0.9007936507936508
+        },
+        "HOBBIES": {
+          "low": 0.7879634051132789,
+          "high": 1.2840630571242815,
+          "coverage": 0.8571428571428571
+        },
+        "HOUSEHOLD": {
+          "low": 0.8547767884062631,
+          "high": 1.2207959067476635,
+          "coverage": 0.9126984126984127
+        }
       }
     }
   },
   "interval": {
-    "low": 0.8183915235001488,
-    "high": 1.1791174157151207,
-    "coverage": 0.8558201058201058,
+    "coverage": 0.8624338624338624,
     "by_category": {
-      "FOODS": 0.9126984126984127,
-      "HOBBIES": 0.746031746031746,
-      "HOUSEHOLD": 0.9087301587301587
+      "FOODS": {
+        "low": 0.8834138617719018,
+        "high": 1.1612626810420368,
+        "coverage": 0.8531746031746031
+      },
+      "HOBBIES": {
+        "low": 0.7587659698868343,
+        "high": 1.184290482196634,
+        "coverage": 0.8253968253968254
+      },
+      "HOUSEHOLD": {
+        "low": 0.8300939048589046,
+        "high": 1.1844403454530255,
+        "coverage": 0.9087301587301587
+      }
     }
   },
   "weekly_wins": {
@@ -523,11 +583,19 @@
       ]
     }
   },
-  "correct": 27,
+  "correct": 28,
   "total": 30,
-  "accuracy": 0.9,
-  "source": "Live API run with claude-haiku-4-5-20251001 on 2026-12-17, replayed from saved responses",
+  "accuracy": 0.9333333333333333,
+  "source": "Live API run with claude-haiku-5-5 on 2026-12-23, replayed from saved responses",
   "usd": null,
   "summary": "XGBoost projects 82,193 units for 2016-05-23 to 2016-05-29. That is 4.3% below the latest week.",
-  "decision": "Largest projected increase: hobbies at CA_1, +304 units against last week. Review stock on hand and inbound shipments before adjusting replenishment."
+  "decision": "Largest projected increase: hobbies at CA_1, +304 units against last week. Review stock on hand and inbound shipments before adjusting replenishment.",
+  "new_questions": {
+    "total": 24,
+    "correct": 21,
+    "answerable": 16,
+    "answered": 15,
+    "out_of_scope": 8,
+    "declined": 6
+  }
 }

@@ -1,6 +1,6 @@
 # Supply Chain AI Analytics Assistant
 
-**[Live demo](https://supply-chain-ai-assistant.streamlit.app/)** · Demand Desk, a weekly demand planning assistant built on Walmart M5 data
+**[Open the showcase](https://mertahmettopcu.github.io/supply-chain-ai-assistant/)** (opens instantly) · **[Live app](https://supply-chain-ai-assistant.streamlit.app/)** (may take a minute to wake) · Demand Desk, a weekly demand planning assistant built on Walmart M5 data
 
 ![Demand Desk overview](docs/overview.png)
 
@@ -48,21 +48,29 @@ WAPE is total absolute error divided by total units sold, so lower is better. We
 
 ![Weekly forecast error by week](reports/error.png)
 
-**What I take from this.** XGBoost has the lowest daily error, 25% below repeating last week, and it was the clear winner in the selection weeks. At the weekly level, where orders are actually decided, the simple four-week average did just as well and slightly better on the holdout. XGBoost beat it in only 49 of 108 store, category and week combinations. Much of the daily advantage disappears once the days of a week are added up. I kept XGBoost because that was the choice from the selection weeks, but for a real team I would start with the simpler, easier to explain method for weekly orders and use XGBoost where daily accuracy matters, such as staffing or daily deliveries. This is the kind of result you only see if you score a model at the level of the decision it supports.
+**Earlier weeks, scored once.** To check the holdout result on a different period, I then scored the 20 weeks just before the backtest (2015-08-17 to 2016-01-03), which no version of this project had scored. The methods and features were not changed. These weeks were part of the training history of later models, and they include the holidays.
 
-**The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the 12-week holdout XGBoost picked the actual largest rise 3 times and one of the top three 8 times. The four-week average did 4 and 9. Both are a useful place to start a review, not a reliable ranking. The two methods can point to different pairs, so the demo lets a planner switch between them and flags when they disagree.
+| Method | Daily WAPE | Weekly WAPE | Bias |
+|---|---:|---:|---:|
+| Repeat last week | 13.68% | 6.38% | +0.4% |
+| Four-week weekday average | 10.73% | 5.49% | +1.7% |
+| XGBoost | 9.86% | 4.42% | +1.0% |
 
-**Forecast range.** The shaded range in the demo comes from forecast errors in the selection weeks only (the 10th and 90th percentile of actual divided by forecast, 0.82 to 1.18). On the holdout it contained 86% of daily sales, close to the intended 80%. Coverage is lower for Hobbies (75%) than for Foods (91%) and Household (91%), because one range is shared by all categories.
+**What I take from this.** At the weekly level, where orders are decided, the answer depends on the period. On the holdout the simple four-week average did as well as XGBoost and slightly better (XGBoost was closer in only 49 of 108 store, category and week combinations). On the earlier weeks XGBoost was clearly better (closer in 108 of 180). I keep XGBoost as the default, and the demo lets a planner switch to the simple method. A real team should track both for a while before trusting either.
+
+**The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the 12-week holdout XGBoost picked the actual largest rise 3 times and one of the top three 8 times. The four-week average did 4 and 9. Both are a useful place to start a review, not a reliable ranking.
+
+**Forecast range.** The shaded range in the demo comes from forecast errors in the selection weeks only, separately for each category (the 10th and 90th percentile of actual divided by forecast). On the holdout it contained 86% of daily sales against a nominal 80%: Foods 85%, Household 91%, Hobbies 83%. It is a range for single days, not for the weekly total.
 
 ### Question answering
 
-**Live API run with claude-haiku-4-5-20251001 on 2026-12-17, replayed from saved responses**
+**Live API run with claude-haiku-5-5 on 2026-12-23, replayed from saved responses**
 
-The assistant returned the exact expected result for **27 of 30 questions (90.0%)**. I checked every answer against an independent pandas calculation, and a result only counts if every row, key and number matches. The live run cost about USD 0.0249.
+On the 30 original questions the assistant returned the exact expected result for **28 (93.3%)**. I checked every answer against an independent pandas calculation, and a result only counts if every row, key and number matches. The 2 misses are question types I left out of scope on purpose, percentage growth and counting days when one store outsold another. The model declined both.
 
-There were 3 misses, and I kept all of them in the score. Two are question types I left out of scope on purpose, percentage growth and counting days when one store outsold another. In both cases the model declined instead of inventing an answer, which is the behaviour I wanted. The third returned the right number with an extra date column. I could have loosened the check after seeing this, but I kept it strict so the score means what it says.
+The original questions were easy to fit: they shaped the project. So I added 24 more in different wording, written by a second AI model that read the prompt and field list, and fixed them with their expected plans before the model saw them. The model answered **15 of 16** supported questions correctly and declined **6 of 8** unsupported ones. The worst miss: asked about March 2015, which the planner cannot filter on, it returned the total for the whole history instead of declining. Every answer shows its time window, but a user still has to read it. I left the prompt unchanged so these scores stay honest. The live run over both question sets cost about USD 0.0056.
 
-[Questions, SQL and expected answers](reports/queries.json) · [Misses](reports/failures.md) · [Daily backtest](reports/backtest.csv)
+[Original questions](reports/queries.json) · [New questions](reports/queries_new.json) · [Misses](reports/failures.md) · [Daily backtest](reports/backtest.csv)
 
 ## What a manager would do with it
 
@@ -70,15 +78,15 @@ Largest projected increase: hobbies at CA_1, +304 units against last week. Revie
 
 ## Decisions I made
 
-I chose the model on earlier weeks and scored it only on later ones, so the holdout result is not tuned. I chose by weekly error and compared against two simple baselines, because a model has to beat simple rules at the level of the real decision to be worth its complexity. I kept all arithmetic and report text in Python, so every figure can be traced. The LLM only picks from allowed options, which keeps user text and model output away from the database. The [methods](METHODS.md) page explains the split and the scoring.
+I chose the method on the selection weeks, so the choice did not use the holdout scores. I chose by weekly error and compared against two simple baselines, because a model has to beat simple rules at the level of the real decision to be worth its complexity. I kept all arithmetic and report text in Python, so every figure can be traced. The LLM only picks from allowed options, which keeps user text and model output away from the database. The [methods](METHODS.md) page explains the split and the scoring.
 
 ## Limitations and next steps
 
-The [M5 sample](METHODS.md) covers 3 stores and 3 categories, with 6,552 rows across 728 days from 2014-05-26 to 2016-05-22. Sales data cannot show demand that was lost to stockouts. A real trial would need promotions, inventory levels and supplier lead times. The out of scope test has only two questions, and the prompt names both kinds of request, so it shows the refusal works for known cases, not for new kinds of request. A larger set of unseen out of scope questions is the next test I would add.
+The [M5 sample](METHODS.md) covers 3 stores and 3 categories, with 6,552 rows across 728 days from 2014-05-26 to 2016-05-22. Sales data cannot show demand that was lost to stockouts. A real trial would need promotions, inventory levels and supplier lead times. Both question sets are small and written by AI or by me, not by planners, so questions from real users are the next test I would add.
 
 ## The demo
 
-The Streamlit app, Demand Desk, opens on an overview and has a weekly plan, the tested questions with an assistant panel, and an accuracy page. It replays the saved live run, so it makes no API calls. Live questions can be switched on later by setting `LIVE_DEMO=1` and an API key as Streamlit secrets. Each session is limited to five questions.
+The Streamlit app, Demand Desk, opens on an overview and has a weekly plan, the tested questions with an assistant panel, and an accuracy page. The tested questions replay the saved live run and make no API calls. Typed questions are switched on by setting `LIVE_DEMO=1` and an API key as Streamlit secrets. Each session is limited to five questions and the app to 200 a day. The daily counter restarts with the app, so also set a spend limit with the provider. The [showcase page](docs/index.html) is a static copy, rebuilt by `python run.py`, without typed questions.
 
 ![Weekly plan](docs/weekly-plan.png)
 
@@ -104,4 +112,4 @@ Put `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` in a local `.env` file. Set `LLM_PRO
 python run.py --live
 ```
 
-This sends the 30 questions to the selected provider, saves the new responses, rewrites the evaluation and prints the estimated cost. The sales data stays on your machine.
+This sends both question sets to the selected provider, saves the new responses, rewrites the evaluation and prints the estimated cost. The sales data stays on your machine.

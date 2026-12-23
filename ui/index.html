@@ -292,11 +292,9 @@ const dlong = s => dshort(s) + " " + s.slice(0,4);
 const CAT = {FOODS:["Foods","var(--foods)","#2a9d6f"], HOUSEHOLD:["Household","var(--household)","#8457b0"], HOBBIES:["Hobbies","var(--hobbies)","#c2711a"]};
 const STORE = {CA_1:"California", TX_1:"Texas", WI_1:"Wisconsin"};
 const catTag = c => `<span class="cat"><i style="background:${CAT[c][1]}"></i>${CAT[c][0]}</span>`;
-const NOTES = {
-  "What were total food sales in units on the latest Sunday?": ["Format miss", "Right number, extra column. The model grouped the result by day, so it returned the date next to 10,683 units. The check expects the exact shape, so I counted it as a miss instead of loosening the check after seeing it."],
-  "Which store had the largest percentage growth last week versus the prior week?": ["Declined, out of scope", "Percentage growth is not one of the planner's options, because it needs a denominator and a rule for zero. The model declined instead of approximating, which is the behaviour I wanted."],
-  "How many days in the past four weeks did Texas outsell Wisconsin?": ["Declined, out of scope", "Counting days when one store beat another needs a day by day comparison before aggregating. The planner does not support it, and the model declined instead of inventing an answer."]
-};
+const note = q => q.plan && q.plan.measure==="unsupported"
+  ? ["Declined, out of scope", "The planner has no option for this kind of question, so the model declined instead of approximating. It still counts as a miss."]
+  : ["Wrong result", q.error || "The returned rows differ from the independent calculation."];
 const SUGGEST = [22, 3, 20, 28];
 let D;
 const tip = $("#tip");
@@ -306,7 +304,7 @@ function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1;
   tip.style.left = x + "px"; tip.style.top = y + "px"; }
 const hideTip = () => tip.style.opacity = 0;
 const modelName = () => { const m = D.meta && D.meta.model || "";
-  return m.includes("haiku-4-5") ? "Claude Haiku 4.5" : (m || "the model"); };
+  return m.includes("haiku-5-5") ? "Claude Haiku 5.5" : (m || "the model"); };
 function qType(q){ const p = q.plan || {};
   if (p.measure==="unsupported") return "Scope"; if (p.period==="next") return "Forecast";
   if (p.measure==="change") return "Change"; return "Sales"; }
@@ -338,7 +336,7 @@ function context(p){
 /* ---------- overview ---------- */
 function ovPage(){
   const h = D.metrics.holdout, S = D.series, top = [...S].sort((a,b)=>(b.next-b.last)-(a.next-a.last))[0];
-  const cut = Math.round((1-h.XGBoost.WAPE/h.Seasonal.WAPE)*100);
+  const E = D.metrics.earlier, nq = D.metrics.new_questions;
   const q = D.questions[3];
   const ic = d => `<div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${d}</svg></div>`;
   $("#p-ov").innerHTML = `<div class="ov">
@@ -355,14 +353,14 @@ function ovPage(){
   <div class="dos"><h4>What you can do here</h4>
     <div class="do" data-go="plan">${ic('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>')}<div><b>See where demand is moving next week</b><p>A forecast for every store and category, with the one to check first.</p></div><span class="go2">Weekly plan →</span></div>
     <div class="do" data-go="qs">${ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}<div><b>Ask the data a question</b><p>Pick one of ${D.questions.length} tested questions and see the plan, the SQL and the check.</p></div><span class="go2">Questions →</span></div>
-    <div class="do" data-go="acc">${ic('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>')}<div><b>Judge how reliable it is</b><p>XGBoost against two simple baselines over ${D.metrics.holdout_weeks} unseen weeks, and every answer the model got wrong.</p></div><span class="go2">Accuracy →</span></div>
+    <div class="do" data-go="acc">${ic('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>')}<div><b>Judge how reliable it is</b><p>XGBoost against two simple baselines over ${D.metrics.holdout_weeks} held-out and ${E.weeks} earlier weeks, and every answer the model got wrong.</p></div><span class="go2">Accuracy →</span></div>
   </div>
   <div class="proof">
-    <div><b>${cut}% lower</b>daily forecast error than repeating last week's sales</div>
+    <div><b>${(E.scores.XGBoost.weekly_WAPE*100).toFixed(1)}–${pct(h.XGBoost.weekly_WAPE)}</b>typical weekly forecast error, measured on two separate periods</div>
     <div><b>${D.metrics.origins} weeks</b>of rolling backtests, scored per day and per week</div>
-    <div><b>${D.metrics.correct} of ${D.questions.length}</b>questions answered exactly by ${modelName()}</div>
+    <div><b>${D.metrics.correct} of ${D.questions.length}</b>original questions answered exactly by ${modelName()}; ${nq.correct} of ${nq.total} newer ones right</div>
   </div>
-  <p class="fine">Built on real Walmart data from the M5 competition, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}. This is a historical simulation. The demo replays one saved live run and makes no API calls. <a style="color:var(--brand);cursor:pointer;font-weight:600" data-go="about">How it works →</a></p>
+  <p class="fine">Built on real Walmart data from the M5 competition, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}. This is a historical simulation. ${live.enabled?"Tested questions are replayed; typed questions go to the model live.":"This page replays one saved live run and makes no API calls."} <a style="color:var(--brand);cursor:pointer;font-weight:600" data-go="about">How it works →</a></p>
   </div>`;
   document.querySelectorAll("#p-ov [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   drawPeek(top);
@@ -392,14 +390,14 @@ function planPage(){
   const top = topOf(method || D.metrics.chosen); if (!pick) pick = top.store + "|" + top.category;
   const T = D.totals, stores = D.scope.stores, cats = D.scope.categories, tn = method==="WeekdayAvg" ? T.next_avg : T.next;
   $("#p-plan").innerHTML = `
-  <div class="methodbar"><span class="hint">Planning method</span><div class="mseg">${M.planners.map(m=>`<button data-m="${m}" class="${m===method?"on":""}"><b>${LBL[m]}</b><small>${m===M.chosen?"Chosen in the backtest":"Simple alternative, as good weekly"}</small></button>`).join("")}</div></div>
+  <div class="methodbar"><span class="hint">Planning method</span><div class="mseg">${M.planners.map(m=>`<button data-m="${m}" class="${m===method?"on":""}"><b>${LBL[m]}</b><small>${m===M.chosen?"Chosen in the backtest":"Simple alternative"}</small></button>`).join("")}</div></div>
   <div class="strip">
     <div><div class="k">Sold last week</div><div class="v">${fmt(T.last)}</div><div class="d">${spct(T.last/T.prior-1)} vs prior week</div></div>
     <div><div class="k">Forecast next week</div><div class="v">${fmt(tn)}</div><div class="d">${spct(tn/T.last-1)} vs last week</div></div>
     <div><div class="k">Typical weekly error</div><div class="v">${pct(wk)}</div><div class="d">${M.holdout_weeks}-week holdout</div></div>
   </div>
   <div class="alert"><div class="ic">!</div><div><b>Largest projected rise: ${CAT[top.category][0].toLowerCase()} at ${STORE[top.store]} (${top.store}), ${sgn(nextOf(top)-top.last)} units.</b>
-    <p>Review stock on hand and inbound shipments before adjusting replenishment. In the backtest this signal pointed to one of the three largest actual rises in ${cf.top3} of ${cf.weeks} weeks.</p>
+    <p>${Math.abs(nextOf(top)-top.last) < M.series.find(z=>z.store===top.store&&z.category===top.category)[method].weekly*top.last ? "This rise is within the usual weekly forecast error for this pair, so treat it as noise. " : ""}Review stock on hand and inbound shipments before adjusting replenishment. In the backtest this signal pointed to one of the three largest actual rises in ${cf.top3} of ${cf.weeks} weeks.</p>
     ${differ.map(m=>`<div class="disagree"><b>Methods disagree.</b> ${LBL[m]} points to ${CAT[tops[m].category][0].toLowerCase()} at ${STORE[tops[m].store]} (${sgn(nextOf(tops[m],m)-tops[m].last)} units). Review both before finalizing the plan.</div>`).join("")}</div>
     <button class="go" id="whyBtn">Ask the assistant →</button></div>
   <div class="g2 mt" style="grid-template-columns:minmax(360px,1fr) 1.25fr">
@@ -433,7 +431,7 @@ function bufCalc(){
 }
 function drawDaily(){
   const el = $("#daily"); if (!el || !el.offsetWidth) return;
-  const [s,c] = pick.split("|"), x = D.series.find(z=>z.store===s&&z.category===c), mm = method || D.metrics.chosen, iv = D.metrics.intervals[mm], fi = mm==="WeekdayAvg" ? 3 : 1;
+  const [s,c] = pick.split("|"), x = D.series.find(z=>z.store===s&&z.category===c), mm = method || D.metrics.chosen, iv = D.metrics.intervals[mm].by_category[c], fi = mm==="WeekdayAvg" ? 3 : 1;
   const ser = D.metrics.series.find(z=>z.store===s&&z.category===c);
   $("#pairErr").innerHTML = `Past weekly error for this pair: ` + ["XGBoost","WeekdayAvg","Seasonal"].map(m=>m===mm?`<span style="color:var(--ink)">${LBL[m]} <b>${pct(ser[m].weekly)}</b></span>`:`${LBL[m]} ${pct(ser[m].weekly)}`).join(" · ");
   $("#dTitle").innerHTML = `${STORE[s]} · ${CAT[c][0]} <span class="hint" style="font-weight:400">daily units</span>`; $("#lgA").style.borderColor = CAT[c][2];
@@ -489,23 +487,26 @@ function accPage(){
   const types = ["Sales","Change","Forecast","Scope"].map(t=>{ const qs = D.questions.filter(q=>qType(q)===t); return [t, qs.filter(q=>q.correct).length, qs.length]; }).filter(t=>t[2]);
   const misses = D.questions.map((q,i)=>({...q,i})).filter(q=>!q.correct);
   const supported = D.questions.filter(q=>qType(q)!=="Scope"), scope = D.questions.filter(q=>qType(q)==="Scope");
-  const rightNumber = supported.filter(q=>q.correct || (NOTES[q.question]||[])[0]==="Format miss").length;
   const best = (row, k) => Math.min(...MS.map(mm=>row[mm][k]));
   const blocks = (k, tot) => Array.from({length:tot},(_,j)=>`<i style="background:${j<k?"var(--brand)":"#e5e8e3"}"></i>`).join("");
   $("#p-acc").innerHTML = `
   <div class="stat3">
     <div class="box"><div class="box-b"><div class="hint">Daily error · XGBoost</div><div class="v" style="color:var(--brand)">${pct(h.XGBoost.WAPE)}</div><div class="k">${Math.round((1-h.XGBoost.WAPE/h.Seasonal.WAPE)*100)}% lower than repeating last week (${pct(h.Seasonal.WAPE)}). The four-week average reached ${pct(h.WeekdayAvg.WAPE)}.</div></div></div>
-    <div class="box"><div class="box-b"><div class="hint">Weekly error · XGBoost</div><div class="v">${pct(h.XGBoost.weekly_WAPE)}</div><div class="k">The four-week average reached ${pct(h.WeekdayAvg.weekly_WAPE)}. At the weekly level the simple method is as good.</div></div></div>
-    <div class="box"><div class="box-b"><div class="hint">Questions answered exactly</div><div class="v">${m.correct} / ${n}</div><div class="k">${modelName()}, one live run. Two misses were correct refusals.</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">Weekly error · XGBoost</div><div class="v">${pct(h.XGBoost.weekly_WAPE)}</div><div class="k">The four-week average reached ${pct(h.WeekdayAvg.weekly_WAPE)}. It did as well here, but not on the earlier weeks below.</div></div></div>
+    <div class="box"><div class="box-b"><div class="hint">Questions answered exactly</div><div class="v">${m.correct} / ${n}</div><div class="k">${modelName()}. On ${m.new_questions.total} newer questions: ${m.new_questions.correct} right.</div></div></div>
   </div>
   <div class="alert" style="border-left-color:var(--brand);border-color:#bfe0e1"><div class="ic" style="background:var(--brand2);color:var(--brand)">i</div><div><b>What I would tell a planning team</b>
-    <p>XGBoost is the most accurate day by day and it won the selection weeks, so it stays the default. For weekly orders, a simple four-week average does as well and is easier to explain. I would start with the simple method for ordering and use XGBoost where daily accuracy matters, such as staffing or daily deliveries.</p></div></div>
+    <p>XGBoost is the default: it won the selection weeks and the ${m.earlier.weeks} earlier weeks. On the ${m.holdout_weeks}-week holdout a simple four-week average did as well for weekly totals. I would run both for a while and compare them before trusting either for orders.</p></div></div>
   <div class="box mt"><div class="box-h"><h3>Weekly forecast error by week</h3><div class="r legend">${MS.map(mm=>`<span><i class="ln" style="border-color:${MCOL[mm]}"></i>${LBL[mm]}</span>`).join("")}</div></div>
     <div class="box-b"><div id="errChart"></div><p class="note">Every Sunday each method forecast the next seven days, with the model retrained on all data up to that day. The first ${m.selection_weeks} weeks chose the model by weekly error and the following ${m.holdout_weeks} weeks scored it. The backtest was extended after an earlier, shorter analysis, so part of the holdout had been seen during development.</p></div></div>
   <div class="box mt"><div class="box-h"><h3>Holdout scores, ${dshort(m.first)} to ${dlong(m.last)}</h3></div>
     <table class="t"><tr><th>Method</th><th class="r">Selection weekly WAPE</th><th class="r">Holdout daily WAPE</th><th class="r">Holdout weekly WAPE</th><th class="r">Bias</th><th class="r">XGBoost better</th></tr>
     ${MS.map(mm=>`<tr><td>${mm===C?"<b>"+LBL[mm]+"</b> <span class='ty Forecast'>chosen</span>":LBL[mm]}</td><td class="r">${pct(v[mm].weekly_WAPE,2)}</td><td class="r">${pct(h[mm].WAPE,2)}</td><td class="r">${pct(h[mm].weekly_WAPE,2)}</td><td class="r mono">${spct(h[mm].bias)}</td><td class="r">${mm===C?"–":`${m.weekly_wins[mm]} of ${m.series_weeks}`}</td></tr>`).join("")}</table>
     <div class="box-b" style="padding-top:4px"><p class="note">WAPE is total absolute error divided by units sold. Weekly WAPE adds up each forecast over the week first. Bias below zero means the method forecast too little overall. "XGBoost better" counts the store, category and week combinations where XGBoost's weekly error was lower.</p></div></div>
+  <div class="box mt"><div class="box-h"><h3>Second check: ${m.earlier.weeks} earlier weeks, ${dlong(m.earlier.first)} to ${dlong(m.earlier.last)}</h3></div>
+    <table class="t"><tr><th>Method</th><th class="r">Daily WAPE</th><th class="r">Weekly WAPE</th><th class="r">Bias</th></tr>
+    ${MS.map(mm=>`<tr><td>${LBL[mm]}</td><td class="r">${pct(m.earlier.scores[mm].WAPE,2)}</td><td class="r">${pct(m.earlier.scores[mm].weekly_WAPE,2)}</td><td class="r mono">${spct(m.earlier.scores[mm].bias)}</td></tr>`).join("")}</table>
+    <div class="box-b" style="padding-top:4px"><p class="note">Scored once, after the results above, on weeks no version of this project had scored. Later models trained on these days, and the period includes the holidays.</p></div></div>
   <div class="g2 mt">
     <div class="box"><div class="box-h"><h3>Weekly error by store and category</h3></div>
       <table class="t"><tr><th>Pair</th>${MS.map(mm=>`<th class="r">${LBL[mm]}</th>`).join("")}</tr>
@@ -517,19 +518,21 @@ function accPage(){
         ${[["hits","Picked the largest rise"],["top3","Pick in the actual top three"],["rose","Pick actually rose"]].map(([k,l])=>`<tr><td>${l}</td>${m.planners.map(p=>`<td class="r">${m.check_first_by[p][k]} of ${m.check_first_by[p].weeks}</td>`).join("")}</tr>`).join("")}</table>
         <p class="note">Each holdout week, the pair with the largest projected rise compared with what actually rose most. A good place to start a review, not a reliable ranking.</p></div></div>
       <div class="box mt"><div class="box-h"><h3>Is the 80% range honest?</h3></div><div class="box-b">
-        <p style="color:var(--ink2);line-height:1.55">The shaded range on the weekly plan comes from selection week errors only, ${Math.round((iv.low-1)*100)}% to +${Math.round((iv.high-1)*100)}% around each daily forecast. On the holdout it contained <b>${Math.round(iv.coverage*100)}%</b> of daily sales. Coverage is lower for Hobbies (${Math.round(iv.by_category.HOBBIES*100)}%) than for Foods (${Math.round(iv.by_category.FOODS*100)}%) and Household (${Math.round(iv.by_category.HOUSEHOLD*100)}%), because one range is shared by all categories.</p></div></div>
+        <p style="color:var(--ink2);line-height:1.55">The shaded range on the weekly plan is for single days and comes from selection week errors only, one range per category. Nominally 80%, on the holdout it contained <b>${Math.round(iv.coverage*100)}%</b> of daily sales: ${D.scope.categories.map(c=>`${CAT[c][0]} ${Math.round(iv.by_category[c].coverage*100)}%`).join(", ")}.</p></div></div>
     </div>
   </div>
   <div class="g2 mt">
     <div class="box"><div class="box-h"><h3>Question answering</h3></div>
       <table class="t"><tr><td>Exact match, all questions</td><td class="r"><b>${m.correct}/${n}</b></td></tr>
       <tr><td>Exact match, supported questions</td><td class="r">${supported.filter(q=>q.correct).length}/${supported.length}</td></tr>
-      <tr><td>Right number, supported questions</td><td class="r">${rightNumber}/${supported.length}</td></tr>
-      <tr><td>Out of scope questions declined</td><td class="r">${scope.filter(q=>!q.columns.length).length}/${scope.length}</td></tr></table>
+      <tr><td>Out of scope questions declined</td><td class="r">${scope.filter(q=>!q.columns.length).length}/${scope.length}</td></tr>
+      <tr><td>Newer questions, supported and right</td><td class="r"><b>${m.new_questions.answered}/${m.new_questions.answerable}</b></td></tr>
+      <tr><td>Newer questions, unsupported and declined</td><td class="r"><b>${m.new_questions.declined}/${m.new_questions.out_of_scope}</b></td></tr></table>
       <div class="box-b" style="padding-top:4px">${types.map(t=>`<div class="typebar"><span>${TYPE_NAME[t[0]]}</span><div class="track">${Array.from({length:t[2]},(_,k)=>`<i style="background:${k<t[1]?"var(--brand)":"#e8c9b8"}"></i>`).join("")}</div><span class="val">${t[1]}/${t[2]}</span></div>`).join("")}
-      <p class="note">The headline score is strict exact match. The other rows are error analysis done after the run. Both out of scope questions are close to examples in the prompt, so they do not show how the model handles new kinds of request.</p></div></div>
+      <p class="note">The newer questions are worded differently and were fixed, with expected plans, before this model saw them. The prompt was not changed after scoring.</p></div></div>
     <div class="box"><div class="box-h"><h3>Every miss, kept in the score</h3></div><div class="box-b" style="padding-top:4px">
-      ${misses.map(q=>{ const nt = NOTES[q.question] || ["Miss", q.error]; return `<div class="miss ${q.plan&&q.plan.measure==="unsupported"?"scope":""}"><div class="id">Question ${q.i+1} · ${nt[0]}</div><div class="mq">${esc(q.question)}</div><div class="w">${esc(nt[1])}</div></div>`; }).join("")}</div></div>
+      ${misses.map(q=>{ const nt = note(q); return `<div class="miss ${q.plan&&q.plan.measure==="unsupported"?"scope":""}"><div class="id">Question ${q.i+1} · ${nt[0]}</div><div class="mq">${esc(q.question)}</div><div class="w">${esc(nt[1])}</div></div>`; }).join("")}
+      ${D.new_questions.filter(q=>!q.correct).map(q=>`<div class="miss"><div class="id">Newer question · ${q.expected.measure==="unsupported"?"Should have declined":"Wrong plan"}</div><div class="mq">${esc(q.question)}</div><div class="w">${planChips(q.plan)}</div></div>`).join("")}</div></div>
   </div>`;
 }
 function drawErr(){
@@ -571,8 +574,8 @@ function aboutPage(){
     <div class="box"><div class="box-h"><h3>Why the results can be trusted</h3></div><div class="box-b"><ul>
       <li>Real Walmart sales from the M5 competition.</li>
       <li>XGBoost is compared with two simple baselines over ${D.metrics.origins} weeks, scored per day and per week.</li>
-      <li>Every answer is compared row by row with an independent calculation.</li>
-      <li>The full live test cost $${cost!=null?cost.toFixed(3):"–"}. Misses stay in the score.</li></ul></div></div>
+      <li>Every tested answer is compared row by row with an independent calculation. Typed answers are not checked.</li>
+      <li>The full live test cost $${cost!=null?cost.toFixed(4):"–"}. Misses stay in the score.</li></ul></div></div>
   </div>
   <div class="g2 mt">
     <div class="box"><div class="box-h"><h3>Data</h3></div><table class="t">
@@ -581,7 +584,7 @@ function aboutPage(){
       <tr><td>Rows</td><td class="r">${fmt(s.rows)} daily totals</td></tr></table></div>
     <div class="box"><div class="box-h"><h3>Limits and next step</h3></div><div class="box-b"><ul>
       <li>Sales cannot show demand lost to stockouts.</li><li>No prices, promotions or stock levels yet.</li>
-      <li>One live run on 30 questions written before it.</li></ul>
+      <li>Small question sets (30 and ${D.metrics.new_questions.total}), not written by planners. Time filters are fixed windows, not dates.</li></ul>
       <p class="note" style="margin-top:8px">Next: add stock on hand and supplier lead times so the plan can suggest order quantities, then test on questions written by planners.</p></div></div>
   </div>`;
 }
@@ -614,11 +617,13 @@ function bubble(m){
   if (m.kind==="wait") return `<div class="msg-u">${esc(m.q)}</div><div class="msg-a"><div class="typing"><i></i><i></i><i></i></div></div>`;
   const q = m.q, isLive = m.kind==="live";
   let check;
-  if (isLive) check = q.error ? `<div class="chk c-bad">! ${esc(q.error)}</div>` : `<div class="chk live">✦ Live answer. Not in the test set, so there is no reference to check it against.${q.usd!=null?` Cost $${q.usd.toFixed(5)}.`:""}</div>`;
+  const declined = isLive && q.plan && q.plan.measure==="unsupported";
+  if (declined) check = `<div class="chk live">Outside what I can answer exactly. I cover units sold and next week's forecast, not prices, stock, dates or reasons. Try one of these:</div><div class="sugg">${SUGGEST.slice(0,3).map(i=>`<button data-ask="${i}">${esc(D.questions[i].question)}</button>`).join("")}</div>`;
+  else if (isLive) check = q.error ? `<div class="chk c-bad">! ${esc(q.error)}</div>` : `<div class="chk live">✦ Live answer. Not in the test set, so there is no reference to check it against.${q.usd!=null?` Cost $${q.usd.toFixed(5)}.`:""}</div>`;
   else if (q.correct) check = `<div class="chk c-ok">✓ Matches the independent pandas calculation.</div>`;
-  else { const n = NOTES[q.question] || ["Miss", q.error]; check = `<div class="chk c-bad">✗ <span><b>${n[0]}.</b> ${esc(n[1])}</span></div>`; }
+  else { const n = note(q); check = `<div class="chk c-bad">✗ <span><b>${n[0]}.</b> ${esc(n[1])}</span></div>`; }
   return `<div class="msg-u">${isLive?"<small>live</small>":`<small>test question ${m.i+1}</small>`}${esc(q.question)}</div>
-    <div class="msg-a"><div class="ans">${q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${miniTable(q)}
+    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${miniTable(q)}
       <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}</details>${check}</div>`;
 }
 function renderChat(){
@@ -631,7 +636,7 @@ function askTested(i){ if ($("#shell").classList.contains("solo")) go("qs"); if 
 function footer(){
   const on = live.enabled, busy = !!pending;
   $("#asstFoot").innerHTML = `<div class="inrow"><input id="liveQ" maxlength="400" placeholder="${on?"Ask about sales or the forecast":"Live questions are off in this demo"}" ${on&&!busy?"":"disabled"}><button id="liveGo" ${on&&!busy?"":"disabled"}>${busy?'<span class="spin"></span>':"Ask"}</button></div>
-    <div class="foot-note">${on?`✦ Sent to the model live · ${live.left} left this session`:`🔒 This public demo replays one saved live run and makes no API calls. Try a suggestion or <a id="browse">browse all ${D.questions.length} tested questions</a>.`}</div>`;
+    <div class="foot-note">${on?`✦ Sent to the model live · ${live.left} left this session`:`🔒 Typed questions are off here; this page replays one saved live run. Try a suggestion or <a id="browse">browse all ${D.questions.length} tested questions</a>.${liveUrl?` To type your own, open the <a href="${esc(liveUrl)}" target="_blank" rel="noopener">live app</a>.`:""}`}</div>`;
   const b = $("#browse"); if (b) b.onclick = () => go("qs");
   if (on && !busy){ const send = () => { const q = $("#liveQ").value.trim(); if (!q) return;
       pending = {question:q, nonce: Date.now()+"-"+Math.random().toString(36).slice(2)};
@@ -646,8 +651,9 @@ function layout(){ const w = document.querySelector(".main").offsetWidth; docume
 $("#hideA").onclick = () => setAsst(false); $("#opener").onclick = () => setAsst(true);
 
 /* ---------- boot ---------- */
-let booted = false;
+let booted = false, liveUrl = "";
 function render(args){
+  live = args.live || {enabled:false, left:0}; liveUrl = args.liveUrl || "";
   if (!booted) { booted = true; D = args.data;
     $("#navQ").textContent = D.metrics.correct + "/" + D.questions.length;
     const mo = s => MON[+s.slice(5,7)-1] + " " + s.slice(0,4);
@@ -656,7 +662,6 @@ function render(args){
     [planPage, qsPage, accPage, aboutPage, ovPage].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
     context("ov"); setAsst(asstOpen);
     thread = [{kind:"intro"}]; renderChat(); }
-  live = args.live || {enabled:false, left:0};
   const a = args.answer;
   if (a && a.nonce !== lastNonce) { lastNonce = a.nonce; pending = null;
     thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false); thread.push({kind:"live", q:a, open:true}); renderChat(); }

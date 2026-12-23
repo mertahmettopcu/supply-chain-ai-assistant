@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from run import evaluate
+from run import evaluate, evaluate_new
 from src.agent import Planner
 from src.demo import DailyCap, answer_live, payload
 from src.forecast import predict, KEYS, MODELS, ORIGINS, SELECTION
@@ -68,7 +68,7 @@ class Checks(unittest.TestCase):
         qs = (ROOT/"data/questions.txt").read_text().splitlines()
         with connect(self.df, self.future) as db:
             rows = evaluate(db, agent, qs, answers(self.df, self.future))
-        self.assertEqual([i+1 for i,r in enumerate(rows) if not r["correct"]], [9,29,30])
+        self.assertEqual([i+1 for i,r in enumerate(rows) if not r["correct"]], [29,30])
         with self.assertRaises(ValueError):
             compile_sql(dict(agent.plan(qs[0]), store="arbitrary text"))
 
@@ -97,12 +97,29 @@ class Checks(unittest.TestCase):
         self.assertEqual(sum(q["correct"] for q in data["questions"]), self.stats["correct"])
         self.assertEqual(data["totals"]["next"], int(self.future.units.sum()))
         self.assertEqual(len(data["series"]), 9)
+        self.assertEqual(len(data["new_questions"]), self.stats["new_questions"]["total"])
+        page = (ROOT/"docs/index.html").read_text(encoding="utf8")
+        self.assertIn("window.PREVIEW=", page)
 
     def test_daily_cap(self):
         cap = DailyCap(2)
         self.assertEqual([cap.take() for _ in range(3)], [True, True, False])
         cap.day = None  # a new day starts the count again
         self.assertTrue(cap.take())
+
+    def test_new_questions(self):
+        items = json.loads((ROOT/"data/questions_new.json").read_text(encoding="utf8"))
+        with connect(self.df, self.future) as db:
+            rows = evaluate_new(db, Planner(), items)
+        self.assertEqual(sum(r["correct"] for r in rows), self.stats["new_questions"]["correct"])
+
+    def test_truncated_reply_is_rejected(self):
+        response = dict(content=[], stop_reason="max_tokens", usage=dict(input_tokens=1, output_tokens=1))
+        env = {"LLM_PROVIDER": "anthropic", "ANTHROPIC_API_KEY": "mock"}
+        with patch.dict(os.environ, env), patch("src.agent.urlopen",
+                return_value=io.BytesIO(json.dumps(response).encode())):
+            with self.assertRaises(ValueError):
+                Planner(True).plan("q")
 
     def test_live_hook(self):
         plan = dict(period="week", measure="sum", store="TX_1", category="HOBBIES",
