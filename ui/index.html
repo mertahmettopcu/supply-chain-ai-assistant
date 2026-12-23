@@ -604,6 +604,10 @@ function answerText(q){
   if (r.length===1) return c.map((k,j)=>j<c.length-1?esc(r[0][j]):`<b>${numCell(r[0][j])}</b> units`).join(" · ") + ".";
   return `Here are ${r.length} rows.`;
 }
+function windowText(p){
+  return {week:"Last 7 days of data", prior:"The 7 days before that", four:"Last 28 days of data", latest:`Latest day, ${dlong(D.scope.end)}`,
+    first:`First day, ${dlong(D.scope.start)}`, all:`All dates, ${dlong(D.scope.start)} to ${dlong(D.scope.end)}`,
+    next:`Forecast, ${dshort(D.scope.next_start)} to ${dlong(D.scope.next_end)}`}[p] || ""; }
 function miniTable(q){
   if (!q.columns || !q.columns.length || q.rows.length===1) return "";
   const num = x => typeof x === "number";
@@ -623,7 +627,7 @@ function bubble(m){
   else if (q.correct) check = `<div class="chk c-ok">✓ Matches the independent pandas calculation.</div>`;
   else { const n = note(q); check = `<div class="chk c-bad">✗ <span><b>${n[0]}.</b> ${esc(n[1])}</span></div>`; }
   return `<div class="msg-u">${isLive?"<small>live</small>":`<small>test question ${m.i+1}</small>`}${esc(q.question)}</div>
-    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${miniTable(q)}
+    <div class="msg-a"><div class="ans">${declined ? answerText(q) : q.error && isLive ? "I couldn't answer that." : answerText(q)}</div>${isLive && q.sql ? `<div class="hint">${windowText(q.plan.period)}</div>` : ""}${miniTable(q)}
       <details class="how" ${m.open?"open":""}><summary>How I got this</summary>${planChips(q.plan)}${q.sql?`<pre class="sql">${sqlHtml(q.sql)}</pre>`:`<div class="hint">No SQL was run.</div>`}</details>${check}</div>`;
 }
 function renderChat(){

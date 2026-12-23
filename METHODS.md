@@ -18,7 +18,7 @@ Each holdout point is one day, store and category. Daily WAPE is the sum of abso
 
 The nominal 80% forecast range uses only the selection origins. For each category it takes the 10th and 90th percentiles of actual divided by forecast and applies them to each daily forecast. Coverage on the holdout is reported by category and overall. The same is computed for the four-week average, which the demo offers as an alternative planning method. An earlier version shared one range across categories and covered Hobbies less well. That was seen on the holdout before this change.
 
-After the holdout showed the four-week average doing as well at the weekly level, the 20 origins just before the backtest were scored once, as a check on a second period. No version of the project had scored them, although later models trained on those days. XGBoost was clearly better there, so it remains the default.
+After the holdout showed the four-week average doing as well at the weekly level, the 20 origins just before the backtest were scored once, as a check on a second period. No version of the project had scored them, although later models trained on those days. XGBoost was clearly better there, so it remains the default. Before scoring these weeks the plan had been to make the four-week average the default; the result changed that decision.
 
 The check first signal is the store and category with the largest projected rise in units over last week. For each holdout origin the report records the rank of that pick among actual rises and whether its sales rose. This is a review rule, not a stockout prediction.
 

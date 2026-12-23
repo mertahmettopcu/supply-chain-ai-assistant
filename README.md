@@ -56,7 +56,7 @@ WAPE is total absolute error divided by total units sold, so lower is better. We
 | Four-week weekday average | 10.73% | 5.49% | +1.7% |
 | XGBoost | 9.86% | 4.42% | +1.0% |
 
-**What I take from this.** At the weekly level, where orders are decided, the answer depends on the period. On the holdout the simple four-week average did as well as XGBoost and slightly better (XGBoost was closer in only 49 of 108 store, category and week combinations). On the earlier weeks XGBoost was clearly better (closer in 108 of 180). I keep XGBoost as the default, and the demo lets a planner switch to the simple method. A real team should track both for a while before trusting either.
+**What I take from this.** At the weekly level, where orders are decided, the answer depends on the period. On the holdout the simple four-week average did as well as XGBoost and slightly better (XGBoost was closer in only 49 of 108 store, category and week combinations). On the earlier weeks XGBoost was clearly better (closer in 108 of 180). After the holdout I had planned to make the simple average the default; the earlier weeks changed that decision. I keep XGBoost as the default, and the demo lets a planner switch to the simple method. A real team should track both for a while before trusting either.
 
 **The check first signal.** Each week the app points to the store and category with the largest projected rise. Over the 12-week holdout XGBoost picked the actual largest rise 3 times and one of the top three 8 times. The four-week average did 4 and 9. Both are a useful place to start a review, not a reliable ranking.
 
