@@ -8,10 +8,6 @@ LABELS = {"Seasonal": "Repeat last week", "WeekdayAvg": "Four-week weekday avera
           "XGBoost": "XGBoost"}
 ORIGINS = 20     # weekly forecast origins in the backtest
 SELECTION = 8    # the first origins choose the model, the rest are the holdout
-# Forecast used for planning and for "next week" answers. It is the simple method:
-# it matched XGBoost at the weekly level on the holdout. That choice was made after
-# seeing the holdout, so the backtest's own pick ("chosen") is reported separately.
-PLANNING = "WeekdayAvg"
 
 
 def predict(history):
@@ -123,7 +119,7 @@ def run(df):
             by_category[category] = dict(low=low, high=high, coverage=float(hit.mean()))
             inside.append(hit)
         return dict(coverage=float(pd.concat(inside).mean()), by_category=by_category)
-    planners = [PLANNING, "XGBoost"]
+    planners = [chosen] + [m for m in ("XGBoost", "WeekdayAvg") if m != chosen]
 
     week = weekly(holdout)
     wins = {name: int(((week[chosen] - week.units).abs() < (week[name] - week.units).abs()).sum())
@@ -136,14 +132,14 @@ def run(df):
                               for name in MODELS}))
 
     future = predict(df)
-    future["units"] = future[PLANNING].round().astype(int)
+    future["units"] = future[chosen].round().astype(int)
     return audit, future, dict(
-        validation=validation, holdout=metrics, chosen=chosen, planning=PLANNING, labels=LABELS,
+        validation=validation, holdout=metrics, chosen=chosen, labels=LABELS,
         earlier=earlier_weeks(df),
         origins=ORIGINS, selection_weeks=SELECTION, holdout_weeks=ORIGINS - SELECTION,
         selection_first=str(selection.day.min().date()), selection_last=str(selection.day.max().date()),
         first=str(holdout.day.min().date()), last=str(holdout.day.max().date()),
         planners=planners, intervals={m: interval(m) for m in planners},
-        interval=interval(PLANNING), weekly_wins=wins, series_weeks=len(week), series=series,
-        check_first=check_first(holdout, df, PLANNING),
+        interval=interval(chosen), weekly_wins=wins, series_weeks=len(week), series=series,
+        check_first=check_first(holdout, df, chosen),
         check_first_by={m: check_first(holdout, df, m) for m in planners})

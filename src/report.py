@@ -45,13 +45,13 @@ def weekly(df, future, stats):
     action = "increase" if top.change > 0 else "smallest decline"
     start, end = future.day.min().date(), future.day.max().date()
     direction = "below" if future.units.sum() < recent.units.sum() else "above"
-    summary = (f"The {LABELS[stats['planning']].lower()} projects {future.units.sum():,} units for {start} to {end}. "
+    summary = (f"{LABELS[stats['chosen']]} projects {future.units.sum():,} units for {start} to {end}. "
                f"That is {abs(future.units.sum()/recent.units.sum()-1):.1%} {direction} the latest week.")
     decision = (f"Largest projected {action}: {cat.lower()} at {store}, {top.change:+,} units "
                 "against last week. Review stock on hand and inbound shipments before "
                 "adjusting replenishment.")
     pair = next(r for r in stats["series"] if r["store"] == store and r["category"] == cat)
-    if abs(top.change) < pair[stats["planning"]]["weekly"] * top.recent:
+    if abs(top.change) < pair[stats["chosen"]]["weekly"] * top.recent:
         decision += " The change is smaller than this pair's usual weekly forecast error, so treat it as noise."
     lines = [f"# Weekly sales outlook | {df.day.max().date()}", summary, decision,
              f"Observed sales moved from {prior.units.sum():,} to {recent.units.sum():,} units "
