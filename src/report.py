@@ -45,11 +45,14 @@ def weekly(df, future, stats):
     action = "increase" if top.change > 0 else "smallest decline"
     start, end = future.day.min().date(), future.day.max().date()
     direction = "below" if future.units.sum() < recent.units.sum() else "above"
-    summary = (f"{stats['chosen']} projects {future.units.sum():,} units for {start} to {end}. "
+    summary = (f"The {LABELS[stats['planning']].lower()} projects {future.units.sum():,} units for {start} to {end}. "
                f"That is {abs(future.units.sum()/recent.units.sum()-1):.1%} {direction} the latest week.")
     decision = (f"Largest projected {action}: {cat.lower()} at {store}, {top.change:+,} units "
                 "against last week. Review stock on hand and inbound shipments before "
                 "adjusting replenishment.")
+    pair = next(r for r in stats["series"] if r["store"] == store and r["category"] == cat)
+    if abs(top.change) < pair[stats["planning"]]["weekly"] * top.recent:
+        decision += " The change is smaller than this pair's usual weekly forecast error, so treat it as noise."
     lines = [f"# Weekly sales outlook | {df.day.max().date()}", summary, decision,
              f"Observed sales moved from {prior.units.sum():,} to {recent.units.sum():,} units "
              f"({recent.units.sum()/prior.units.sum()-1:+.1%}).",
@@ -66,7 +69,7 @@ def weekly(df, future, stats):
     return "\n\n".join(lines), summary, decision
 
 
-def publish(out, df, audit, future, stats, records, agent):
+def publish(out, df, audit, future, stats, records, new_records, agent):
     plot(audit, out / "error.png", stats)
     report, summary, decision = weekly(df, future, stats)
     (out / "weekly.md").write_text(report, encoding="utf8")
@@ -77,7 +80,13 @@ def publish(out, df, audit, future, stats, records, agent):
     good = n - len(misses)
     stats.update(correct=good, total=n, accuracy=good/n, source=agent.source,
                  usd=agent.usd if agent.live else None, summary=summary, decision=decision)
-    for name, value in [("metrics", stats), ("queries", records)]:
+    declines = [r for r in new_records if r["expected"]["measure"] == "unsupported"]
+    answerable = [r for r in new_records if r not in declines]
+    stats["new_questions"] = dict(
+        total=len(new_records), correct=sum(r["correct"] for r in new_records),
+        answerable=len(answerable), answered=sum(r["correct"] for r in answerable),
+        out_of_scope=len(declines), declined=sum(r["correct"] for r in declines))
+    for name, value in [("metrics", stats), ("queries", records), ("queries_new", new_records)]:
         (out / f"{name}.json").write_text(json.dumps(value, indent=2), encoding="utf8")
     failures = ["# Question failures", agent.source]
     for r in misses:
@@ -86,11 +95,17 @@ def publish(out, df, audit, future, stats, records, agent):
                          + ([f"```sql\n{r['sql']}\n```"] if r["sql"] else []))
     if not misses:
         failures.append("All benchmark answers matched.")
+    new_misses = [r for r in new_records if not r["correct"]]
+    failures.append("# Misses on the new questions")
+    for r in new_misses:
+        failures.extend(["## " + r["question"], f"Expected plan {r['expected']}. Model plan {r['plan']}."])
+    if not new_misses:
+        failures.append("None.")
     (out / "failures.md").write_text("\n\n".join(failures), encoding="utf8")
     if agent.live:
-        status = f"The live run cost about USD {agent.usd:.4f}."
+        status = f"The live run over both question sets cost about USD {agent.usd:.4f}."
     elif agent.meta:
-        status = f"The live run cost about USD {agent.meta['usd']:.4f}."
+        status = f"The live run over both question sets cost about USD {agent.meta['usd']:.4f}."
     else:
         status = "This tests the saved plans and SQL execution. Live translation accuracy is unknown."
     template = (ROOT / "src/readme.md.in").read_text(encoding="utf8")
@@ -98,4 +113,4 @@ def publish(out, df, audit, future, stats, records, agent):
                            days=df.day.nunique(), stores=df.store.nunique(),
                            cats=df.category.nunique(), start=df.day.min().date(),
                            cf=stats["check_first"], cfa=stats["check_first_by"]["WeekdayAvg"], iv=stats["interval"], ww=stats["weekly_wins"],
-                           daily_cut=1 - stats["holdout"]["XGBoost"]["WAPE"] / stats["holdout"]["Seasonal"]["WAPE"])
+                           nq=stats["new_questions"], ea=stats["earlier"])

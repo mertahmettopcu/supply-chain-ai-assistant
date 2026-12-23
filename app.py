@@ -7,10 +7,9 @@ Python. Live questions are off unless LIVE_DEMO and an API key are set
 import streamlit as st
 import streamlit.components.v1 as components
 
-from src.demo import MAX_LIVE_PER_SESSION, answer_live, live_enabled, payload
+from src.demo import (MAX_LIVE_PER_DAY, MAX_LIVE_PER_SESSION, REPO_URL, DailyCap,
+                      answer_live, live_enabled, payload)
 from src.sample import ROOT
-
-REPO_URL = "https://github.com/mertahmettopcu/supply-chain-ai-assistant"
 
 st.set_page_config(page_title="Supply Chain AI Analytics Assistant", page_icon="📦",
                    layout="wide", initial_sidebar_state="collapsed")
@@ -26,6 +25,11 @@ demo = components.declare_component("supply_demo", path=str(ROOT / "ui"))
 def cached_payload(version):
     """version changes whenever the saved reports change, so the cache never serves old data."""
     return payload()
+
+
+@st.cache_resource
+def daily_cap():
+    return DailyCap(MAX_LIVE_PER_DAY)
 
 
 def report_version():
@@ -48,6 +52,9 @@ if event and event.get("nonce") != state.seen:
     if live and state.asked >= MAX_LIVE_PER_SESSION:
         result = dict(question=event.get("question"),
                       error="You have used all live questions for this session.")
+    elif live and str(event.get("question") or "").strip() and not daily_cap().take():
+        result = dict(question=event.get("question"),
+                      error="The demo has reached today's limit for live questions. Please try the tested ones.")
     else:
         result = answer_live(event.get("question"))
         if live:

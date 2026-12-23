@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 
 from run import evaluate
 from src.agent import Planner
-from src.demo import answer_live, payload
+from src.demo import DailyCap, answer_live, payload
 from src.forecast import predict, KEYS, MODELS, ORIGINS, SELECTION
 from src.query import compile_sql, connect
 from src.reference import answers
@@ -80,14 +80,14 @@ class Checks(unittest.TestCase):
                 response = dict(choices=[dict(message=dict(content=text))],
                                 usage=dict(prompt_tokens=100, completion_tokens=20))
             else:
-                response = dict(content=[dict(type="text", text=text)],
+                response = dict(content=[dict(type="text", text=text)], stop_reason="end_turn",
                                 usage=dict(input_tokens=100, output_tokens=20))
             env = {"LLM_PROVIDER": provider, provider.upper()+"_API_KEY":"mock"}
             with patch.dict(os.environ, env), patch("src.agent.urlopen",
                     return_value=io.BytesIO(json.dumps(response).encode())):
                 agent = Planner(True)
                 self.assertEqual(agent.plan(q), plan)
-                self.assertAlmostEqual(agent.usd, .000165 if provider=="openai" else .0002)
+                self.assertAlmostEqual(agent.usd, .000165 if provider=="openai" else .00002)
 
     def test_demo(self):
         app = AppTest.from_file(str(ROOT/"app.py"), default_timeout=30).run()
@@ -97,6 +97,12 @@ class Checks(unittest.TestCase):
         self.assertEqual(sum(q["correct"] for q in data["questions"]), self.stats["correct"])
         self.assertEqual(data["totals"]["next"], int(self.future.units.sum()))
         self.assertEqual(len(data["series"]), 9)
+
+    def test_daily_cap(self):
+        cap = DailyCap(2)
+        self.assertEqual([cap.take() for _ in range(3)], [True, True, False])
+        cap.day = None  # a new day starts the count again
+        self.assertTrue(cap.take())
 
     def test_live_hook(self):
         plan = dict(period="week", measure="sum", store="TX_1", category="HOBBIES",

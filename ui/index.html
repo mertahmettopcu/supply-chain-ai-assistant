@@ -662,7 +662,7 @@ function render(args){
     thread = thread.filter(m=>m.kind!=="wait"); thread.forEach(m=>m.open=false); thread.push({kind:"live", q:a, open:true}); renderChat(); }
   footer();
 }
-window.addEventListener("message", e => { if (e.data && e.data.type === "streamlit:render") render(e.data.args); });
+window.addEventListener("message", e => { if (e.source === window.parent && e.data && e.data.type === "streamlit:render") render(e.data.args); });
 window.addEventListener("resize", layout);
 if (window.PREVIEW) render(window.PREVIEW); else Bridge.ready();
 </script>

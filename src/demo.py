@@ -6,6 +6,8 @@ from the saved reports, and runs a live question only when live mode is on.
 import json
 import os
 import math
+import threading
+from datetime import date
 
 import pandas as pd
 
@@ -14,10 +16,31 @@ from .query import FIELDS, compile_sql, connect
 from .sample import ROOT, load
 
 REPORTS = ROOT / "reports"
+REPO_URL = "https://github.com/mertahmettopcu/supply-chain-ai-assistant"
+APP_URL = "https://supply-chain-ai-assistant.streamlit.app/"
 
 # Live questions stay off in the public demo. To switch them on later, set
 # LIVE_DEMO=1 and an API key in the environment or in Streamlit secrets.
 MAX_LIVE_PER_SESSION = 5
+# Shared by all visitors. The counter lives in memory and restarts with the app,
+# so also set a monthly spend limit in the provider console.
+MAX_LIVE_PER_DAY = 200
+
+
+class DailyCap:
+    def __init__(self, limit):
+        self.limit, self.day, self.used = limit, None, 0
+        self.lock = threading.Lock()
+
+    def take(self):
+        """Reserve one live call for today. Failed calls count too."""
+        with self.lock:
+            if self.day != date.today():
+                self.day, self.used = date.today(), 0
+            if self.used >= self.limit:
+                return False
+            self.used += 1
+            return True
 
 
 def _clean(value):
@@ -84,11 +107,11 @@ def payload():
             store=store, category=cat,
             weekly=[int(v) for v in weekly.values],
             daily=[[d.date().isoformat(), int(u)] for d, u in zip(daily.day, daily.units)],
-            forecast=[[d.date().isoformat(), int(u), round(float(s)), round(float(a))]
-                      for d, u, s, a in zip(fut.day, fut.units, fut.Seasonal, fut.WeekdayAvg)],
+            forecast=[[d.date().isoformat(), round(float(x)), round(float(s)), round(float(a))]
+                      for d, x, s, a in zip(fut.day, fut.XGBoost, fut.Seasonal, fut.WeekdayAvg)],
             last=int(recent[(recent.store == store) & (recent.category == cat)].units.sum()),
             prior=int(prior[(prior.store == store) & (prior.category == cat)].units.sum()),
-            next=int(fut.units.sum()), next_avg=int(round(fut.WeekdayAvg.sum()))))
+            next=int(fut.XGBoost.round().sum()), next_avg=int(fut.WeekdayAvg.round().sum())))
 
     weekly_err = []
     for origin, group in audit.groupby("origin"):
@@ -99,8 +122,9 @@ def payload():
         weekly_err.append(row)
 
     week_ends = sorted(weeks.week.unique())
+    new = json.loads((REPORTS / "queries_new.json").read_text(encoding="utf8"))
     return dict(
-        metrics=metrics, meta=meta, questions=questions, series=series,
+        metrics=metrics, meta=meta, questions=questions, series=series, new_questions=new,
         weekly_error=weekly_err, fields=FIELDS,
         week_ends=[pd.Timestamp(w).date().isoformat() for w in week_ends],
         scope=dict(rows=len(df), days=int(df.day.nunique()), start=df.day.min().date().isoformat(),
@@ -109,7 +133,7 @@ def payload():
                    next_start=future.day.min().date().isoformat(),
                    next_end=future.day.max().date().isoformat()),
         totals=dict(last=int(recent.units.sum()), prior=int(prior.units.sum()),
-                    next=int(future.units.sum()), next_avg=int(round(future.WeekdayAvg.sum()))))
+                    next=int(future.XGBoost.round().sum()), next_avg=int(future.WeekdayAvg.round().sum())))
 
 
 def answer_live(question, planner_factory=None):
@@ -120,8 +144,15 @@ def answer_live(question, planner_factory=None):
     if not question:
         return dict(question=question, error="Type a question first.")
     from .agent import Planner
+
+    def visitor_planner():
+        for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LLM_PROVIDER"):
+            if _secret(name):
+                os.environ.setdefault(name, str(_secret(name)))
+        # A visitor is waiting, so give up sooner than the batch evaluation does.
+        return Planner(True, attempts=2, timeout=20)
     try:
-        planner = (planner_factory or (lambda: Planner(True)))()
+        planner = (planner_factory or visitor_planner)()
         plan = planner.plan(question)
         sql = compile_sql(plan)
         df = load()
